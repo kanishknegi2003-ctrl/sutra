@@ -1,6 +1,6 @@
 # Sutra: rules for AI
 
-This file teaches you to design and build with Sutra, a design system for apps about food, delivery and money. Follow it whenever you make or change something people see. If the project's own instructions say something else, they win.
+This file teaches you to design and build with Sutra, a design system for any website or app. Its examples are about food, delivery and money. Follow it whenever you make or change something people see. If the project's own instructions say something else, they win.
 
 ## Which file to read for what
 

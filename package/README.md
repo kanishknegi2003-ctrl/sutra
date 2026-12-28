@@ -1,6 +1,6 @@
 # Sutra
 
-A design system for apps that make you hungry: tokens and 81 components in plain HTML, CSS and JavaScript. It works in any project, with or without a framework.
+A simple design system for any website or app: tokens and 81 components in plain HTML, CSS and JavaScript. It works in any project, with or without a framework.
 
 ## Use it
 

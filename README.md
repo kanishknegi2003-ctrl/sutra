@@ -1,6 +1,6 @@
 # Sutra
 
-A design system for apps that make you hungry: tokens and 81 components in plain HTML, CSS and JavaScript. No build step, no framework needed.
+A simple design system for any website or app: tokens and 81 components in plain HTML, CSS and JavaScript. No build step, no framework needed.
 
 **[See it live](https://usesutra.vercel.app)** · [Get started](https://usesutra.vercel.app/getting-started.html) · [Components](https://usesutra.vercel.app/components.html) · [Storybook](https://usesutra.vercel.app/storybook/)
 
