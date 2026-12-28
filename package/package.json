@@ -5,7 +5,7 @@
   "license": "MIT",
   "author": "Kanishk Negi",
   "repository": { "type": "git", "url": "git+https://github.com/kanishknegi2003-ctrl/sutra.git", "directory": "package" },
-  "homepage": "https://sutra-design-system.vercel.app",
+  "homepage": "https://usesutra.vercel.app",
   "description": "Sutra: tokens and 81 components in plain HTML, CSS and JavaScript.",
   "main": "dist/sutra.js",
   "style": "dist/sutra.css",

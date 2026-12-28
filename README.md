@@ -2,11 +2,11 @@
 
 A design system for apps that make you hungry: tokens and 81 components in plain HTML, CSS and JavaScript. No build step, no framework needed.
 
-**[See it live](https://sutra-design-system.vercel.app)** · [Get started](https://sutra-design-system.vercel.app/getting-started.html) · [Components](https://sutra-design-system.vercel.app/components.html) · [Storybook](https://sutra-design-system.vercel.app/storybook/)
+**[See it live](https://usesutra.vercel.app)** · [Get started](https://usesutra.vercel.app/getting-started.html) · [Components](https://usesutra.vercel.app/components.html) · [Storybook](https://usesutra.vercel.app/storybook/)
 
 ## Use it
 
-1. [Download sutra.zip](https://sutra-design-system.vercel.app/package/sutra.zip) and put the `sutra` folder in your project.
+1. [Download sutra.zip](https://usesutra.vercel.app/package/sutra.zip) and put the `sutra` folder in your project.
 2. Add two lines to your page:
 
 ```html
@@ -24,7 +24,7 @@ Sutra is dark only for now, so give your page a dark background: `background: va
 
 ## Build with your AI
 
-`package/CLAUDE.md` teaches an AI the rules, and `package/components.md` has the HTML of every component. [How to use them](https://sutra-design-system.vercel.app/getting-started/ai.html).
+`package/CLAUDE.md` teaches an AI the rules, and `package/components.md` has the HTML of every component. [How to use them](https://usesutra.vercel.app/getting-started/ai.html).
 
 ## Work on Sutra
 
