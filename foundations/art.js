@@ -64,8 +64,8 @@
         draw(v) {
           const e = v[6];
           return Y.map((y, i) => `<path d="M20 ${y}H260" stroke="${mix('#313D49', '#7FA0F0', v[i])}" stroke-width="${1 + .6 * v[i]}" stroke-dasharray="3 4"/>`).join('')
-            + `<text x="80" y="113" fill="#F2A541" font-size="86" font-family="'Yatra One',serif" text-anchor="middle" opacity="${1 - .6 * e * (1 - v[4])}">Ag</text><text x="200" y="113" fill="#fff" font-size="82" font-family="'Space Grotesk',sans-serif" font-weight="500" text-anchor="middle" opacity="${1 - .6 * e * (1 - v[5])}">Ag</text>`
-            + N.map((n, i) => text(20, 30, n, '#7FA0F0', v[i], 11, 'start')).join('') + text(80, 156, 'Yatra One', '#F2A541', v[4]) + text(200, 156, 'Space Grotesk', '#FFFFFF', v[5]);
+            + `<text x="80" y="113" fill="#F2A541" font-size="88" font-family="'Laila',serif" font-weight="600" text-anchor="middle" opacity="${1 - .6 * e * (1 - v[4])}">Ag</text><text x="200" y="113" fill="#fff" font-size="82" font-family="'Space Grotesk',sans-serif" font-weight="500" text-anchor="middle" opacity="${1 - .6 * e * (1 - v[5])}">Ag</text>`
+            + N.map((n, i) => text(20, 30, n, '#7FA0F0', v[i], 11, 'start')).join('') + text(80, 156, 'Laila', '#F2A541', v[4]) + text(200, 156, 'Space Grotesk', '#FFFFFF', v[5]);
         }
       };
     })(),

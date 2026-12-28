@@ -5,69 +5,6 @@
   const root = document.documentElement;
   let accent = '#F2A541';
 
-  /* ---------- Intro: the thread weaves the logo, which then flies to the navigation bar ---------- */
-  const HOLD = 500, FLIGHT = 1100; // ms: rest on the finished logo, then travel
-  const revealed = new Promise(show => {
-    const intro = $('#intro');
-    if (!intro) return show();
-    const veil = $('#intro-veil'), mark = $('#intro-mark'), behind = $$('.skip, #top, #side, #main');
-    let player, done = false, woven = false, waited = 0, limit;
-    const clean = () => {
-      root.classList.remove('intro', 'intro-out', 'intro-fly');
-      player?.destroy();
-      intro.remove();
-      veil.remove();
-    };
-    function leave(state) {
-      done = true;
-      clearInterval(limit);
-      removeEventListener('keydown', onKey);
-      behind.forEach(el => { el.inert = false; });
-      root.classList.replace('intro', state);
-    }
-    // Skipped before the logo is finished: just fade.
-    function fade() {
-      if (done) return;
-      leave('intro-out');
-      show();
-      setTimeout(clean, 800);
-    }
-    function fly() {
-      if (done) return;
-      const logo = $$('.brand img').find(el => el.offsetWidth);
-      if (!logo || !mark.naturalWidth) return fade();
-      const W = intro.clientWidth, H = intro.clientHeight, big = Math.min(H * .56, W * .72);
-      const to = logo.getBoundingClientRect();
-      const path = `translate(${to.left + to.width / 2 - W / 2}px, ${to.top + to.height / 2 - H / 2}px) scale(${to.width / big})`;
-      const move = { duration: FLIGHT, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'forwards' };
-      Object.assign(mark.style, { width: `${big}px`, height: `${big}px`, margin: `${-big / 2}px` });
-      leave('intro-fly');
-      // The threads melt into the plain mark on the way, so it lands as the same logo.
-      const threads = $('canvas, svg', intro);
-      threads?.animate([{ transform: 'none' }, { transform: path }], move);
-      threads?.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0, offset: .55 }, { opacity: 0 }], { duration: FLIGHT, fill: 'forwards' });
-      mark.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], { duration: FLIGHT, fill: 'forwards' });
-      // Clear the background before the logo gets to the light part of the page, whichever side that is.
-      const late = root.dataset.theme === 'light';
-      veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FLIGHT * (late ? .55 : .5), delay: late ? FLIGHT * .42 : 0, easing: 'ease-in-out', fill: 'both' });
-      setTimeout(show, FLIGHT * .45);
-      mark.animate([{ transform: 'none' }, { transform: path }], move).finished.then(clean, clean);
-    }
-    const onKey = e => { if (e.key === 'Escape') woven ? fly() : fade(); };
-    if (!root.classList.contains('intro') || !window.SutraIntro) { clean(); return show(); }
-    try {
-      player = SutraIntro.mount(intro, { onComplete: () => { woven = true; setTimeout(fly, HOLD); } });
-    } catch {
-      return fade();
-    }
-    try { sessionStorage.setItem('sutra-intro', 'seen'); } catch {}
-    behind.forEach(el => { el.inert = true; });
-    intro.addEventListener('click', () => woven ? fly() : fade());
-    // Never hold the page back: on a very slow device, move on after 9 seconds on screen.
-    limit = setInterval(() => { if (!document.hidden && ++waited > 8) woven ? fly() : fade(); }, 1000);
-    addEventListener('keydown', onKey);
-  });
-
   /* ---------- Text never snaps: it fades out, changes, fades back in ---------- */
   const swaps = new WeakMap();
   function swap(el, text) {
@@ -397,7 +334,7 @@
   repaint = () => draw(performance.now());
   new ResizeObserver(size).observe(canvas);
   size();
-  revealed.then(() => OPACITY.forEach((_, i) => pluck(i, Math.PI / 2, 5, .8, 250 + i * 70)));
+  OPACITY.forEach((_, i) => pluck(i, Math.PI / 2, 5, .8, 250 + i * 70));
 
   /* ---------- Getting started ---------- */
   const steps = $$('button.step'), STEP_RESET = 3000; // ms after the last copy
@@ -421,7 +358,7 @@
   const strands = $('#strands');
   const FOUNDATIONS = [
     ['colour', '#F2A541', '<rect x="236" y="106" width="16" height="48" fill="#F2A541"/><rect x="252" y="106" width="16" height="48" fill="#7FA0F0"/><rect x="268" y="106" width="16" height="48" fill="#5CC08F"/>'],
-    ['type', '#7FA0F0', '<text x="260" y="144" text-anchor="middle" font-size="42" font-family="Yatra One" fill="#7FA0F0">Aa</text>'],
+    ['type', '#7FA0F0', '<text x="260" y="144" text-anchor="middle" font-size="42" font-family="Laila" font-weight="600" fill="#7FA0F0">Aa</text>'],
     ['spacing', '#5CC08F', '<path d="M236 108v44M241 108v44M251 108v44M271 108v44" stroke="#5CC08F" stroke-width="3" stroke-linecap="round"/>'],
     ['radius', '#EC7F6A', '<path d="M238.0 154.0L238.0 140.8L238.2 135.9L238.4 132.2L238.7 129.2L239.1 126.6L239.6 124.3L240.2 122.3L240.9 120.5L241.7 118.8L242.6 117.3L243.6 116.0L244.7 114.7L246.0 113.6L247.3 112.6L248.8 111.7L250.5 110.9L252.3 110.2L254.3 109.6L256.6 109.1L259.2 108.7L262.2 108.4L265.9 108.2L270.8 108.0L284.0 108.0" stroke="#EC7F6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'],
     ['elevation', '#AE9EF0', '<rect x="250" y="122" width="34" height="34" rx="7" fill="#AE9EF0" opacity=".2"/><rect x="243" y="114" width="34" height="34" rx="7" fill="#AE9EF0" opacity=".4"/><rect x="236" y="106" width="34" height="34" rx="7" fill="#AE9EF0"/>'],
@@ -519,7 +456,7 @@
   ask.addEventListener('click', () => { query = (query + 1) % QUERIES.length; run(); });
   if (!still.matches) { ask.textContent = '"'; answer.textContent = ''; }
   const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); run(); } }, { threshold: .8 });
-  revealed.then(() => seen.observe($('#term')));
+  seen.observe($('#term'));
   }
 
   /* ---------- Going to another page changes only the content. The left menu is never loaded again ----------
@@ -630,7 +567,7 @@
     await ready;
     return { use() { fresh.forEach(l => { l.media = 'all'; }); now.slice(same).forEach(l => l.remove()); }, drop() { fresh.forEach(l => l.remove()); } };
   }
-  const scriptsOf = (doc, url) => $$('script[src]', doc.head).map(s => full(s.getAttribute('src'), url).href).filter(src => !/\/(script|sutra-intro)\.js/.test(src));
+  const scriptsOf = (doc, url) => $$('script[src]', doc.head).map(s => full(s.getAttribute('src'), url).href).filter(src => !/\/script\.js/.test(src));
   // Fetched while the old page is still there, so the new one never waits for them on an empty screen.
   const warm = (doc, url) => Promise.all(scriptsOf(doc, url).map(src => {
     const l = document.createElement('link'), done = loaded(l);

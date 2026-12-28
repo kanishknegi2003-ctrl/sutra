@@ -193,10 +193,11 @@
 
   /* Font */
   --su-font-family-component: 'Istok Web', system-ui, sans-serif;
-  --su-font-family-display: 'Yatra One', serif;
+  --su-font-family-display: 'Laila', serif;
   --su-font-family-body: 'Space Grotesk', system-ui, sans-serif;
   --su-font-family-code: 'Menlo', ui-monospace, Consolas, monospace;
   --su-font-weight-regular: 400;
   --su-font-weight-medium: 500;
+  --su-font-weight-semi-bold: 600;
   --su-font-weight-bold: 700;
 }

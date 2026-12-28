@@ -75,13 +75,13 @@
 
   /* Font */
   --su-font-display-family: var(--su-font-family-display);
-  --su-font-display-weight: var(--su-font-weight-regular);
+  --su-font-display-weight: var(--su-font-weight-semi-bold);
   --su-font-display-d48-size: var(--su-number-48);
   --su-font-display-d48-line-height: var(--su-number-48);
   --su-font-display-d40-size: var(--su-number-40);
   --su-font-display-d40-line-height: var(--su-number-40);
   --su-font-heading-family: var(--su-font-family-display);
-  --su-font-heading-weight: var(--su-font-weight-regular);
+  --su-font-heading-weight: var(--su-font-weight-medium);
   --su-font-heading-h28-size: var(--su-number-28);
   --su-font-heading-h28-line-height: var(--su-number-36);
   --su-font-heading-h23-size: var(--su-number-23);

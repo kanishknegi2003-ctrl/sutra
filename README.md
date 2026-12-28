@@ -64,4 +64,4 @@ npm run storybook
 [MIT](LICENSE), by Kanishk Negi.
 
 - Icons: [Hugeicons](https://hugeicons.com/icons/stroke-rounded), the free Stroke rounded set, MIT licence.
-- Fonts: Istok Web, Space Grotesk and Yatra One, SIL Open Font License. Their licences are in `assets/fonts/LICENSES.txt`.
+- Fonts: Istok Web, Space Grotesk and Laila, SIL Open Font License. Their licences are in `assets/fonts/LICENSES.txt`.

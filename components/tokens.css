@@ -27,5 +27,5 @@
 :where([class^="su-"],[class*=" su-"],.btn,.field,.otp),:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) *{box-sizing:border-box}
 :where(:root:not([data-theme=light])) :where([class^="su-"],[class*=" su-"],.btn,.field,.otp){color-scheme:dark}
 :where([class^="su-"],[class*=" su-"],.btn,.field,.otp) button,button:where([class^="su-"],[class*=" su-"],.btn,.field,.otp){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2,p){margin:0}:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2){font-weight:400}
+:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2,p){margin:0}:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2){font-weight:400;letter-spacing:normal}
 :where([class^="su-"],[class*=" su-"],.btn,.field,.otp) a,a:where([class^="su-"],[class*=" su-"],.btn,.field,.otp){text-decoration:none}

@@ -1,4 +1,4 @@
-/* Sutra 1.0.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
+/* Sutra 1.1.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
 @font-face{font-family:'Istok Web';font-weight:400;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Istok Web';font-weight:400;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-400-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:'Istok Web';font-weight:700;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -200,11 +200,12 @@
 
   /* Font */
   --su-font-family-component: 'Istok Web', system-ui, sans-serif;
-  --su-font-family-display: 'Yatra One', serif;
+  --su-font-family-display: 'Laila', serif;
   --su-font-family-body: 'Space Grotesk', system-ui, sans-serif;
   --su-font-family-code: 'Menlo', ui-monospace, Consolas, monospace;
   --su-font-weight-regular: 400;
   --su-font-weight-medium: 500;
+  --su-font-weight-semi-bold: 600;
   --su-font-weight-bold: 700;
 }
 
@@ -286,13 +287,13 @@
 
   /* Font */
   --su-font-display-family: var(--su-font-family-display);
-  --su-font-display-weight: var(--su-font-weight-regular);
+  --su-font-display-weight: var(--su-font-weight-semi-bold);
   --su-font-display-d48-size: var(--su-number-48);
   --su-font-display-d48-line-height: var(--su-number-48);
   --su-font-display-d40-size: var(--su-number-40);
   --su-font-display-d40-line-height: var(--su-number-40);
   --su-font-heading-family: var(--su-font-family-display);
-  --su-font-heading-weight: var(--su-font-weight-regular);
+  --su-font-heading-weight: var(--su-font-weight-medium);
   --su-font-heading-h28-size: var(--su-number-28);
   --su-font-heading-h28-line-height: var(--su-number-36);
   --su-font-heading-h23-size: var(--su-number-23);
@@ -2434,7 +2435,7 @@
 :where([class^="su-"],[class*=" su-"],.btn,.field,.otp),:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) *{box-sizing:border-box}
 :where(:root:not([data-theme=light])) :where([class^="su-"],[class*=" su-"],.btn,.field,.otp){color-scheme:dark}
 :where([class^="su-"],[class*=" su-"],.btn,.field,.otp) button,button:where([class^="su-"],[class*=" su-"],.btn,.field,.otp){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2,p){margin:0}:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2){font-weight:400}
+:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2,p){margin:0}:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2){font-weight:400;letter-spacing:normal}
 :where([class^="su-"],[class*=" su-"],.btn,.field,.otp) a,a:where([class^="su-"],[class*=" su-"],.btn,.field,.otp){text-decoration:none}
 
 /* ===== field.css ===== */

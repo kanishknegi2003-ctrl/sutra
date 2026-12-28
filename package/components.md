@@ -370,7 +370,7 @@ Options:
 - State: error: `aria-invalid="true"`; disabled: `data-disabled`
 - Many: on: `data-many`
 - 24 hour: on: `data-clock="24"`
-- Dates: on: `data-hours="2026-12-29 Dinner 19:00-21:30, 2026-12-30 Dinner 19:00-21:30"`
+- Dates: on: `data-hours="2026-12-30 Dinner 19:00-21:30, 2026-12-31 Dinner 19:00-21:30"`
 - Minutes: on: `data-length="25"`
 - Extra cost: on: `data-extra="19:30-21:00 ₹100"`
 - Minutes between slots: 15: `data-every="15"`; 60: `data-every="60"`

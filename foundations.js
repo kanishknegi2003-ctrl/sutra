@@ -170,8 +170,8 @@
   for (const [name, steps] of BUTTONS) new Set(steps.split(' ')).forEach(b => use(b, `${name.toLowerCase()} button`));
 
   const TYPE = [
-    ['Display D1', 'Yatra One', 400, 48, 1, '-.01em'], ['Display D2', 'Yatra One', 400, 40, 1, '-.01em'],
-    ['Heading H1', 'Yatra One', 400, 28, 1.3], ['Heading H2', 'Yatra One', 400, 23, 1.3],
+    ['Display D1', 'Laila', 600, 48, 1, '-.01em'], ['Display D2', 'Laila', 600, 40, 1, '-.01em'],
+    ['Heading H1', 'Laila', 500, 28, 1.3, '.01em'], ['Heading H2', 'Laila', 500, 23, 1.3, '.01em'],
     ['Body B2', 'Space Grotesk', 400, 16, 1.3], ['Body B2 bold', 'Space Grotesk', 500, 16, 1.3],
     ['Label L1', 'Space Grotesk', 400, 13, 1.3], ['Label L1 bold', 'Space Grotesk', 500, 13, 1.3], ['Label L1 mono', 'Menlo', 400, 13, 1.3]
   ];
@@ -357,7 +357,7 @@
   if ($('#types')) {
     const types = $('#types'), input = $('#try'), START = input.value;
     types.innerHTML = TYPE.map(([n, f, w, s, l, t]) => `<button type="button" class="type"><span>${n}<code>${f} ${s}/${Math.round(l * 100)}%</code></span><span class="say" style="font:${w} ${s}px/${l} '${f}',${f === 'Menlo' ? 'ui-monospace,monospace' : 'sans-serif'};letter-spacing:${t || 0}"></span></button>`).join('');
-    $$('.type', types).forEach((b, i) => { const [, f, w, s, l] = TYPE[i]; copyOn(b, `font: ${w} ${s}px/${l} '${f}';`); });
+    $$('.type', types).forEach((b, i) => { const [, f, w, s, l, t] = TYPE[i]; copyOn(b, `font: ${w} ${s}px/${l} '${f}';${t ? ` letter-spacing: ${t};` : ''}`); });
     const speak = () => $$('.say', types).forEach(el => { el.textContent = input.value || START; });
     input.addEventListener('input', speak);
     speak();

@@ -313,8 +313,8 @@ Names are `text-`, `surface-` or `border-`, then what it is, then how strong: `t
 
 | Style | Font | Size and line |
 |---|---|---|
-| Display D1, D2 | Yatra One | 48, 40 / 100%, letter spacing -.01em |
-| Heading H1, H2 | Yatra One | 28, 23 / 130% |
+| Display D1, D2 | Laila 600 | 48, 40 / 100%, letter spacing -.01em |
+| Heading H1, H2 | Laila 500 | 28, 23 / 130%, letter spacing .01em |
 | Body B2, B2 bold | Space Grotesk 400, 500 | 16 / 130% |
 | Label L1, L1 bold | Space Grotesk 400, 500 | 13 / 130% |
 | Label L1 mono | Menlo | 13 / 130% |

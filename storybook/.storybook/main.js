@@ -21,8 +21,8 @@ export default {
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   features: { sidebarOnboardingChecklist: false, interactions: false },
   previewBody: body => `${body}\n${icons()}`,
-  previewHead: head => `${head}\n<link rel="icon" href="assets/mark-white.png">`,
-  managerHead: head => `${head}\n<link rel="icon" href="assets/mark-white.png"><link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>img[alt=Sutra]{width:40px;height:40px}.sidebar-item[data-selected=true],.sidebar-item[data-selected=true]::before{background:#F2A541!important}.sidebar-item[data-selected=true] :is(a,button,span,svg){background:none!important;color:#0D0E12!important}</style>`,
+  previewHead: head => `${head}\n<link rel="icon" href="assets/favicon.png">`,
+  managerHead: head => `${head}\n<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>img[alt=Sutra]{width:79px;height:40px}.sidebar-item[data-selected=true],.sidebar-item[data-selected=true]::before{background:#F2A541!important}.sidebar-item[data-selected=true] :is(a,button,span,svg){background:none!important;color:#0D0E12!important}</style>`,
   viteFinal: config => ({ ...config, server: { ...config.server, fs: { allow: [root] } } }),
 };

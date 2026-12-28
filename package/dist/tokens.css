@@ -1,4 +1,4 @@
-/* Sutra 1.0.0, every token. Without the components. */
+/* Sutra 1.1.0, every token. Without the components. */
 
 /* ===== Primitive: the raw values ===== */
 :root {
@@ -194,11 +194,12 @@
 
   /* Font */
   --su-font-family-component: 'Istok Web', system-ui, sans-serif;
-  --su-font-family-display: 'Yatra One', serif;
+  --su-font-family-display: 'Laila', serif;
   --su-font-family-body: 'Space Grotesk', system-ui, sans-serif;
   --su-font-family-code: 'Menlo', ui-monospace, Consolas, monospace;
   --su-font-weight-regular: 400;
   --su-font-weight-medium: 500;
+  --su-font-weight-semi-bold: 600;
   --su-font-weight-bold: 700;
 }
 
@@ -278,13 +279,13 @@
 
   /* Font */
   --su-font-display-family: var(--su-font-family-display);
-  --su-font-display-weight: var(--su-font-weight-regular);
+  --su-font-display-weight: var(--su-font-weight-semi-bold);
   --su-font-display-d48-size: var(--su-number-48);
   --su-font-display-d48-line-height: var(--su-number-48);
   --su-font-display-d40-size: var(--su-number-40);
   --su-font-display-d40-line-height: var(--su-number-40);
   --su-font-heading-family: var(--su-font-family-display);
-  --su-font-heading-weight: var(--su-font-weight-regular);
+  --su-font-heading-weight: var(--su-font-weight-medium);
   --su-font-heading-h28-size: var(--su-number-28);
   --su-font-heading-h28-line-height: var(--su-number-36);
   --su-font-heading-h23-size: var(--su-number-23);

@@ -80,7 +80,7 @@
   "font": {
     "display": {
       "family": { "$type": "fontFamily", "$value": "{font.family.display}" },
-      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.semi-bold}" },
       "d48": {
         "size": { "$type": "dimension", "$value": "{number.48}" },
         "line-height": { "$type": "dimension", "$value": "{number.48}" }
@@ -92,7 +92,7 @@
     },
     "heading": {
       "family": { "$type": "fontFamily", "$value": "{font.family.display}" },
-      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
       "h28": {
         "size": { "$type": "dimension", "$value": "{number.28}" },
         "line-height": { "$type": "dimension", "$value": "{number.36}" }

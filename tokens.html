@@ -6,16 +6,15 @@
 <title>Tokens | Sutra</title>
 <meta name="description" content="The colours, numbers and fonts Sutra is made of, ready to copy into your code.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Tokens | Sutra"><meta property="og:description" content="The colours, numbers and fonts Sutra is made of, ready to copy into your code."><meta property="og:url" content="https://usesutra.vercel.app/tokens.html"><meta property="og:image" content="https://usesutra.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/mark-black.png" media="(prefers-color-scheme: light)">
-<link rel="icon" href="assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png">
 <script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=a4341d94">
-<link rel="stylesheet" href="styles.css?v=9f7b5662">
-<link rel="stylesheet" href="foundations.css?v=bf22ac88">
-<link rel="stylesheet" href="tokens/primitive.css?v=a41b1ff2">
-<link rel="stylesheet" href="tokens/semantic.css?v=01849f0d">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=36af6972">
+<link rel="stylesheet" href="styles.css?v=bf04265d">
+<link rel="stylesheet" href="foundations.css?v=dec38e0c">
+<link rel="stylesheet" href="tokens/primitive.css?v=f0ffe63a">
+<link rel="stylesheet" href="tokens/semantic.css?v=3b03b4f0">
 <link rel="stylesheet" href="tokens/component.css?v=dcf6efdd">
-<link rel="stylesheet" href="components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="components/tokens.css?v=a59ae9fb">
 <link rel="stylesheet" href="components/field.css?v=f45f190b">
 <link rel="stylesheet" href="components/button.css?v=981036cb">
 <link rel="stylesheet" href="components/overlay.css?v=d6d0970f">
@@ -24,8 +23,8 @@
 <link rel="stylesheet" href="components/accordion.css?v=8c258fef">
 <link rel="stylesheet" href="components/counter.css?v=1a2c656d">
 <link rel="stylesheet" href="tokens/page.css?v=e560cae9">
-<script src="script.js?v=cd0b1cbf" defer blocking="render"></script>
-<script src="foundations.js?v=66e8e2de" defer></script>
+<script src="script.js?v=123a934d" defer blocking="render"></script>
+<script src="foundations.js?v=452ab084" defer></script>
 <script src="components/shared.js?v=967f652f" defer></script>
 <script src="components/overlay.js?v=df7e6d58" defer></script>
 <script src="components/accordion.js?v=244b6ce9" defer></script>
@@ -37,7 +36,7 @@
 
 <!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
 <header class="top" id="top">
-  <a class="brand" href="index.html"><img src="assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <a class="brand" href="index.html"><img src="assets/logo.svg" width="63" height="32" alt="">Sutra</a>
   <nav class="parts" aria-label="Main">
     <a href="getting-started.html" data-part="getting-started">Getting started</a>
     <a href="foundations.html" data-part="foundations">Foundations</a>
@@ -276,11 +275,12 @@
 
   /* Font */
   --su-font-family-component: 'Istok Web', system-ui, sans-serif;
-  --su-font-family-display: 'Yatra One', serif;
+  --su-font-family-display: 'Laila', serif;
   --su-font-family-body: 'Space Grotesk', system-ui, sans-serif;
   --su-font-family-code: 'Menlo', ui-monospace, Consolas, monospace;
   --su-font-weight-regular: 400;
   --su-font-weight-medium: 500;
+  --su-font-weight-semi-bold: 600;
   --su-font-weight-bold: 700;
 }
 <!--/css--></code></pre><pre tabindex="0" aria-label="JSON"><code><!--json-->{
@@ -509,13 +509,14 @@
   "font": {
     "family": {
       "component": { "$type": "fontFamily", "$value": "Istok Web" },
-      "display": { "$type": "fontFamily", "$value": "Yatra One" },
+      "display": { "$type": "fontFamily", "$value": "Laila" },
       "body": { "$type": "fontFamily", "$value": "Space Grotesk" },
       "code": { "$type": "fontFamily", "$value": "Menlo" }
     },
     "weight": {
       "regular": { "$type": "fontWeight", "$value": 400 },
       "medium": { "$type": "fontWeight", "$value": 500 },
+      "semi-bold": { "$type": "fontWeight", "$value": 600 },
       "bold": { "$type": "fontWeight", "$value": 700 }
     }
   }
@@ -726,15 +727,16 @@
           </div></div>
         </div>
         <div class="su-acc-part">
-          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-font"><span>Font <span class="su-count" data-tone="neutral">7</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-font"><span>Font <span class="su-count" data-tone="neutral">8</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
           <div class="su-fold" id="list-font"><div class="su-acc-say">
             <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
             <button type="button" class="token" data-token="var(--su-font-family-component)"><span><code>font.family.component</code></span><span>fontFamily</span><span><span>Istok Web</span></span></button>
-            <button type="button" class="token" data-token="var(--su-font-family-display)"><span><code>font.family.display</code></span><span>fontFamily</span><span><span>Yatra One</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-family-display)"><span><code>font.family.display</code></span><span>fontFamily</span><span><span>Laila</span></span></button>
             <button type="button" class="token" data-token="var(--su-font-family-body)"><span><code>font.family.body</code></span><span>fontFamily</span><span><span>Space Grotesk</span></span></button>
             <button type="button" class="token" data-token="var(--su-font-family-code)"><span><code>font.family.code</code></span><span>fontFamily</span><span><span>Menlo</span></span></button>
             <button type="button" class="token" data-token="var(--su-font-weight-regular)"><span><code>font.weight.regular</code></span><span>fontWeight</span><span><span>400</span></span></button>
             <button type="button" class="token" data-token="var(--su-font-weight-medium)"><span><code>font.weight.medium</code></span><span>fontWeight</span><span><span>500</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-weight-semi-bold)"><span><code>font.weight.semi-bold</code></span><span>fontWeight</span><span><span>600</span></span></button>
             <button type="button" class="token" data-token="var(--su-font-weight-bold)"><span><code>font.weight.bold</code></span><span>fontWeight</span><span><span>700</span></span></button>
           </div></div>
         </div>

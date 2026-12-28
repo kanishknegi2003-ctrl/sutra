@@ -44,9 +44,9 @@ def word(n):  # 8, 1-point-5, point-25, minus-2, minus-point-5
 number = [(f'number.{word(n)}', f'{n:g}px') for n in sorted(used, key=lambda n: (n < 0, abs(n)))]
 
 # ---------- font ----------
-font = [('font.family.component', 'Istok Web'), ('font.family.display', 'Yatra One'), ('font.family.body', 'Space Grotesk'), ('font.family.code', 'Menlo'),
-        ('font.weight.regular', 400), ('font.weight.medium', 500), ('font.weight.bold', 700)]
-BACKUP = {'Istok Web': 'system-ui, sans-serif', 'Yatra One': 'serif', 'Space Grotesk': 'system-ui, sans-serif', 'Menlo': 'ui-monospace, Consolas, monospace'}
+font = [('font.family.component', 'Istok Web'), ('font.family.display', 'Laila'), ('font.family.body', 'Space Grotesk'), ('font.family.code', 'Menlo'),
+        ('font.weight.regular', 400), ('font.weight.medium', 500), ('font.weight.semi-bold', 600), ('font.weight.bold', 700)]
+BACKUP = {'Istok Web': 'system-ui, sans-serif', 'Laila': 'serif', 'Space Grotesk': 'system-ui, sans-serif', 'Menlo': 'ui-monospace, Consolas, monospace'}
 
 PRIMITIVE = [('Color', color), ('Number', number), ('Font', font)]
 base = {name: value for _, rows in PRIMITIVE for name, value in rows}
@@ -63,8 +63,8 @@ for part, rows in re.findall(r'^    (text|surface|border): \[\n(.*?)^    \]', js
         colours.append((f'color.{part}.{name}', (primitive(short), int(much[:-1]), 'color.neutral.900') if much else primitive(short), why))
 
 # ---------- font: the family and weights of a group, then the size and line height of each style ----------
-TEXT = [('display', 'display', {'weight': 'regular'}, [('d48', 48, 48, 'The largest title on the website'), ('d40', 40, 40, 'Page titles on the website')], 'Big titles on the website'),
-        ('heading', 'display', {'weight': 'regular'}, [('h28', 28, 36, 'Section titles on the website'), ('h23', 23, 30, 'Card titles on the website')], 'Titles on the website'),
+TEXT = [('display', 'display', {'weight': 'semi-bold'}, [('d48', 48, 48, 'The largest title on the website'), ('d40', 40, 40, 'Page titles on the website')], 'Big titles on the website'),
+        ('heading', 'display', {'weight': 'medium'}, [('h28', 28, 36, 'Section titles on the website'), ('h23', 23, 30, 'Card titles on the website')], 'Titles on the website'),
         ('body', 'body', {'weight': 'regular', 'weight-strong': 'medium'}, [('b16', 16, 21, 'Reading text on the website'), ('b13', 13, 17, 'Labels on the website')], 'Words on the website'),
         ('component', 'component', {'weight': 'regular', 'weight-strong': 'bold'},
          [('c28', 28, 36, 'Large titles'), ('c20', 20, 26, 'Titles of dialogs and sheets, prices'), ('c16', 16, 21, 'Normal words'), ('c14', 14, 18, 'Help text, second lines, small controls'), ('c12', 12, 16, 'Tab bar words, small badges')], 'Every word inside a component'),
@@ -72,7 +72,7 @@ TEXT = [('display', 'display', {'weight': 'regular'}, [('d48', 48, 48, 'The larg
 fonts = []
 for group, family, weights, styles, why in TEXT:
     fonts.append((f'font.{group}.family', f'font.family.{family}', why))
-    fonts += [(f'font.{group}.{w}', f'font.weight.{to}', 'Labels and names that stand out' if 'strong' in w else 'Normal weight') for w, to in weights.items()]
+    fonts += [(f'font.{group}.{w}', f'font.weight.{to}', 'Labels and names that stand out' if 'strong' in w else 'The only weight of these titles' if family == 'display' else 'Normal weight') for w, to in weights.items()]
     for style, size, line, use in styles:
         fonts += [(f'font.{group}.{style}.size', f'number.{size}', use), (f'font.{group}.{style}.line-height', f'number.{line}', '')]
 

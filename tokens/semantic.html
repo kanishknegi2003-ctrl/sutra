@@ -6,16 +6,15 @@
 <title>Semantic tokens | Sutra</title>
 <meta name="description" content="What each colour, font, size, space, corner and border of Sutra is for, ready to copy into your code.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Semantic tokens | Sutra"><meta property="og:description" content="What each colour, font, size, space, corner and border of Sutra is for, ready to copy into your code."><meta property="og:url" content="https://usesutra.vercel.app/tokens/semantic.html"><meta property="og:image" content="https://usesutra.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/mark-black.png" media="(prefers-color-scheme: light)">
-<link rel="icon" href="../assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.png">
 <script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="../assets/fonts/fonts.css?v=a4341d94">
-<link rel="stylesheet" href="../styles.css?v=9f7b5662">
-<link rel="stylesheet" href="../foundations.css?v=bf22ac88">
-<link rel="stylesheet" href="primitive.css?v=a41b1ff2">
-<link rel="stylesheet" href="semantic.css?v=01849f0d">
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=36af6972">
+<link rel="stylesheet" href="../styles.css?v=bf04265d">
+<link rel="stylesheet" href="../foundations.css?v=dec38e0c">
+<link rel="stylesheet" href="primitive.css?v=f0ffe63a">
+<link rel="stylesheet" href="semantic.css?v=3b03b4f0">
 <link rel="stylesheet" href="component.css?v=dcf6efdd">
-<link rel="stylesheet" href="../components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="../components/tokens.css?v=a59ae9fb">
 <link rel="stylesheet" href="../components/field.css?v=f45f190b">
 <link rel="stylesheet" href="../components/button.css?v=981036cb">
 <link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
@@ -24,8 +23,8 @@
 <link rel="stylesheet" href="../components/accordion.css?v=8c258fef">
 <link rel="stylesheet" href="../components/counter.css?v=1a2c656d">
 <link rel="stylesheet" href="page.css?v=e560cae9">
-<script src="../script.js?v=cd0b1cbf" defer blocking="render"></script>
-<script src="../foundations.js?v=66e8e2de" defer></script>
+<script src="../script.js?v=123a934d" defer blocking="render"></script>
+<script src="../foundations.js?v=452ab084" defer></script>
 <script src="../components/shared.js?v=967f652f" defer></script>
 <script src="../components/overlay.js?v=df7e6d58" defer></script>
 <script src="../components/accordion.js?v=244b6ce9" defer></script>
@@ -37,7 +36,7 @@
 
 <!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
 <header class="top" id="top">
-  <a class="brand" href="../index.html"><img src="../assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" width="63" height="32" alt="">Sutra</a>
   <nav class="parts" aria-label="Main">
     <a href="../getting-started.html" data-part="getting-started">Getting started</a>
     <a href="../foundations.html" data-part="foundations">Foundations</a>
@@ -158,13 +157,13 @@
 
   /* Font */
   --su-font-display-family: var(--su-font-family-display);
-  --su-font-display-weight: var(--su-font-weight-regular);
+  --su-font-display-weight: var(--su-font-weight-semi-bold);
   --su-font-display-d48-size: var(--su-number-48);
   --su-font-display-d48-line-height: var(--su-number-48);
   --su-font-display-d40-size: var(--su-number-40);
   --su-font-display-d40-line-height: var(--su-number-40);
   --su-font-heading-family: var(--su-font-family-display);
-  --su-font-heading-weight: var(--su-font-weight-regular);
+  --su-font-heading-weight: var(--su-font-weight-medium);
   --su-font-heading-h28-size: var(--su-number-28);
   --su-font-heading-h28-line-height: var(--su-number-36);
   --su-font-heading-h23-size: var(--su-number-23);
@@ -315,7 +314,7 @@
   "font": {
     "display": {
       "family": { "$type": "fontFamily", "$value": "{font.family.display}" },
-      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.semi-bold}" },
       "d48": {
         "size": { "$type": "dimension", "$value": "{number.48}" },
         "line-height": { "$type": "dimension", "$value": "{number.48}" }
@@ -327,7 +326,7 @@
     },
     "heading": {
       "family": { "$type": "fontFamily", "$value": "{font.family.display}" },
-      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
       "h28": {
         "size": { "$type": "dimension", "$value": "{number.28}" },
         "line-height": { "$type": "dimension", "$value": "{number.36}" }
@@ -511,14 +510,14 @@
           <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-font"><span>Font <span class="su-count" data-tone="neutral">36</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
           <div class="su-fold" id="list-font"><div class="su-acc-say">
             <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
-            <button type="button" class="token" data-token="var(--su-font-display-family)"><span><code>font.display.family</code><small>Big titles on the website</small></span><span>fontFamily</span><span><span>{font.family.display}<small>Yatra One</small></span></span></button>
-            <button type="button" class="token" data-token="var(--su-font-display-weight)"><span><code>font.display.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-family)"><span><code>font.display.family</code><small>Big titles on the website</small></span><span>fontFamily</span><span><span>{font.family.display}<small>Laila</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-weight)"><span><code>font.display.weight</code><small>The only weight of these titles</small></span><span>fontWeight</span><span><span>{font.weight.semi-bold}<small>600</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-display-d48-size)"><span><code>font.display.d48.size</code><small>The largest title on the website</small></span><span>dimension</span><span><span>{number.48}<small>48px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-display-d48-line-height)"><span><code>font.display.d48.line-height</code></span><span>dimension</span><span><span>{number.48}<small>48px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-display-d40-size)"><span><code>font.display.d40.size</code><small>Page titles on the website</small></span><span>dimension</span><span><span>{number.40}<small>40px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-display-d40-line-height)"><span><code>font.display.d40.line-height</code></span><span>dimension</span><span><span>{number.40}<small>40px</small></span></span></button>
-            <button type="button" class="token" data-token="var(--su-font-heading-family)"><span><code>font.heading.family</code><small>Titles on the website</small></span><span>fontFamily</span><span><span>{font.family.display}<small>Yatra One</small></span></span></button>
-            <button type="button" class="token" data-token="var(--su-font-heading-weight)"><span><code>font.heading.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-family)"><span><code>font.heading.family</code><small>Titles on the website</small></span><span>fontFamily</span><span><span>{font.family.display}<small>Laila</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-weight)"><span><code>font.heading.weight</code><small>The only weight of these titles</small></span><span>fontWeight</span><span><span>{font.weight.medium}<small>500</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-heading-h28-size)"><span><code>font.heading.h28.size</code><small>Section titles on the website</small></span><span>dimension</span><span><span>{number.28}<small>28px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-heading-h28-line-height)"><span><code>font.heading.h28.line-height</code></span><span>dimension</span><span><span>{number.36}<small>36px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-font-heading-h23-size)"><span><code>font.heading.h23.size</code><small>Card titles on the website</small></span><span>dimension</span><span><span>{number.23}<small>23px</small></span></span></button>

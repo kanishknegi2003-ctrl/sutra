@@ -1,4 +1,4 @@
-/* Sutra 1.0.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
+/* Sutra 1.1.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
 (() => {
 if (typeof document === 'undefined' || window.SutraReady) return; // On a server there is no page yet, and twice is once too often.
 window.SutraReady = true;

@@ -3,7 +3,7 @@ import { create } from 'storybook/theming/create';
 
 export default create({
   base: 'dark',
-  brandTitle: 'Sutra', brandImage: 'assets/mark-white.png', brandTarget: '_self',
+  brandTitle: 'Sutra', brandImage: 'assets/logo.svg', brandTarget: '_self',
   fontBase: '"Space Grotesk", system-ui, sans-serif', fontCode: 'Menlo, ui-monospace, monospace',
   colorPrimary: '#F2A541', colorSecondary: '#F2A541', // surface-brand-primary
   appBg: '#090F16', appContentBg: '#0E1319', appPreviewBg: '#0E1319', appHoverBg: '#313D49', appBorderColor: '#313D49', appBorderRadius: 8, // the website's top bar, surface-extra-dark, surface-extra-bold
