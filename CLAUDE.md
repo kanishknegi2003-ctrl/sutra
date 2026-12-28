@@ -111,7 +111,7 @@ All icons in components come from Hugeicons, the free "Stroke rounded" set: http
 - One css and one js file hold everything. The icons are inside the js, which puts them on the page.
 - A component may only count on the token files, `components/tokens.css`, `shared.css` and what its page loads, never on `styles.css`, `docs.css` or `foundations.css`. The browser's own look of buttons, titles and links is taken away at the end of `components/tokens.css`, only for Sutra's components.
 - Components that are added later, such as by React, are started by `components/start.js`. It is only in the package. A new component whose js must start each element needs a line there.
-- `package.json` has `"private": true` until Sutra goes on npm, so it can't be published by accident. On npm it will be `sutra-design-system`; `sutra` is taken.
+- Sutra is on npm as `usesutra`, because `sutra` is taken. A new version: raise the number in `package/package.json`, add it to `CHANGELOG.md`, run the tools, then `npm publish` in `package/`. The user confirms it in the browser. A published version can never be changed.
 - Say that the icons come from Hugeicons, with the link, wherever Sutra is shown: it is in every footer, the README, Storybook and the first line of both files.
 
 ## The guide for other people's AI
@@ -119,7 +119,6 @@ All icons in components come from Hugeicons, the free "Stroke rounded" set: http
 - `package/CLAUDE.md` teaches an AI to build with Sutra. It isn't this file: this one is for building Sutra itself, and never goes out. When a rule here or in FOUNDATIONS.md changes for the people who use Sutra, change it there too.
 - `package/components.md` has the real HTML, options, events and functions of every component. `storybook/guide.mjs` makes it from the component pages, and also the lists of components, colours and icons in `package/CLAUDE.md`. `tools/package.py` runs it and puts `CLAUDE.md` on the Teach your AI page, so never change those by hand.
 - It reads the notes at the top of a component's css and js files. Write its attributes, events and functions there.
-- npm and the link are marked "Not on npm yet" in `getting-started/install.html`. Take both messages away when Sutra is on npm.
 
 ## Storybook
 

@@ -79,7 +79,7 @@
 
     <section aria-labelledby="h-put">
       <h2 id="h-put">Put them in your project</h2>
-      <h3>1. Install Sutra</h3><p>Follow <a href="../getting-started/install.html">Install</a>. After that, both files are already in the folder <code>sutra</code>.</p><h3>2. Tell your AI where to look</h3><p>Most tools read one file in the main folder of your project. Which one do you use?</p><div class="su-segments" id="tool" role="radiogroup" aria-label="Your AI"><label class="su-segment"><input type="radio" name="tool" value="claude" checked><span>Claude Code</span></label><label class="su-segment"><input type="radio" name="tool" value="other"><span>Another one</span></label></div><div class="ways"><div class="way" data-way="claude"><div><p>Make a file called <code>CLAUDE.md</code> in the main folder, or open the one you have, and add this line. Claude Code then reads Sutra’s rules every time.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>@sutra/CLAUDE.md</code><span class="copy-note">Click to copy</span></button><p class="small">With npm: <code>@node_modules/sutra-design-system/CLAUDE.md</code></p></div></div><div class="way" data-way="other" data-away><div><p>Codex, Cursor and many others read <code>AGENTS.md</code>. Make that file in the main folder, or open the one you have, and add this.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>Before you build or change anything people see, read sutra/CLAUDE.md and follow it.</code><span class="copy-note">Click to copy</span></button><p class="small">In a chat without files, such as on a website, add both files to your message.</p></div></div></div><h3>3. Check that it worked</h3><p>Start a new chat and ask this. It should name three levels, and say that you never type a colour by hand.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>What are the rules for tokens in Sutra?</code><span class="copy-note">Click to copy</span></button>
+      <h3>1. Install Sutra</h3><p>Follow <a href="../getting-started/install.html">Install</a>. After that, both files are already in the folder <code>sutra</code>.</p><h3>2. Tell your AI where to look</h3><p>Most tools read one file in the main folder of your project. Which one do you use?</p><div class="su-segments" id="tool" role="radiogroup" aria-label="Your AI"><label class="su-segment"><input type="radio" name="tool" value="claude" checked><span>Claude Code</span></label><label class="su-segment"><input type="radio" name="tool" value="other"><span>Another one</span></label></div><div class="ways"><div class="way" data-way="claude"><div><p>Make a file called <code>CLAUDE.md</code> in the main folder, or open the one you have, and add this line. Claude Code then reads Sutra’s rules every time.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>@sutra/CLAUDE.md</code><span class="copy-note">Click to copy</span></button><p class="small">With npm: <code>@node_modules/usesutra/CLAUDE.md</code></p></div></div><div class="way" data-way="other" data-away><div><p>Codex, Cursor and many others read <code>AGENTS.md</code>. Make that file in the main folder, or open the one you have, and add this.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>Before you build or change anything people see, read sutra/CLAUDE.md and follow it.</code><span class="copy-note">Click to copy</span></button><p class="small">In a chat without files, such as on a website, add both files to your message.</p></div></div></div><h3>3. Check that it worked</h3><p>Start a new chat and ask this. It should name three levels, and say that you never type a colour by hand.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>What are the rules for tokens in Sutra?</code><span class="copy-note">Click to copy</span></button>
     </section>
 
     <section aria-labelledby="h-ask">
@@ -95,7 +95,7 @@ This file teaches you to design and build with Sutra, a design system for any we
 
 ## Which file to read for what
 
-The files are together in one folder: `sutra/` when it was downloaded, `node_modules/sutra-design-system/` when it came from npm. From npm, everything but the two `.md` files is in `dist/` inside it.
+The files are together in one folder: `sutra/` when it was downloaded, `node_modules/usesutra/` when it came from npm. From npm, everything but the two `.md` files is in `dist/` inside it.
 
 | You need | Read | When |
 |---|---|---|
@@ -123,7 +123,7 @@ The files are together in one folder: `sutra/` when it was downloaded, `node_mod
 &lt;script src="sutra/sutra.js" defer&gt;&lt;/script&gt;
 ```
 
-With npm: `import 'sutra-design-system/sutra.css'` and `import 'sutra-design-system'`, once, where the app starts.
+With npm: `import 'usesutra/sutra.css'` and `import 'usesutra'`, once, where the app starts.
 
 Then give the page its ground. Sutra styles only its own components, never the rest of the page:
 

@@ -1,7 +1,6 @@
 {
-  "name": "sutra-design-system",
+  "name": "usesutra",
   "version": "1.0.0",
-  "private": true,
   "license": "MIT",
   "author": "Kanishk Negi",
   "repository": { "type": "git", "url": "git+https://github.com/kanishknegi2003-ctrl/sutra.git", "directory": "package" },

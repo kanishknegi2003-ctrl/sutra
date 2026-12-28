@@ -4,7 +4,7 @@ This file teaches you to design and build with Sutra, a design system for any we
 
 ## Which file to read for what
 
-The files are together in one folder: `sutra/` when it was downloaded, `node_modules/sutra-design-system/` when it came from npm. From npm, everything but the two `.md` files is in `dist/` inside it.
+The files are together in one folder: `sutra/` when it was downloaded, `node_modules/usesutra/` when it came from npm. From npm, everything but the two `.md` files is in `dist/` inside it.
 
 | You need | Read | When |
 |---|---|---|
@@ -32,7 +32,7 @@ The files are together in one folder: `sutra/` when it was downloaded, `node_mod
 <script src="sutra/sutra.js" defer></script>
 ```
 
-With npm: `import 'sutra-design-system/sutra.css'` and `import 'sutra-design-system'`, once, where the app starts.
+With npm: `import 'usesutra/sutra.css'` and `import 'usesutra'`, once, where the app starts.
 
 Then give the page its ground. Sutra styles only its own components, never the rest of the page:
 
