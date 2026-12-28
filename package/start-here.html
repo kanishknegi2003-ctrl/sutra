@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My first Sutra page</title>
+
+  <!-- These two lines bring Sutra in. Leave them as they are. -->
+  <link rel="stylesheet" href="sutra.css">
+  <script src="sutra.js" defer></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: var(--su-space-40) var(--su-space-20);
+      background: var(--su-color-surface-extra-dark);
+      color: var(--su-color-text-default);
+      font: 16px/21px var(--su-font-component-family);
+    }
+    .page { display: grid; gap: var(--su-space-20); justify-items: center; max-width: 480px; margin: 0 auto; text-align: center; }
+    .page h1 { margin: 0; font: 700 28px/36px var(--su-font-component-family); }
+    .page p { margin: 0; color: var(--su-color-text-body-1); }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- Change the words between > and < to your own. -->
+    <h1>It works!</h1>
+    <p>This is your first page with Sutra. Dinner is almost ready.</p>
+
+    <div class="su-chips" role="group" aria-label="Your biryani">
+      <label class="su-chip"><input type="checkbox" checked><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Extra spicy</span></label>
+      <label class="su-chip"><input type="checkbox"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>No onions</span></label>
+    </div>
+
+    <button type="button" class="btn" data-type="primary" data-size="md">Pay ₹200</button>
+
+    <!-- PASTE HERE: copy a component from https://usesutra.vercel.app/components.html and paste it below this line. -->
+
+
+  </main>
+</body>
+</html>

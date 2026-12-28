@@ -22,6 +22,9 @@
   }
   $$('[data-example]').forEach(el => draw(el, $('.example code', el.closest('section')) && $('code', el.closest('.example')).textContent));
 
+  // The page that is in the zip. tools/package.py puts it in the template.
+  $$('[data-shown]').forEach(el => draw(el, $('template', el.parentElement).innerHTML));
+
   /* ---------- Your own colour ---------- */
   const brand = $('#brand'), look = $('#own-try'), own = $('#own-code code');
   if (brand) {

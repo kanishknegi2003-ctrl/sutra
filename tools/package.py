@@ -4,7 +4,7 @@ Also the master files of the tokens, what an AI reads (components.md, and the li
 The Tokens and Getting started pages have buttons to download them.
 
 Run: python3 tools/package.py. It writes package/dist/ anew. Never change those files by hand.
-package/package.json, package/README.md and the words of package/CLAUDE.md are written by hand.
+package/package.json, package/README.md, package/start-here.html and the words of package/CLAUDE.md are written by hand.
 It needs node, and once: cd storybook && npm install.
 """
 import glob, html, json, os, re, shutil, subprocess, zipfile
@@ -72,9 +72,17 @@ page = read('getting-started/ai.html')
 shown = re.sub(r'(<!--guide-->).*?(<!--/guide-->)', lambda m: m[1] + html.escape(read('package/CLAUDE.md').strip(), quote=False) + m[2], page, flags=re.S)
 if shown != page: open('getting-started/ai.html', 'w', encoding='utf-8').write(shown)
 
+# The Install page shows start-here.html, the page in the zip that beginners open first.
+start = read('package/start-here.html')
+style = re.sub(r'\s*body \{.*?\}', '', re.search(r'<style>(.*?)</style>', start, re.S)[1], flags=re.S).strip()
+piece = f'<style>{style}</style>' + re.sub(r'\s*<!--.*?-->', '', re.search(r'<main.*?</main>', start, re.S)[0], flags=re.S)
+page = read('getting-started/install.html')
+shown = re.sub(r'(<!--start-->).*?(<!--/start-->)', lambda m: m[1] + piece + m[2], page, flags=re.S)
+if shown != page: open('getting-started/install.html', 'w', encoding='utf-8').write(shown)
+
 # Everything in one download. The fixed date keeps the file the same when nothing changed.
 with zipfile.ZipFile('package/sutra.zip', 'w', zipfile.ZIP_DEFLATED) as box:
-    for f in sorted(glob.glob(f'{OUT}/**/*.*', recursive=True)) + [f'package/{n}.md' for n in ('CLAUDE', 'README', 'components')] + ['package/LICENSE']:
+    for f in sorted(glob.glob(f'{OUT}/**/*.*', recursive=True)) + [f'package/{n}.md' for n in ('CLAUDE', 'README', 'components')] + ['package/LICENSE', 'package/start-here.html']:
         box.writestr(zipfile.ZipInfo('sutra/' + (f[len(OUT) + 1:] if f.startswith(OUT) else os.path.basename(f)), (2026, 1, 1, 0, 0, 0)), open(f, 'rb').read(), zipfile.ZIP_DEFLATED)
 
 for f in ('css', 'js'):

@@ -17,7 +17,9 @@ import 'usesutra/sutra.css';
 import 'usesutra';
 ```
 
-Or without npm:
+New to code? [Download sutra.zip](https://usesutra.vercel.app/package/sutra.zip), open it and double-click `start-here.html`. That's a page you can change right away.
+
+In your own page, without npm:
 
 1. [Download sutra.zip](https://usesutra.vercel.app/package/sutra.zip) and put the `sutra` folder in your project.
 2. Add two lines to your page:

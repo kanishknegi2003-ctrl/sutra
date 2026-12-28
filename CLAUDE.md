@@ -20,7 +20,7 @@ These rules are what we have agreed so far. Follow them for every new or changed
 | `components/NAME.html`, `NAME-docs.js` | Its page on the website |
 | `components/docs.css`, `docs-kit.js`, `demo.css` | Only for the website around the components |
 | `assets/icons/` | The icons, one file each |
-| `package/` | What other people install: `dist/sutra.css`, `dist/sutra.js` and the font, made by `tools/package.py`. `package.json`, `README.md` and the words of `CLAUDE.md` are written by hand; `components.md` is made. The master files `dist/tokens.css`, `dist/tokens.json` and `sutra.zip` are what the buttons on the Tokens pages download |
+| `package/` | What other people install: `dist/sutra.css`, `dist/sutra.js` and the font, made by `tools/package.py`. `package.json`, `README.md` and the words of `CLAUDE.md` are written by hand; `components.md` is made. `start-here.html` is only in the zip: the page a beginner opens first, which the Install page shows. The master files `dist/tokens.css`, `dist/tokens.json` and `sutra.zip` are what the buttons on the Tokens pages download |
 | `storybook/` | The Storybook, with its own packages. `guide.mjs` writes what an AI reads. `make.mjs` writes `stories/` from the component pages. `kit.js` turns a page's description into stories |
 | `404.html`, `vercel.json`, `tools/site.mjs` | Going live: Vercel runs `site.mjs`, which puts the website and Storybook (at `/storybook`) in `site-build/`. A new top folder must be added to its list. `assets/share.png` is what people see when they share a link |
 | `tools/` | `stamp.py`, `check-foundations.py`, `tokens.py`, `icons.py` and `package.py`, see below |
