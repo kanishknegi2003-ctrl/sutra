@@ -1,0 +1,13 @@
+/* Pagination. Add it after shared.css. The number of boxes stays the same from page to page, so the arrows don't move under your finger. */
+.su-pages{display:flex;align-items:center;justify-content:center;gap:var(--su-pagination-gap);width:100%;max-width:400px;font:var(--su-font-component-weight) var(--su-pagination-text-md-font-size)/var(--su-pagination-text-md-line-height) var(--su-font-component-family);font-variant-numeric:tabular-nums;color:var(--su-ink,var(--su-pagination-color-default));-webkit-font-smoothing:antialiased}
+.su-page{flex:0 1 37px;min-width:0;display:grid;place-items:center;height:var(--su-pagination-size-md);margin:0;padding:0;border:0;border-radius:var(--su-pagination-radius);background:none;color:var(--su-ink,var(--su-pagination-color-default));font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s}
+.su-page svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+.su-page:is(:hover,[data-state=hover]):not([aria-disabled=true],[aria-current]){background:var(--su-page-hover,var(--su-pagination-fill-hover));color:var(--su-ink,var(--su-pagination-color-hover))}
+.su-page[aria-current]{background:var(--su-pagination-fill-current);color:var(--su-pagination-color-current)}
+.su-page:is(:focus-visible,[data-state=focused]){outline:var(--su-pagination-focus-ring-width) solid var(--su-pagination-focus-ring-color);outline-offset:1px}
+.su-page[aria-disabled=true]{color:var(--su-page-off,var(--su-pagination-color-disabled));cursor:not-allowed}
+.su-pages>i{flex:0 1 37px;text-align:center;font-style:normal;color:var(--su-note,var(--su-pagination-dots-color))}
+.su-pages>span{flex:1;text-align:center}
+.su-pages[data-size=small]{font:var(--su-font-component-weight) var(--su-pagination-text-sm-font-size)/var(--su-pagination-text-sm-line-height) var(--su-font-component-family)}.su-pages[data-size=small] .su-page{flex-basis:29px;height:var(--su-pagination-size-sm)}.su-pages[data-size=small] .su-page svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}.su-pages[data-size=small]>i{flex-basis:29px}
+.su-pages[data-look=short]{max-width:220px}
+@supports (corner-shape:superellipse(2)){.su-page{border-radius:calc(var(--su-pagination-radius)*2);corner-shape:superellipse(2.13)}.su-pages[data-size=small] .su-page{border-radius:min(var(--su-pagination-radius)*2,14.5px);corner-shape:superellipse(1.975)}}

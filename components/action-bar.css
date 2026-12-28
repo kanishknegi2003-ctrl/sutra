@@ -1,0 +1,18 @@
+/* Bottom action bar. Add it after shared.css and button.css. What to do next, always in reach at the bottom of the screen.
+   It touches three edges of the screen, so it has no round corners. The main button is on the right and takes the room that is left.
+   data-hides lets it slide away while people scroll down; action-bar.js brings it back when they scroll up. */
+.su-actions{--su-ink:initial;--su-note:initial;--su-good:initial;--su-rail:initial;position:sticky;z-index:5;bottom:0;display:grid;grid-template-columns:minmax(0,1fr);width:100%;background:var(--su-action-bar-fill);box-shadow:inset 0 1px 0 var(--su-action-bar-border);color:var(--su-action-bar-amount-color);font:var(--su-font-component-weight) var(--su-action-bar-text-font-size)/var(--su-action-bar-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased;transition:transform .4s var(--su-ease),visibility .4s}
+.su-actions[data-away]{transform:translateY(100%);visibility:hidden}
+.su-actions-row{display:flex;align-items:center;gap:var(--su-action-bar-gap);padding:var(--su-action-bar-padding-y) var(--su-action-bar-padding-x);padding-bottom:max(var(--su-action-bar-padding-y),env(safe-area-inset-bottom))}
+.su-actions-row>.btn{flex:1 1 0;min-width:0}.su-actions-row .lab{overflow:hidden;text-overflow:ellipsis}
+.su-actions-sum{flex:none;margin-right:var(--su-action-bar-gap);font-variant-numeric:tabular-nums}.su-actions-sum small{display:block;font:var(--su-font-component-weight) var(--su-action-bar-label-font-size)/var(--su-action-bar-label-line-height) var(--su-font-component-family);color:var(--su-action-bar-label-color)}.su-actions-sum b{display:block;font:var(--su-font-component-weight) var(--su-action-bar-amount-font-size)/var(--su-action-bar-amount-line-height) var(--su-font-component-family)}
+/* A button with only an icon, as tall as the others. It keeps its own size. */
+.su-actions-row>.btn[data-icon]{flex:none;width:var(--su-size-control-lg);height:var(--su-size-control-lg);padding:0}
+/* One line above the buttons. */
+.su-actions-note{display:flex;align-items:center;justify-content:center;gap:var(--su-space-6);padding:var(--su-space-6) var(--su-action-bar-padding-x);background:var(--tone-soft);color:var(--tone);font:var(--su-font-component-weight) var(--su-action-bar-note-font-size)/var(--su-action-bar-note-line-height) var(--su-font-component-family);text-align:center;transition:background .25s,color .25s}
+.su-actions-note svg{flex:none;width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+/* Busy: the button keeps its size and can't be pressed twice. */
+.su-actions .btn[aria-busy=true]{pointer-events:none}.su-actions .btn .su-spin i{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}.su-actions .btn .su-spin{--fill:currentColor;color:inherit}
+@media (max-width:340px){.su-actions-row{padding-inline:var(--su-space-12)}}
+/* Its own colours for each tone. */
+.su-actions-note[data-tone=brand]{}.su-actions-note[data-tone=info]{}.su-actions-note[data-tone=success]{--tone:var(--su-action-bar-note-color-success);--tone-soft:var(--su-action-bar-note-fill-success)}.su-actions-note[data-tone=warning]{--tone:var(--su-action-bar-note-color-warning);--tone-soft:var(--su-action-bar-note-fill-warning)}.su-actions-note[data-tone=error]{--tone:var(--su-action-bar-note-color-error);--tone-soft:var(--su-action-bar-note-fill-error)}.su-actions-note[data-tone=neutral]{}

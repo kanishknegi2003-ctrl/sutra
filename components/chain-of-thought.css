@@ -1,0 +1,12 @@
+/* Chain of thought. Add it after ai.css, list-item.css, progress.css and button.css. What the AI is doing for you, one step at a time. A step opens to show what it found.
+   data-state on a step: waiting, running, done, failed or skipped. Setting it is enough, the mark changes by itself. */
+.su-chain-steps{display:grid;margin:var(--su-space-4) calc(var(--su-space-8)*-1) 0;padding:0;list-style:none}
+.su-chain-steps li{margin:0}.su-chain-steps .su-item{transition:background .2s,color .25s}
+.su-chain-steps li:is([data-state=waiting],[data-state=skipped])>.su-item:not(:hover){color:var(--su-note,var(--su-chain-of-thought-text-color-waiting))}
+.su-chain-steps li[data-state=waiting]>.su-item{cursor:default;background:none}.su-chain-steps li[data-state=waiting]>.su-item .su-item-end{visibility:hidden}
+.su-chain-steps li[data-state=failed]>.su-item small.su-chain-now{color:var(--su-bad,var(--su-chain-of-thought-text-color-failed))}
+.su-chain-more{padding:0 var(--su-chain-of-thought-padding-x) var(--su-space-8) var(--su-chain-of-thought-indent);font:var(--su-font-component-weight) var(--su-chain-of-thought-text-font-size)/var(--su-chain-of-thought-text-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-chain-of-thought-detail-color));overflow-wrap:anywhere}
+.su-chain-more ul{display:grid;gap:var(--su-space-2);margin:0;padding:0;list-style:none}.su-chain-more li{display:flex;justify-content:space-between;gap:var(--su-space-12)}
+.su-chain-more p{margin:0 0 var(--su-space-4);color:var(--su-ink,var(--su-chain-of-thought-text-color-default))}.su-chain .su-item[aria-expanded=true] .su-turn{transform:rotate(180deg)}
+/* What ai.css and list-item.css take from this component. */
+.su-chain{--ai-ink:var(--su-chain-of-thought-text-color-default);--ai-note:var(--su-chain-of-thought-detail-color);--ai-size:var(--su-chain-of-thought-text-font-size);--ai-lh:var(--su-chain-of-thought-text-line-height);--ai-mark:var(--su-chain-of-thought-mark-size);--ai-run:var(--su-chain-of-thought-mark-color-running);--ai-done:var(--su-chain-of-thought-mark-color-done);--ai-failed:var(--su-chain-of-thought-mark-color-failed);--ai-wait:var(--su-chain-of-thought-mark-color-waiting);--item-h:var(--su-chain-of-thought-height);--item-py:var(--su-chain-of-thought-padding-y);--item-px:var(--su-chain-of-thought-padding-x);--item-r:var(--su-chain-of-thought-radius);--item-ring:var(--su-chain-of-thought-focus-ring-color);--item-ring-width:var(--su-chain-of-thought-focus-ring-width)}

@@ -1,0 +1,21 @@
+/* Confirmation. Add it after ai.css, checkbox.css and button.css. The AI asks before it does something that matters, such as paying.
+   data-state: asking, allowed or refused. Once it is answered only one line stays, with a way back. data-tone="error" is for things that can't be undone. */
+.su-confirm-icon{position:relative;flex:none;display:grid;place-items:center;width:var(--su-confirmation-icon-box-size);height:var(--su-confirmation-icon-box-size);border-radius:var(--su-confirmation-icon-box-radius);background:var(--su-confirmation-icon-box-fill-default);color:var(--su-confirmation-icon-color-default);transition:background .3s,color .3s}
+@supports (corner-shape:superellipse(2)){.su-confirm-icon{border-radius:calc(var(--su-confirmation-icon-box-radius)*2);corner-shape:superellipse(2.13)}}
+.su-confirm[data-tone=error] .su-confirm-icon{background:var(--su-confirmation-icon-box-fill-danger);color:var(--su-confirmation-icon-color-danger)}
+.su-confirm .su-ai-top{gap:var(--su-space-8)}
+.su-confirm-icon svg{width:var(--su-confirmation-icon-size);height:var(--su-confirmation-icon-size);grid-area:1/1;transition:opacity .2s,transform .3s var(--su-ease)}
+.su-confirm[data-state=allowed] .su-confirm-icon{background:var(--su-confirmation-icon-box-fill-allowed);color:var(--su-confirmation-icon-color-allowed)}.su-confirm[data-state=refused] .su-confirm-icon{background:var(--su-confirmation-icon-box-fill-refused);color:var(--su-confirmation-icon-color-refused)}
+.su-confirm:not([data-state=asking]) .su-confirm-icon [data-ask],.su-confirm:not([data-state=allowed]) .su-confirm-icon [data-yes],.su-confirm:not([data-state=refused]) .su-confirm-icon [data-no]{opacity:0;transform:scale(.5)}
+.su-confirm .su-ai-top .btn{transition:opacity .25s}.su-confirm[data-state=asking] .su-ai-top .btn{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+/* While it asks, the hidden Undo takes no room. */
+.su-confirm[data-state=asking] .su-ai-top .btn{position:absolute}
+.su-confirm-more{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transition:grid-template-rows .4s var(--su-ease),opacity .25s}/* Everything below starts where the words start. */
+.su-confirm-more>div{min-height:0;padding-left:var(--su-space-40);overflow:hidden}
+.su-confirm:not([data-state=asking]) .su-confirm-more{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .4s var(--su-ease),opacity .25s,visibility .4s}
+.su-confirm dl{display:grid;gap:var(--su-space-2);margin:0;padding:var(--su-space-8) 0 var(--su-space-4);font:var(--su-font-component-weight) var(--su-confirmation-text-font-size)/var(--su-confirmation-text-line-height) var(--su-font-component-family)}
+.su-confirm dl>div{display:flex;justify-content:space-between;gap:var(--su-space-16)}.su-confirm dt{color:var(--su-note,var(--su-confirmation-detail-color))}.su-confirm dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.su-confirm .field{--field-width:100%;padding:0 1px}
+.su-confirm-foot{display:flex;gap:var(--su-space-8);padding:var(--su-space-8) 0 1px}.su-confirm-foot .btn::before{content:"";position:absolute;inset:-8px 0}
+/* What ai.css and list-item.css take from this component. */
+.su-confirm{--ai-ink:var(--su-confirmation-text-color);--ai-note:var(--su-confirmation-detail-color);--ai-size:var(--su-confirmation-text-font-size);--ai-lh:var(--su-confirmation-text-line-height)}

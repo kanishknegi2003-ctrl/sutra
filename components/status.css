@@ -1,0 +1,14 @@
+/* Status. Add it after shared.css. Says how something is doing. Always use a word with it, so colour is never the only sign. */
+.su-status{display:inline-flex;align-items:center;gap:var(--su-status-gap);max-width:100%;height:var(--su-size-control-md);color:var(--su-ink,var(--su-status-color-default));font:var(--su-font-component-weight) var(--su-status-text-default-font-size)/var(--su-status-text-default-line-height) var(--su-font-component-family);white-space:nowrap;-webkit-font-smoothing:antialiased;transition:color .2s}
+.su-status i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tone);transition:background .2s}
+.su-status[data-tone=neutral] i{background:none;box-shadow:inset 0 0 0 var(--su-border-size-2) var(--tone)}
+.su-status svg{flex:none;width:var(--su-status-icon-size-default);height:var(--su-status-icon-size-default);color:var(--tone);transition:color .2s}
+.su-status span{overflow:hidden;text-overflow:ellipsis}
+.su-status small{font:var(--su-font-component-weight) var(--su-status-text-small-font-size)/var(--su-status-text-small-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-status-color-second))}
+/* In a box, 29px tall with 8px corners. */
+.su-status[data-boxed]{height:var(--su-status-box-height);padding:0 var(--su-status-box-padding-x);border-radius:var(--su-status-box-radius);background:var(--tone-soft);color:var(--su-status-box-color-default);font:var(--su-font-component-weight) var(--su-status-text-small-font-size)/var(--su-status-text-small-line-height) var(--su-font-component-family)}
+.su-status[data-boxed]{--su-note:var(--su-status-box-color-second)}
+.su-status[data-boxed] svg{width:var(--su-status-icon-size-box);height:var(--su-status-icon-size-box);margin:0 calc(var(--su-space-4)*-1) 0 calc(var(--su-space-2)*-1)}.su-status[data-boxed] i{margin-right:calc(var(--su-space-2)*-1)}
+@supports (corner-shape:superellipse(2)){.su-status[data-boxed]{border-radius:min(var(--su-status-box-radius)*2,14.5px);corner-shape:superellipse(1.975)}}
+/* Its own colours for each tone. */
+.su-status[data-tone=brand]{--tone:var(--su-status-dot-fill-brand);--tone-soft:var(--su-status-box-fill-brand)}.su-status[data-tone=info]{--tone:var(--su-status-dot-fill-info);--tone-soft:var(--su-status-box-fill-info)}.su-status[data-tone=success]{--tone:var(--su-status-dot-fill-success);--tone-soft:var(--su-status-box-fill-success)}.su-status[data-tone=warning]{--tone:var(--su-status-dot-fill-warning);--tone-soft:var(--su-status-box-fill-warning)}.su-status[data-tone=error]{--tone:var(--su-status-dot-fill-error);--tone-soft:var(--su-status-box-fill-error)}.su-status[data-tone=neutral]{--tone:var(--su-status-dot-fill-neutral);--tone-soft:var(--su-status-box-fill-neutral)}

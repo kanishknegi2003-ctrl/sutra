@@ -1,0 +1,20 @@
+/* Avatar. Add it after shared.css. The initials sit under the picture, so they show while it loads or if it fails.
+   data-size: 24, 32, 40, 56 or 80. data-shape="square" uses the radius rule. */
+.su-avatar{--side:var(--su-avatar-size-md);position:relative;display:inline-grid;place-items:center;flex:none;width:var(--side);height:var(--side);border-radius:var(--su-avatar-radius-round);background:var(--tone-soft,var(--su-avatar-fill-neutral));color:var(--tone,var(--su-avatar-color-neutral));font:var(--su-font-component-weight) calc(var(--side)*.38)/1 var(--su-font-component-family);letter-spacing:.01em;-webkit-font-smoothing:antialiased;transition:width .3s var(--su-ease),height .3s var(--su-ease),font-size .3s var(--su-ease),background .25s,color .25s}
+.su-avatar[data-size="24"]{--side:var(--su-avatar-size-xs)}.su-avatar[data-size="32"]{--side:var(--su-avatar-size-sm)}.su-avatar[data-size="56"]{--side:56px}.su-avatar[data-size="80"]{--side:80px}
+.su-avatar>*{grid-area:1/1}
+.su-avatar img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-fit:cover;transition:opacity .3s}
+.su-avatar img[data-failed]{opacity:0}
+.su-avatar svg{width:60%;height:60%;fill:currentColor}
+/* The mark that shows if someone is around. On a circle it sits on the edge. */
+.su-avatar-mark{position:absolute;right:calc(var(--side)*.146);bottom:calc(var(--side)*.146);width:max(8px,calc(var(--side)*.24));height:max(8px,calc(var(--side)*.24));border-radius:50%;background:var(--su-avatar-mark-fill-around);box-shadow:0 0 0 var(--su-avatar-mark-ring-width) var(--su-ground,var(--su-color-level-card));transform:translate(50%,50%);transition:background .25s}
+.su-avatar-mark[data-is=busy]{background:var(--su-avatar-mark-fill-busy)}.su-avatar-mark[data-is=away]{background:var(--su-avatar-mark-fill-away)}
+.su-avatar[data-shape=square]{border-radius:var(--su-avatar-radius-md)}.su-avatar[data-shape=square][data-size="32"]{border-radius:var(--su-avatar-radius-sm)}.su-avatar[data-shape=square] .su-avatar-mark{right:1px;bottom:1px;transform:translate(25%,25%)}
+.su-avatar[data-shape=square][data-size="24"]{border-radius:var(--su-avatar-radius-xs)}.su-avatar[data-shape=square][data-size="56"]{border-radius:var(--su-avatar-radius-lg)}.su-avatar[data-shape=square][data-size="80"]{border-radius:var(--su-avatar-radius-xl)}
+/* A group: they overlap by a quarter. */
+.su-avatars{display:inline-flex}.su-avatars .su-avatar{box-shadow:0 0 0 var(--su-avatar-mark-ring-width) var(--su-ground,var(--su-color-level-card))}.su-avatars .su-avatar+.su-avatar{margin-left:calc(var(--side)*-.25)}
+@supports (corner-shape:superellipse(2)){
+  .su-avatar[data-shape=square]{border-radius:calc(var(--su-avatar-radius-md)*2);corner-shape:superellipse(2.13)}.su-avatar[data-shape=square][data-size="32"]{border-radius:calc(var(--su-avatar-radius-sm)*2)}.su-avatar[data-shape=square][data-size="24"]{border-radius:calc(var(--su-avatar-radius-xs)*2)}.su-avatar[data-shape=square][data-size="56"]{border-radius:calc(var(--su-avatar-radius-lg)*2)}.su-avatar[data-shape=square][data-size="80"]{border-radius:calc(var(--su-avatar-radius-xl)*2)}
+}
+/* Its own colours for each tone. */
+.su-avatar[data-tone=brand]{--tone:var(--su-avatar-color-brand);--tone-soft:var(--su-avatar-fill-brand)}.su-avatar[data-tone=info]{--tone:var(--su-avatar-color-info);--tone-soft:var(--su-avatar-fill-info)}.su-avatar[data-tone=success]{--tone:var(--su-avatar-color-success);--tone-soft:var(--su-avatar-fill-success)}.su-avatar[data-tone=warning]{--tone:var(--su-avatar-color-warning);--tone-soft:var(--su-avatar-fill-warning)}.su-avatar[data-tone=error]{--tone:var(--su-avatar-color-error);--tone-soft:var(--su-avatar-fill-error)}.su-avatar[data-tone=neutral]{--tone:var(--su-avatar-color-neutral);--tone-soft:var(--su-avatar-fill-neutral)}

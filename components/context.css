@@ -1,0 +1,14 @@
+/* Context. Add it after ai.css and button.css. How much fits in the AI's head, and what fills it. Each part has --n, its share in percent. It needs no JavaScript.
+   data-tone="warning" when it is nearly full and "error" when it is. Point at a part and the others step back. */
+@property --n{syntax:'<number>';inherits:true;initial-value:0}
+.su-context-top{display:flex;align-items:center;justify-content:space-between;gap:var(--su-space-12);min-height:var(--su-size-control-sm)}.su-context-top>span{min-width:0}
+.su-context[data-tone=warning] small[role=status]{color:var(--su-context-number-color-warning)}.su-context[data-tone=error] small[role=status]{color:var(--su-context-number-color-full)}
+.su-context-top .btn::before{content:"";position:absolute;inset:-8px 0}
+.su-context-bar{display:flex;gap:var(--su-context-bar-gap);height:12px;margin:var(--su-space-12) 0;border-radius:var(--su-context-bar-radius);overflow:hidden;background:var(--su-context-bar-fill-free)}
+.su-context-bar i{flex:0 1 auto;width:calc(var(--n)*1%);background:var(--part,var(--su-context-bar-fill-first));transition:width .5s var(--su-ease),opacity .2s}
+.su-context ul{display:grid;gap:var(--su-space-2);margin:0 calc(var(--su-space-8)*-1) calc(var(--su-space-8)*-1);padding:0;list-style:none}
+.su-context li{display:flex;align-items:center;gap:var(--su-space-8);margin:0;padding:var(--su-context-row-padding-y) var(--su-context-row-padding-x);border-radius:var(--su-corner-radius-8);font:var(--su-font-component-weight) var(--su-context-text-font-size)/var(--su-context-text-line-height) var(--su-font-component-family);transition:background .2s}
+.su-context :is(.su-context-bar i,li):nth-child(2){--part:var(--su-context-bar-fill-second)}.su-context :is(.su-context-bar i,li):nth-child(3){--part:var(--su-context-bar-fill-third)}.su-context li:hover{background:var(--su-context-row-fill-hover)}.su-context li i{flex:none;width:var(--su-space-12);height:var(--su-space-12);border-radius:var(--su-context-dot-radius);background:var(--part,var(--su-context-bar-fill-first))}.su-context li span{flex:1;min-width:0}.su-context li b{color:var(--su-context-number-color-default);font-variant-numeric:tabular-nums}
+.su-context:has(li:nth-child(1):hover) .su-context-bar i:not(:nth-child(1)),.su-context:has(li:nth-child(2):hover) .su-context-bar i:not(:nth-child(2)),.su-context:has(li:nth-child(3):hover) .su-context-bar i:not(:nth-child(3)),.su-context:has(li:nth-child(4):hover) .su-context-bar i:not(:nth-child(4)){opacity:.3}
+/* What ai.css and list-item.css take from this component. */
+.su-context{--ai-pad:var(--su-context-padding);--ai-r:var(--su-context-radius);--ai-fill:var(--su-context-fill);--ai-edge:var(--su-context-border);--ai-line:var(--su-context-border-width);--ai-ink:var(--su-context-text-color)}

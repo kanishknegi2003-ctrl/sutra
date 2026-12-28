@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060713">
+<title>Sutra</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #060713; }
+  #intro { position: fixed; inset: 0; overflow: hidden; background: #060713; }
+  /* Preview control. Remove it, and the lines marked below, on the real site. */
+  #replay {
+    position: fixed; right: 20px; bottom: 20px; padding: 10px 16px; border: 0; border-radius: 99px;
+    font: 500 14px/20px system-ui, sans-serif; color: #fff; background: rgb(255 255 255 / .1); cursor: pointer;
+    opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s, background .2s;
+  }
+  #replay.on { opacity: 1; visibility: visible; }
+  #replay:hover { background: rgb(255 255 255 / .18); }
+  #replay:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div id="intro"></div>
+<button id="replay" type="button">Replay</button>
+<script src="sutra-intro.js"></script>
+<script>
+  const replay = document.getElementById('replay'); // preview only
+  const intro = SutraIntro.mount(document.getElementById('intro'), {
+    speed: 1,
+    onComplete() {
+      replay.classList.add('on'); // preview only
+      // Reveal your site here.
+    }
+  });
+  // Any click or key skips to the finished mark.
+  document.getElementById('intro').addEventListener('click', () => intro.skip());
+  addEventListener('keydown', e => { if (e.key === 'Escape') intro.skip(); });
+  replay.addEventListener('click', () => { replay.classList.remove('on'); intro.replay(); }); // preview only
+</script>
+</body>
+</html>

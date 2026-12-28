@@ -1,0 +1,11 @@
+/* Terminal. Add it after ai.css, badge.css and progress.css. What the AI runs on the computer and what comes back. The newest line stays in view.
+   data-kind on a line: run for a command, good, bad or note. data-busy while something runs. */
+.su-term.su-ai{padding:0;overflow:hidden}
+.su-term>.su-ai-top{padding:var(--su-terminal-padding-top) var(--su-terminal-padding-x);border-bottom:var(--su-terminal-border-width) solid var(--su-terminal-divider)}.su-term .su-ai-top>svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20);color:var(--su-color-text-body-2)}
+.su-term-lines{height:var(--su-term-height,216px);margin:0 1px 1px;padding:var(--su-terminal-padding-top) var(--su-terminal-padding-x) var(--su-space-20);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--su-terminal-border) transparent;font:var(--su-font-code-weight) var(--su-terminal-text-font-size)/var(--su-terminal-text-line-height) var(--su-font-code-family);color:var(--su-terminal-text-color-output);tab-size:2;outline:none}
+.su-term-lines:focus-visible{box-shadow:inset 0 0 0 var(--su-terminal-focus-ring-width) var(--su-terminal-focus-ring-color)}
+.su-term-lines p{margin:0;min-height:18px;white-space:pre-wrap;overflow-wrap:anywhere}.su-term-lines p[data-kind=run]{color:var(--su-terminal-text-color-command)}.su-term-lines p[data-kind=run]:not(:first-child){margin-top:var(--su-space-8)}.su-term-lines p[data-kind=run]::before{content:"$ ";color:var(--su-terminal-sign-color)}
+.su-term-lines p[data-kind=good]{color:var(--su-terminal-result-color-success)}.su-term-lines p[data-kind=bad]{color:var(--su-terminal-result-color-error)}.su-term-lines p[data-kind=note]{color:var(--su-terminal-text-color-note)}
+.su-term[data-busy] .su-term-lines p:last-child::after{content:"";display:inline-block;width:8px;height:15px;margin-left:var(--su-space-2);border-radius:2px;background:var(--su-terminal-cursor-fill);vertical-align:-3px;animation:su-ai-caret 1s ease-in-out infinite alternate}
+/* What ai.css and list-item.css take from this component. */
+.su-term{--ai-r:var(--su-terminal-radius);--ai-fill:var(--su-terminal-fill);--ai-edge:var(--su-terminal-border);--ai-line:var(--su-terminal-border-width);--ai-caret:var(--su-terminal-cursor-fill)}

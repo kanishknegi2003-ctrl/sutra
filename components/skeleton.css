@@ -1,0 +1,12 @@
+/* Skeleton. Add it after shared.css. Grey shapes that hold the place of something still loading.
+   .su-load holds both the shapes (.su-bones) and the real thing. Set aria-busy="false" and one fades into the other, with no jump. */
+.su-load{display:grid;width:100%}.su-load>*{grid-area:1/1;min-width:0;transition:opacity .35s,visibility .35s}
+.su-load:not([aria-busy=false])>:not(.su-bones),.su-load[aria-busy=false]>.su-bones{opacity:0;visibility:hidden}
+.su-bones{--bone:var(--su-bone,var(--su-skeleton-fill-base));--shine:var(--su-shine,var(--su-skeleton-fill-shine))}
+.su-bone{display:block;height:100%;border-radius:var(--su-skeleton-line-radius);background:linear-gradient(100deg,var(--bone) 40%,var(--shine) 50%,var(--bone) 60%) 0 0/200vw 100vh fixed var(--bone);animation:su-shine var(--su-shimmer) infinite}
+@keyframes su-shine{from{background-position:100vw 0}to{background-position:-100vw 0}}
+[data-look=pulse]>.su-bones .su-bone{background:var(--bone);animation:su-breathe 1.4s ease-in-out infinite alternate}
+@keyframes su-breathe{to{background-color:var(--shine)}}
+[data-look=still]>.su-bones .su-bone{background:var(--bone);animation:none}
+.su-bone[data-shape=line]{height:13px;margin:var(--su-space-4) 0}.su-bone[data-shape=small]{height:10px;margin:var(--su-space-4) 0}.su-bone[data-shape=round]{border-radius:50%}
+@media (prefers-reduced-motion:reduce){.su-bones .su-bone{background:var(--bone)!important;animation:none!important}}

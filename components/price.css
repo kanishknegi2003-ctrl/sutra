@@ -1,0 +1,12 @@
+/* Price. Add it after shared.css. The number people pay is the largest and brightest. What it was before is crossed out and quiet. */
+.su-price{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:var(--su-space-2) var(--su-price-gap);color:var(--su-note,var(--su-price-before-color));font:var(--su-font-component-weight) var(--su-price-before-font-size)/var(--su-price-before-line-height) var(--su-font-component-family);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.su-price b{font:var(--su-font-component-weight) var(--su-price-now-md-font-size)/var(--su-price-now-md-line-height) var(--su-font-component-family);color:var(--su-ink,var(--su-price-now-color-default));transition:font-size .3s var(--su-ease)}
+.su-price s{color:var(--su-note,var(--su-price-before-color))}
+.su-price[data-size=small] b{font-size:var(--su-price-now-sm-font-size);line-height:var(--su-price-now-sm-line-height)}.su-price[data-size=large]{font:var(--su-font-component-weight) var(--su-font-component-c16-size)/var(--su-font-component-c16-line-height) var(--su-font-component-family)}.su-price[data-size=large] b{font-size:var(--su-price-now-lg-font-size);line-height:var(--su-price-now-lg-line-height)}
+.su-price em{font-style:normal;color:var(--su-good,var(--su-price-saving-color))}
+.su-price em[data-tag]{align-self:center;padding:var(--su-space-2) var(--su-space-6);border-radius:var(--su-price-tag-radius);background:var(--su-price-tag-fill-default);color:var(--su-price-tag-color)}
+.su-price em[data-tag=brand]{background:var(--su-price-tag-fill-members)}
+.su-price em[data-code]{align-self:center;padding:0 var(--su-space-6);border-radius:var(--su-price-tag-radius);border:var(--su-border-size-1) dashed var(--su-price-coupon-border);color:var(--su-brand,var(--su-price-coupon-color))}
+.su-price[data-stack]{display:inline-grid;justify-items:start}
+.su-price[data-off] b{color:var(--su-price-now-color-sold-out);text-decoration:line-through}
+@supports (corner-shape:superellipse(2)){.su-price em:is([data-tag],[data-code]){border-radius:calc(var(--su-price-tag-radius)*2);corner-shape:superellipse(2.13)}}

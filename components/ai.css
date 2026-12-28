@@ -1,0 +1,38 @@
+/* Shared by the AI components. Add it after shared.css and field.css, and before their own files.
+   .su-ai is the frame, .su-ai-shine the words that shine while the AI is busy, and .su-ai-word one word that has just been written. */
+.su-ai{--su-ink:initial;--su-note:initial;--su-ground:var(--ai-fill,var(--su-color-surface-default));--su-rail:initial;--su-rail-ink:initial;--su-good:initial;--su-brand:initial;--su-bad:initial;display:block;width:100%;margin:0;padding:var(--ai-pad,var(--su-space-16));border:0;border-radius:var(--ai-r,var(--su-corner-radius-24));background:var(--ai-fill,var(--su-color-surface-default));box-shadow:inset 0 0 0 var(--ai-line,var(--su-border-size-1)) var(--ai-edge,var(--su-color-border-default));color:var(--ai-ink,var(--su-color-text-default));font:var(--su-font-component-weight) var(--ai-size,var(--su-font-component-c16-size))/var(--ai-lh,var(--su-font-component-c16-line-height)) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased;transition:box-shadow .2s}
+@supports (corner-shape:superellipse(2)){.su-ai{border-radius:calc(var(--ai-r,var(--su-corner-radius-24))*2);corner-shape:superellipse(2.13)}}
+.su-ai b,.su-ai-title{font-weight:var(--su-font-component-weight)}
+.su-ai small{display:block;font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family);color:var(--ai-note,var(--su-color-text-body-2));transition:color .25s}
+.su-ai .field{--field-label:var(--f-label);--field-help:var(--f-help);--field-wrong:var(--f-wrong);--field-icon:var(--f-icon-wrong);--field-off:var(--f-label-off)}
+.su-ai .btn{--btn-focus:var(--su-color-border-focus-primary)}.su-ai-top>.btn::before{content:"";position:absolute;inset:-8px 0}
+/* A row with an icon or picture, words and something at the end. */
+.su-ai-top{display:flex;align-items:center;gap:var(--su-space-12)}.su-ai-top>span:not([class]),.su-ai-top>.su-ai-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.su-ai-shine{color:transparent;background:linear-gradient(100deg,var(--su-note,var(--su-color-surface-semi-bold)) 40%,var(--su-ink,var(--su-color-surface-subtle)) 50%,var(--su-note,var(--su-color-surface-semi-bold)) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:su-ai-shine 2s linear infinite}
+@keyframes su-ai-shine{to{background-position:0 0}}
+.su-ai-word{animation:su-ai-word .4s ease-out}
+@keyframes su-ai-word{from{opacity:0;filter:blur(3px)}}
+.su-ai-caret{display:inline-block;width:8px;height:16px;margin-left:var(--su-space-2);border-radius:2px;background:var(--ai-caret,var(--su-color-surface-brand-primary));vertical-align:-2px;animation:su-ai-caret 1s ease-in-out infinite alternate}
+@keyframes su-ai-caret{to{opacity:.35}}
+/* How far something is. It follows data-state on the row around it: waiting, running, done, failed or skipped. The spinner needs progress.css. */
+.su-ai-mark{position:relative;flex:none;display:grid;place-items:center;width:var(--su-size-20);height:var(--su-size-20)}
+.su-ai-mark>*{grid-area:1/1;width:var(--su-size-icon-20);height:var(--su-size-icon-20);opacity:0;transform:scale(.5);transition:opacity .25s,transform .3s var(--su-ease)}
+.su-ai-mark::before{content:"";position:absolute;inset:3px;border:1.5px solid var(--ai-wait,var(--su-color-border-bold));border-radius:50%;opacity:0;transition:opacity .25s}
+.su-ai-mark .su-spin{--fill:var(--ai-run,var(--su-color-surface-brand-primary));display:grid;place-items:center}.su-ai-mark .su-spin i{width:16px;height:16px}
+.su-ai-mark [data-yes]{color:var(--ai-done,var(--su-color-text-success-primary))}.su-ai-mark [data-no]{color:var(--ai-failed,var(--su-color-text-error-primary))}.su-ai-mark [data-skip]{color:var(--su-color-text-muted)}
+:is([data-state=waiting]>.su-ai-mark,[data-state=waiting]>:is(.su-item,.su-ai-top)>.su-ai-mark)::before{opacity:1}
+:is([data-state=running]>.su-ai-mark,[data-state=running]>:is(.su-item,.su-ai-top)>.su-ai-mark)>.su-spin,:is([data-state=done]>.su-ai-mark,[data-state=done]>:is(.su-item,.su-ai-top)>.su-ai-mark)>[data-yes],:is([data-state=failed]>.su-ai-mark,[data-state=failed]>:is(.su-item,.su-ai-top)>.su-ai-mark)>[data-no],:is([data-state=skipped]>.su-ai-mark,[data-state=skipped]>:is(.su-item,.su-ai-top)>.su-ai-mark)>[data-skip]{opacity:1;transform:none}
+/* Two sets of words in one place: the one that belongs to the state shows. */
+.su-ai-swap{display:grid;grid-template-columns:minmax(0,1fr)}.su-ai-swap>*{grid-area:1/1;transition:opacity .25s,visibility .25s,transform .3s var(--su-ease)}
+.su-ai-swap>[data-off]{opacity:0;visibility:hidden;transform:translateY(4px)}
+/* data-plain: no fill, no border and small words. Everything that shows what the AI is doing looks like this, so it takes the colours of the page around it. */
+.su-ai[data-plain]{--su-ink:inherit;--su-note:inherit;--su-ground:inherit;--su-rail:inherit;--su-rail-ink:inherit;--su-good:inherit;--su-brand:inherit;--su-bad:inherit;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--su-ink,var(--ai-ink,var(--su-color-text-default)));font:var(--su-font-component-weight) var(--ai-size,var(--su-font-component-c14-size))/var(--ai-lh,var(--su-font-component-c14-line-height)) var(--su-font-component-family)}
+.su-ai[data-plain] small{font:var(--su-font-component-weight) var(--ai-note-size,var(--su-font-component-c12-size))/var(--ai-note-lh,var(--su-font-component-c12-line-height)) var(--su-font-component-family);color:var(--su-note,var(--ai-note,var(--su-color-text-body-2)))}.su-ai[data-plain] small.su-ai-shine{color:transparent}
+.su-ai[data-plain] .field{--field-label:var(--su-ink,var(--su-color-text-sub-heading));--field-off:var(--su-note,var(--su-color-text-muted));font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family)}
+.su-ai[data-plain] .tick{padding:var(--su-space-4) 0}.su-ai[data-plain] .tick-text{padding:1px 0}
+.su-ai[data-plain] .su-item{--su-in:var(--item-r,var(--su-corner-radius-8));--su-half:calc(var(--item-h,var(--su-size-control-sm))/2);gap:var(--su-space-8);min-height:var(--item-h,var(--su-size-control-sm));padding:var(--item-py,var(--su-space-4)) var(--item-px,var(--su-space-8))}
+.su-ai[data-plain] .su-item:is(:hover,[data-state=hover]){background:color-mix(in srgb,currentColor 16%,transparent);color:var(--su-ink,var(--su-color-text-default))}
+.su-ai[data-plain] .su-item-end{gap:var(--su-space-4);color:var(--su-note,var(--su-color-text-body-2));font:var(--su-font-component-weight) var(--su-font-component-c12-size)/var(--su-font-component-c12-line-height) var(--su-font-component-family)}.su-ai[data-plain] .su-turn{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+.su-ai[data-plain] .su-ai-mark{width:var(--ai-mark,var(--su-size-icon-16));height:var(--ai-mark,var(--su-size-icon-16))}.su-ai[data-plain] .su-ai-mark>*{width:var(--ai-mark,var(--su-size-icon-16));height:var(--ai-mark,var(--su-size-icon-16))}.su-ai[data-plain] .su-ai-mark::before{inset:2px}.su-ai[data-plain] .su-ai-mark .su-spin i{width:14px;height:14px}
+.su-ai[data-plain] .su-ai-mark [data-yes]{color:var(--su-good,var(--ai-done,var(--su-color-text-success-primary)))}
+@media (prefers-reduced-motion:reduce){.su-ai-shine{animation:none;background-position:50% 0}.su-ai-word,.su-ai-caret{animation:none}}

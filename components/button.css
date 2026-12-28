@@ -1,0 +1,44 @@
+/* Button. Values are from the Sutra Figma file: page "Button", set 301:666.
+   The left and right padding is wider than in Figma, where it is 4, 8 and 12.
+   Corners follow the radius rule: 8px up to 40px tall, 12px above. In Figma the medium button has 12px.
+   <button class="btn" data-type="primary" data-size="md">Pay ₹200</button>
+   data-type: primary, secondary, outline, ghost, error, success   data-size: sm, md, lg
+   Use the disabled attribute for the disabled look. data-state="hover" or "focused" is only for showing a state in docs. */
+@property --btn-low{syntax:'<color>';inherits:false;initial-value:transparent}
+@property --btn-mid{syntax:'<color>';inherits:false;initial-value:transparent}
+@property --btn-top{syntax:'<color>';inherits:false;initial-value:transparent}
+.btn{
+  --btn-pad:var(--su-button-padding-y-md);--btn-side:var(--su-button-padding-x-md);--btn-gap:var(--su-button-gap-md);--btn-h:var(--su-button-height-md);--btn-r:var(--su-button-radius-md);--btn-reach:calc(var(--su-button-radius-md)*2);--btn-bend:2.13;--btn-line:var(--su-button-primary-border-width);--btn-edge:transparent;--btn-focus:var(--su-button-focus-border-default);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--btn-gap);flex:none;
+  min-height:var(--btn-h);padding:var(--btn-pad) var(--btn-side);border:0;border-radius:var(--btn-r);color:var(--btn-ink);
+  font:var(--su-font-component-weight) var(--su-button-text-font-size)/var(--su-button-text-line-height) var(--su-font-component-family);white-space:nowrap;-webkit-font-smoothing:antialiased;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(to top,var(--btn-low) 21.6%,var(--btn-mid) 60.8%,var(--btn-top));
+  transition:--btn-low .2s,--btn-mid .2s,--btn-top .2s,color .2s;
+}
+.doc .btn{font-family:var(--su-font-component-family)}
+.btn svg{flex:none;width:var(--su-button-icon-size);height:var(--su-button-icon-size)}
+/* The border sits half inside and half outside the edge, so focus never changes the button's size. */
+.btn::after{content:"";position:absolute;inset:calc(var(--btn-line)/-2);border:var(--btn-line) solid var(--btn-edge);border-radius:inherit;corner-shape:inherit;pointer-events:none;transition:border-color .2s,border-width .2s,inset .2s}
+.btn[data-size=sm]{--btn-h:var(--su-button-height-sm);--btn-pad:var(--su-button-padding-y-sm);--btn-side:var(--su-button-padding-x-sm);--btn-gap:var(--su-button-gap-sm);--btn-r:var(--su-button-radius-sm);--btn-reach:min(var(--su-button-radius-sm)*2,14.5px);--btn-bend:1.975}
+.btn[data-size=lg]{--btn-h:var(--su-button-height-lg);--btn-pad:var(--su-button-padding-y-lg);--btn-side:var(--su-button-padding-x-lg);--btn-gap:var(--su-button-gap-lg);--btn-r:var(--su-button-radius-lg);--btn-reach:min(var(--su-button-radius-lg)*2,22.5px);--btn-bend:2.029}
+@supports (corner-shape:superellipse(2)){.btn{border-radius:var(--btn-reach);corner-shape:superellipse(var(--btn-bend))}}
+
+.btn[data-type=primary]{--btn-ink:var(--su-button-primary-color);--btn-line:var(--su-button-primary-border-width);--btn-edge:var(--su-button-primary-border);--btn-low:var(--su-button-primary-fill-to);--btn-mid:var(--su-button-primary-fill-via);--btn-top:var(--su-button-primary-fill-from)}
+.btn[data-type=secondary]{--btn-ink:var(--su-button-secondary-color);--btn-low:var(--su-button-secondary-fill-to);--btn-mid:var(--su-button-secondary-fill-via);--btn-top:var(--su-button-secondary-fill-from)}
+/* Figma's outline stroke is 1px #91A3B5. It is darker and thicker here so it shows against the light fill. */
+.btn[data-type=outline]{--btn-ink:var(--su-button-outline-color);--btn-line:var(--su-button-outline-border-width);--btn-edge:var(--su-button-outline-border);--btn-low:var(--su-button-outline-fill-default);--btn-mid:var(--su-button-outline-fill-default);--btn-top:var(--su-button-outline-fill-default)}
+.btn[data-type=ghost]{color:inherit}
+.btn[data-type=error]{--btn-ink:var(--su-button-error-color);--btn-focus:var(--su-button-focus-border-error);--btn-low:var(--su-button-error-fill-to);--btn-mid:var(--su-button-error-fill-via);--btn-top:var(--su-button-error-fill-from)}
+.btn[data-type=success]{--btn-ink:var(--su-button-success-color);--btn-focus:var(--su-button-focus-border-success);--btn-low:var(--su-button-success-fill-to);--btn-mid:var(--su-button-success-fill-via);--btn-top:var(--su-button-success-fill-from)}
+
+.btn[data-type=primary]:is(:hover,[data-state=hover]){--btn-low:var(--su-button-primary-fill-hover-to);--btn-mid:var(--su-button-primary-fill-hover-via);--btn-top:var(--su-button-primary-fill-hover-from)}
+.btn[data-type=secondary]:is(:hover,[data-state=hover]){--btn-low:var(--su-button-secondary-fill-hover-to);--btn-mid:var(--su-button-secondary-fill-hover-via);--btn-top:var(--su-button-secondary-fill-hover-from)}
+.btn[data-type=outline]:is(:hover,[data-state=hover]){--btn-low:var(--su-button-outline-fill-hover);--btn-mid:var(--su-button-outline-fill-hover);--btn-top:var(--su-button-outline-fill-hover)}
+.btn[data-type=ghost]:is(:hover,[data-state=hover]){--btn-low:var(--su-button-ghost-fill-hover);--btn-mid:var(--su-button-ghost-fill-hover);--btn-top:var(--su-button-ghost-fill-hover);color:var(--su-button-ghost-color-hover)}
+.btn[data-type=error]:is(:hover,[data-state=hover]){--btn-low:var(--su-button-error-fill-hover-to);--btn-mid:var(--su-button-error-fill-hover-via);--btn-top:var(--su-button-error-fill-hover-from)}
+.btn[data-type=success]:is(:hover,[data-state=hover]){--btn-low:var(--su-button-success-fill-hover-to);--btn-mid:var(--su-button-success-fill-hover-via);--btn-top:var(--su-button-success-fill-hover-from)}
+
+.btn:is(:focus-visible,[data-state=focused]){outline:none;--btn-line:var(--su-button-focus-border-width-default);--btn-edge:var(--btn-focus)}
+.btn[data-type=outline]:is(:focus-visible,[data-state=focused]){--btn-line:var(--su-button-focus-border-width-outline)}
+.btn[data-type]:disabled{--btn-edge:transparent;--btn-low:var(--su-button-disabled-fill);--btn-mid:var(--su-button-disabled-fill);--btn-top:var(--su-button-disabled-fill);color:var(--su-button-disabled-color);cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}

@@ -1,0 +1,27 @@
+/* Time slot. Add it after field.css: the label, help and error are the same as the other fields.
+   data-many on the slots lets people choose more than one. data-disabled on the field switches everything off. */
+.slots{display:grid;gap:var(--su-time-slot-gap-groups);border-radius:var(--su-time-slot-radius-default)}
+.slot-set{display:grid;gap:var(--su-time-slot-gap-slots)}
+.slot-name{display:flex;justify-content:space-between;gap:var(--su-space-12);font-size:var(--su-time-slot-group-font-size);line-height:var(--su-time-slot-group-line-height);color:var(--field-help);transition:color .2s}
+/* Three in a row at the usual 273px. A wider field fits more. */
+.slot-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:var(--su-time-slot-gap-slots)}
+.slot{--slot-edge:var(--su-time-slot-border-default);--slot-line:var(--su-time-slot-border-width-default);--slot-ring:transparent;
+  position:relative;display:grid;place-content:center;justify-items:center;height:var(--su-time-slot-height);border-radius:var(--su-time-slot-radius-default);background:var(--su-time-slot-fill-default);color:var(--su-time-slot-color-default);white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+/* The border sits half inside and half outside the edge, so no state changes the size. */
+.slot::after{content:"";position:absolute;inset:calc(var(--slot-line)/-2);border:var(--slot-line) solid var(--slot-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-1) var(--slot-ring);pointer-events:none;transition:border-color .2s,border-width .2s,inset .2s,box-shadow .2s}
+.slot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit} /* The whole slot is the button. */
+.slot:is(:hover,[data-state=hover]){--slot-edge:var(--su-time-slot-border-hover);background:var(--su-time-slot-fill-hover);color:var(--su-time-slot-color-hover)}
+.slots[aria-invalid=true] .slot{--slot-edge:var(--su-time-slot-border-error);--slot-line:var(--su-time-slot-border-width-error)}
+.slot:has(:checked){--slot-edge:var(--su-time-slot-fill-chosen);background:var(--su-time-slot-fill-chosen);color:var(--su-time-slot-color-chosen)}
+.slot:is(:has(:focus-visible),[data-state=focused]){--slot-edge:var(--su-time-slot-border-focus);--slot-ring:var(--su-time-slot-focus-ring-color);--slot-line:var(--su-time-slot-border-width-default)}
+.slot:has(:checked):has(:focus-visible){--slot-edge:var(--su-color-border-extra-dark)}
+/* Full, or switched off. A full slot also has a line through it, so colour is not the only sign. */
+.slots .slot:has(:disabled){--slot-edge:var(--su-time-slot-border-disabled);--slot-line:var(--su-time-slot-border-width-default);background:var(--su-time-slot-fill-default);color:var(--su-time-slot-color-disabled);cursor:not-allowed}
+/* The extra cost sits under the time. Every slot then grows to 55px, so the rows stay even, and the corners go to 12px. */
+.slots[data-tall] .slot{height:55px;border-radius:var(--su-time-slot-radius-with-cost)}
+.slot small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:var(--su-time-slot-cost-font-size);line-height:var(--su-time-slot-cost-line-height);color:var(--su-time-slot-cost-color);transition:color .2s}
+.slot:is(:hover,[data-state=hover]) small{color:var(--su-color-text-body-1)}
+.slot:has(:checked) small,.slots .slot:has(:disabled) small{color:inherit}
+.slots .slot[data-full]{--slot-edge:var(--su-time-slot-border-full);color:var(--su-time-slot-color-full);text-decoration:line-through}
+.slots .slot:has(:disabled:checked){background:var(--su-color-surface-disabled-light);color:var(--su-color-text-disabled-light)}
+@supports (corner-shape:superellipse(2)){.slot{border-radius:calc(var(--su-time-slot-radius-default)*2);corner-shape:superellipse(2.13)}.slots[data-tall] .slot{border-radius:calc(var(--su-time-slot-radius-with-cost)*2)}}

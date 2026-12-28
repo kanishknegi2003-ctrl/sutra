@@ -1,0 +1,23 @@
+/* Payment method. Add it after shared.css, field.css, radio.css and badge.css. It is a radio field, so radio.js checks it.
+   Each way to pay is a .su-pay-way: a .su-pick label, and if needed a .su-fold after it that opens when it is chosen, such as for the CVV.
+   A box starts 56px tall, so its corner is 12px and stays 12px when it opens. */
+.su-pay{--field-width:100%;gap:0}
+.su-pay>.radios{gap:var(--su-payment-gap);padding:var(--su-space-6) 0}
+.su-pay-way{--edge:var(--su-payment-border-default);--line:var(--su-payment-border-width-default);--ring:transparent;position:relative;border-radius:var(--su-payment-radius);background:var(--su-payment-fill-default);color:var(--su-payment-name-color-default);transition:background .2s}
+.su-pay-way::after{content:"";position:absolute;inset:calc(var(--line)/-2);border:var(--line) solid var(--edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-1) var(--ring);pointer-events:none;transition:border-color .2s,border-width .2s,inset .2s,box-shadow .2s}
+.su-pay-way>.su-pick,.su-pay-add{display:flex;align-items:center;gap:var(--su-space-12);padding:var(--su-payment-padding-y) var(--su-space-12) var(--su-payment-padding-y) var(--su-space-8);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.su-pay small{display:block;font:var(--su-font-component-weight) var(--su-payment-text-font-size)/var(--su-payment-text-line-height) var(--su-font-component-family);color:var(--su-payment-text-color-default);transition:color .2s}
+.su-pay-way:is(:has(>.su-pick:hover),:has(>[data-state=hover])),.su-pay-add:hover{--edge:var(--su-payment-border-hover);background:var(--su-payment-fill-hover)}
+.su-pay:has(>.radios[aria-invalid=true]) .su-pay-way{--edge:var(--su-payment-border-error);--line:var(--su-payment-border-width-error)}
+.su-pay-way:has(>.su-pick>:checked){--edge:var(--su-payment-border-chosen);--line:var(--su-payment-border-width-default)}
+.su-pay-way:is(:has(>.su-pick>:focus-visible),:has(>[data-state=focused])),.su-pay-add:focus-visible{--edge:var(--su-payment-border-focus);--line:var(--su-payment-border-width-default);--ring:var(--su-payment-focus-ring-color);outline:none}
+.su-pay-way:has(>.su-pick>:disabled){--edge:var(--su-payment-border-disabled);--line:var(--su-payment-border-width-default);background:var(--su-payment-fill-default);color:var(--su-payment-name-color-disabled)}.su-pay-way:has(>.su-pick>:disabled)>.su-pick{cursor:not-allowed}.su-pay-way:has(>.su-pick>:disabled) small{color:var(--su-payment-text-color-disabled)}
+/* What the chosen one still needs. It lines up with the words. */
+.su-pick:not(:has(>:checked))+.su-fold{grid-template-rows:0fr;visibility:hidden;opacity:0}
+.su-pay-more{display:flex;align-items:center;gap:var(--su-space-12);padding:0 var(--su-space-12) 0 calc(var(--su-size-40) + var(--su-space-20));font:var(--su-font-component-weight) var(--su-payment-text-font-size)/var(--su-payment-text-line-height) var(--su-font-component-family);color:var(--su-payment-text-color-default)}
+.su-pay-more::after{content:"";width:0;height:53px}.su-pay-more .field{--field-width:88px;flex:none}
+/* Another way: a button that looks like the rows. */
+.su-pay-add{width:100%;margin:0;border:0;font:var(--su-font-component-weight) var(--su-payment-name-font-size)/var(--su-payment-name-line-height) var(--su-font-component-family);text-align:left}
+@supports (corner-shape:superellipse(2)){.su-pay-way{border-radius:calc(var(--su-payment-radius)*2);corner-shape:superellipse(2.13)}}
+/* What radio.css and list-item.css take from this component. */
+.su-pay{--pick-side:var(--su-payment-picture-size);--pick-r:var(--su-payment-picture-radius);--pick-fill:var(--su-payment-picture-fill-default);--pick-fill-on:var(--su-payment-picture-fill-chosen);--pick-ink:var(--su-payment-icon-color-default);--pick-ink-on:var(--su-payment-icon-color-chosen);--pick-dot:var(--su-payment-dot-fill-chosen)}

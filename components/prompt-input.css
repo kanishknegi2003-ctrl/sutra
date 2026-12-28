@@ -1,0 +1,33 @@
+/* Prompt input. Add it after ai.css, chip.css and button.css. Where you ask the AI for something: words, files and what it may use.
+   data-busy turns the send button into a stop button. The whole box can be pressed to write. */
+.su-prompt{position:relative;cursor:text}
+.su-prompt:hover{box-shadow:inset 0 0 0 var(--su-prompt-input-border-width-default) var(--su-prompt-input-border-hover)}
+.su-prompt:is(:has(textarea:focus),[data-state=focused]){box-shadow:inset 0 0 0 var(--su-prompt-input-border-width-default) var(--su-prompt-input-border-focus),0 0 0 2px var(--su-prompt-input-focus-ring-color)}
+.su-prompt[data-drop]{box-shadow:inset 0 0 0 var(--su-prompt-input-border-width-dropping) var(--su-prompt-input-border-dropping)}
+/* The text field without its own box, because the frame is the box. */
+.su-prompt .field{--field-width:100%;--field-fill:transparent}.su-prompt .field-box::after{display:none}.su-prompt textarea.field-input{padding:0}
+.su-prompt-files{display:flex;flex-wrap:wrap;gap:var(--su-space-8)}.su-prompt-files:not(:empty){margin-bottom:var(--su-space-12)}
+.su-prompt-file{display:flex;align-items:center;gap:var(--su-space-8);max-width:100%;padding:var(--su-space-8);border-radius:var(--su-prompt-input-file-radius);background:var(--su-prompt-input-file-fill);font:var(--su-font-component-weight) var(--su-prompt-input-file-text-font-size)/var(--su-prompt-input-file-text-line-height) var(--su-font-component-family);cursor:default}
+.su-prompt-file>img,.su-prompt-file>.su-prompt-kind{flex:none;display:grid;place-items:center;width:var(--su-prompt-input-file-picture-size);height:var(--su-prompt-input-file-picture-size);border-radius:var(--su-prompt-input-file-picture-radius);background:var(--su-prompt-input-file-picture-fill);object-fit:cover}
+.su-prompt-file>span:not([class]){min-width:0;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-prompt-file .su-x{--su-in:var(--su-corner-radius-4)}
+.su-prompt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--su-space-8);margin-top:var(--su-space-8)}
+.su-prompt-foot .su-x input{position:absolute;inset:-6px;width:auto;opacity:0;font-size:0;cursor:pointer}.su-prompt-foot .su-x:has(:focus-visible){outline:var(--su-prompt-input-focus-ring-width) solid var(--su-color-border-info-light);outline-offset:-2px}
+.su-prompt-foot .su-chip::before{content:"";position:absolute;inset:-8px 0}
+.su-prompt-send.btn{width:var(--su-prompt-input-send-size);height:var(--su-prompt-input-send-size);padding:0}
+/* Send, and the microphone when there is one, stay together at the end. */
+.su-prompt-foot>.su-x::before{inset:-8px}
+.su-prompt-end{display:flex;align-items:center;gap:var(--su-space-8);margin-left:auto}
+.su-prompt-send::before{content:"";position:absolute;inset:-4px}
+/* The arrow turns into the square. It is one line in two parts: the head of the arrow becomes the top half of the square, and the shaft opens into the bottom half.
+   Both shapes are the Hugeicons ones, ArrowUp02 and Stop, cut into the same number of curves. */
+.su-prompt-send{display:inline-grid;place-items:center}.su-prompt-send svg{grid-area:1/1;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.su-prompt-send path{d:path("M6 11C6 11 6.49 10.33 7.2 9.44 7.92 8.56 8.85 7.44 9.74 6.56 10.63 5.67 11.47 5 12 5 12.53 5 13.37 5.67 14.26 6.56 15.15 7.44 16.08 8.56 16.8 9.44 17.51 10.33 18 11 18 11M12 5.5C12 7 12 8.5 12 10 12 11.5 12 13 12 14.5 12 16 12 17.5 12 19 12 17.5 12 16 12 14.5 12 13 12 11.5 12 10 12 8.5 12 7 12 5.5");transition:d .45s var(--su-ease)}
+.su-prompt[data-busy] .su-prompt-send path{d:path("M4 12C4 8.72 4 7.08 4.81 5.92 5.11 5.49 5.49 5.11 5.92 4.81 7.08 4 8.72 4 12 4 15.28 4 16.92 4 18.08 4.81 18.51 5.11 18.89 5.49 19.19 5.92 20 7.08 20 8.72 20 12M4 12C4 15.28 4 16.92 4.81 18.08 5.11 18.51 5.49 18.89 5.92 19.19 7.08 20 8.72 20 12 20 15.28 20 16.92 20 18.08 19.19 18.51 18.89 18.89 18.51 19.19 18.08 20 16.92 20 15.28 20 12")}
+@media (prefers-reduced-motion:reduce){.su-prompt-send path{transition:none}}
+/* A browser that can't change a line's shape fades from one to the other. */
+@supports not (d:path("M0 0")){.su-prompt-send svg{transition:opacity .2s}.su-prompt-send::after{grid-area:1/1;position:static;width:14px;height:14px;border:1.5px solid;border-radius:var(--su-corner-radius-4);box-shadow:none;opacity:0;transition:opacity .2s}.su-prompt[data-busy] .su-prompt-send svg{opacity:0}.su-prompt[data-busy] .su-prompt-send::after{opacity:1}}
+.su-prompt[data-state=disabled]{box-shadow:inset 0 0 0 var(--su-prompt-input-border-width-default) var(--su-prompt-input-border-disabled);color:var(--su-prompt-input-text-color-disabled);cursor:not-allowed}.su-prompt[data-state=disabled] .btn:disabled{--btn-low:var(--su-prompt-input-button-fill-disabled);--btn-mid:var(--su-prompt-input-button-fill-disabled);--btn-top:var(--su-prompt-input-button-fill-disabled);color:var(--su-prompt-input-button-color-disabled)}
+/* What ai.css and list-item.css take from this component. */
+.su-prompt{--ai-pad:var(--su-prompt-input-padding);--ai-r:var(--su-prompt-input-radius);--ai-fill:var(--su-prompt-input-fill);--ai-edge:var(--su-prompt-input-border-default);--ai-line:var(--su-prompt-input-border-width-default);--ai-ink:var(--su-prompt-input-text-color-default);--ai-size:var(--su-prompt-input-text-font-size);--ai-lh:var(--su-prompt-input-text-line-height)}
+.su-prompt .field{--f-hint:var(--su-prompt-input-text-color-placeholder);--f-fill-off:transparent}

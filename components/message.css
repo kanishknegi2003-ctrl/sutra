@@ -1,0 +1,21 @@
+/* Message. Add it after ai.css, chip.css and button.css. What the AI says, and what you can do with it: copy, rate, ask again and go back to an older one.
+   data-state: writing, done, stopped or failed. The buttons come when it has finished. */
+.su-answer{width:100%;color:var(--su-ink,var(--su-message-text-color));font:var(--su-font-component-weight) var(--su-message-text-font-size)/var(--su-message-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-answer-text{min-height:21px;overflow-wrap:anywhere}.su-answer-text:empty{min-height:0}.su-answer-text>*{margin:0}.su-answer-text>*+*{margin-top:var(--su-space-12)}
+.su-answer-text :is(ul,ol){display:grid;gap:var(--su-space-4);padding-left:var(--su-space-20)}.su-answer-text b{font-weight:var(--su-font-component-weight-strong)}
+.su-answer-note{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;color:var(--su-note,var(--su-message-note-color-stopped));font:var(--su-font-component-weight) var(--su-message-note-font-size)/var(--su-message-note-line-height) var(--su-font-component-family);transition:grid-template-rows .3s var(--su-ease),opacity .25s,visibility .3s}.su-answer-note>span{min-height:0;overflow:hidden}.su-answer-note>span::before{content:"";display:block;height:8px}
+.su-answer:is([data-state=stopped],[data-state=failed]) .su-answer-note{grid-template-rows:1fr;opacity:1;visibility:visible}.su-answer[data-state=failed] .su-answer-note{color:var(--su-bad,var(--su-message-note-color-failed))}
+.su-answer-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--su-message-button-gap);margin:var(--su-space-8) 0 0 calc(var(--su-space-4)*-1);color:var(--su-note,var(--su-message-button-color-default));transition:opacity .3s,visibility .3s}
+.su-answer[data-state=writing] .su-answer-foot{opacity:0;visibility:hidden}
+.su-answer-foot .su-x:hover{color:var(--su-ink,var(--su-message-button-color-hover))}.su-answer-foot .su-x[aria-pressed=true]{color:var(--su-brand,var(--su-message-button-color-chosen))}
+.su-answer-foot .su-x:disabled{opacity:.35;background:none;cursor:not-allowed}
+.su-answer-foot [data-copy]{display:inline-grid}.su-answer-foot [data-copy] svg{grid-area:1/1;transition:opacity .2s,transform .3s var(--su-ease)}
+.su-answer-foot [data-copy]:not([data-copied]) svg+svg,.su-answer-foot [data-copied] svg:first-child{opacity:0;transform:scale(.5)}.su-answer-foot [data-copied]{color:var(--su-good,var(--su-message-button-color-copied))}
+.su-answer-older{display:inline-flex;align-items:center;gap:var(--su-space-4);margin-left:auto;font:var(--su-font-component-weight) var(--su-message-note-font-size)/var(--su-message-note-line-height) var(--su-font-component-family)}
+.su-answer[data-state=failed] :is(.su-x:not([data-again]),.su-answer-older){display:none}
+/* Why was it bad? Opens under the buttons. */
+.su-answer-why{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .35s var(--su-ease),opacity .25s,visibility .35s}.su-answer-why>div{min-height:0;overflow:hidden}
+.su-answer-why[data-open]{grid-template-rows:1fr;visibility:visible;opacity:1}
+.su-answer-why{margin-inline:calc(var(--su-space-2)*-1)}.su-answer-why .su-ai-swap{padding:var(--su-space-12) var(--su-space-2) var(--su-space-2);font:var(--su-font-component-weight) var(--su-message-note-font-size)/var(--su-message-note-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-message-button-color-default))}.su-answer-why .su-chips{margin-top:var(--su-space-8)}.su-answer-why .su-chip::before{content:"";position:absolute;inset:-6px 0}.su-answer-why .su-chips{gap:var(--su-message-gap) var(--su-space-6)}
+/* What ai.css and list-item.css take from this component. */
+.su-answer{--ai-ink:var(--su-message-text-color);--ai-size:var(--su-message-text-font-size);--ai-lh:var(--su-message-text-line-height);--ai-caret:var(--su-message-cursor-fill)}

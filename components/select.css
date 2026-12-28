@@ -1,0 +1,30 @@
+/* Select. Add it after field.css: the box, label, help and error are the same as the other fields.
+   data-many-choices on the field lets people choose more than one. */
+.field-arrow{flex:none;width:var(--su-select-icon-size);height:var(--su-select-icon-size);margin:calc((var(--su-size-control-md) - var(--su-size-icon-20))/2) var(--su-space-8) 0 0;color:var(--f-arrow);pointer-events:none;transition:transform .3s var(--su-ease),color .2s}
+[data-open] .field-arrow{transform:rotate(180deg)}
+.field:has(.field-pick:disabled) .field-arrow{color:var(--f-arrow-off)}
+
+/* The list. Corners follow the radius rule: 24px once it is over 80px tall. select.js lowers --list-r for shorter lists. */
+.field-list{position:absolute;z-index:10;left:-.5px;right:-.5px;top:calc(100% + var(--su-select-list-gap));max-height:253px;margin:0;padding:var(--su-select-list-padding);list-style:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  border:var(--su-select-border-width-default) solid var(--su-select-list-border);border-radius:var(--list-r,var(--su-select-list-radius));background:var(--su-select-list-fill);box-shadow:var(--su-shadow);
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,visibility .2s,transform .3s var(--su-ease)}
+.field-list::-webkit-scrollbar{display:none}
+[data-up] .field-list{top:auto;bottom:calc(100% + var(--su-select-list-gap));transform:translateY(8px)}
+[data-open] .field-list{opacity:1;visibility:visible;transform:none}
+.field-list li{display:flex;align-items:center;gap:var(--su-space-8);min-height:var(--su-select-option-height);padding:var(--su-select-option-padding);--su-in:max(var(--su-corner-radius-4),var(--list-r,var(--su-select-list-radius)) - var(--su-select-list-padding) - 1px);--su-half:calc(var(--su-select-option-height)/2);color:var(--su-select-option-color-default);cursor:pointer;transition:background .2s,color .2s}
+.field-list li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.field-list li.at{background:var(--su-select-option-fill-hover);color:var(--su-select-option-color-hover)}
+.field-list li[aria-selected=true]{color:var(--su-select-option-color-chosen)}
+.field-list li[aria-disabled=true]{color:var(--su-select-option-color-disabled);cursor:not-allowed}
+/* Choosing one: a tick at the end. Choosing many: a box at the start. */
+.field-tick{flex:none;display:grid;place-items:center;width:var(--su-select-icon-size);height:var(--su-select-icon-size);order:1;color:var(--su-select-tick-color);transition:background .2s,box-shadow .2s}
+.field-tick svg{width:var(--su-select-icon-size);height:var(--su-select-icon-size);fill:currentColor;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--su-ease)}
+[aria-selected=true] .field-tick svg{opacity:1;transform:none}
+[data-many-choices] .field-tick{order:0;width:var(--su-select-box-size);height:var(--su-select-box-size);border-radius:var(--su-select-box-radius);color:var(--su-select-box-color);box-shadow:inset 0 0 0 var(--su-select-border-width-default) var(--su-select-border-default)}
+[data-many-choices] .field-tick svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+[data-many-choices] [aria-selected=true] .field-tick{background:var(--su-select-box-fill);box-shadow:inset 0 0 0 var(--su-select-border-width-default) var(--su-select-box-fill)}
+[data-many-choices] [aria-disabled=true] .field-tick{box-shadow:inset 0 0 0 var(--su-select-border-width-default) var(--su-color-border-default)}
+@supports (corner-shape:superellipse(2)){
+  .field-list{border-radius:calc(var(--list-r,var(--su-select-list-radius))*2);corner-shape:superellipse(2.13)}
+  [data-many-choices] .field-tick{border-radius:calc(var(--su-select-box-radius)*2);corner-shape:superellipse(2.13)}
+}

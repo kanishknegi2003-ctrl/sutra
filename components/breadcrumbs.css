@@ -1,0 +1,13 @@
+/* Breadcrumbs. Add it after shared.css. The way back up. The last one is where you are, so it isn't a link. */
+.su-crumbs{font:var(--su-font-component-weight) var(--su-breadcrumbs-text-font-size)/var(--su-breadcrumbs-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-crumbs ol{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0;list-style:none}
+.su-crumbs li:not([hidden]){display:flex;align-items:center;min-width:0;color:var(--su-ink,var(--su-breadcrumbs-color-current))}
+.su-crumbs li[data-in]{animation:su-crumb .35s var(--su-ease)}@keyframes su-crumb{from{opacity:0;max-width:0}to{opacity:1;max-width:240px}}
+.su-crumbs li+li::before{content:"";flex:none;width:var(--su-breadcrumbs-arrow-size);height:var(--su-breadcrumbs-arrow-size);background:var(--su-note,var(--su-breadcrumbs-arrow-color));-webkit-mask:var(--gap) center/16px no-repeat;mask:var(--gap) center/16px no-repeat}
+.su-crumbs{--gap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 4.5 3.5 3.5-3.5 3.5'/%3E%3C/svg%3E")}
+.su-crumbs[data-look=slash]{--gap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='m9.5 3.5-3 9'/%3E%3C/svg%3E")}
+.su-crumb{display:inline-flex;align-items:center;gap:var(--su-space-4);height:var(--su-breadcrumbs-height);min-width:0;margin:0;padding:0 var(--su-breadcrumbs-padding-x);border:0;border-radius:var(--su-breadcrumbs-radius);background:none;color:var(--su-note,var(--su-breadcrumbs-color-default));font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.su-crumb:is(:hover,[data-state=hover]){background:var(--su-crumb-hover,var(--su-breadcrumbs-fill-hover));color:var(--su-ink,var(--su-breadcrumbs-color-hover))}.su-crumb:is(:focus-visible,[data-state=focused]){outline:var(--su-breadcrumbs-focus-ring-width) solid var(--su-breadcrumbs-focus-ring-color);outline-offset:-2px}
+.su-crumb svg{flex:none;width:var(--su-breadcrumbs-arrow-size);height:var(--su-breadcrumbs-arrow-size);fill:currentColor}
+.su-crumbs [aria-current]{padding:0 var(--su-space-6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@supports (corner-shape:superellipse(2)){.su-crumb{border-radius:min(var(--su-breadcrumbs-radius)*2,14.5px);corner-shape:superellipse(1.975)}}

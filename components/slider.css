@@ -1,0 +1,31 @@
+/* Slider. Add it after field.css and shared.css: the label, help, error and disabled colours are the same as the other fields.
+   One input makes a slider, two make a range. slider.js sets --a and --b, from 0 to 1.
+   data-size on the field: small, large, or nothing for medium. The track is 4, 6 or 8px thick. */
+/* The filled part goes from a lighter yellow on the left to the brand yellow at the knob. Registered so it can fade when the slider is switched off. */
+@property --fill-from{syntax:"<color>";inherits:true;initial-value:#F9D29B}
+/* Registered so a change of size moves instead of jumping. */
+@property --thick{syntax:"<length>";inherits:true;initial-value:6px}
+@property --knob-side{syntax:"<length>";inherits:true;initial-value:16px}
+@property --row{syntax:"<length>";inherits:true;initial-value:37px}
+.su-slide-top{display:flex;justify-content:space-between;gap:var(--su-space-12);color:var(--field-label);transition:color .2s}
+.su-slide-top output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.su-slide{--thick:6px;--knob-side:16px;--row:var(--su-slider-press-height-md);--a:0;--b:0;--track:var(--su-rail,var(--su-slider-track-fill-default));--track-edge:transparent;--track-line:var(--su-border-size-1);--fill:var(--su-slider-range-fill-to);--fill-from:var(--su-slider-range-fill-from);--knob:var(--su-slider-knob-fill-default);--knob-dot:var(--su-slider-dot-fill);--halo:transparent;position:relative;height:var(--row);cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:--thick .3s var(--su-ease),--knob-side .3s var(--su-ease),--row .3s var(--su-ease)}
+[data-size=small]>.su-slide{--thick:4px;--knob-side:12px;--row:var(--su-slider-press-height-sm)}[data-size=large]>.su-slide{--thick:8px;--knob-side:20px;--row:var(--su-slider-press-height-lg)}
+[data-size=small]>:is(.su-slide-top,.su-slide-marks){--f-label-size:var(--su-font-component-c14-size);--f-label-lh:var(--su-font-component-c14-line-height);font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family)}
+.su-slide-track,.su-slide-track::before{position:absolute;top:calc((var(--row) - var(--thick))/2);height:var(--thick);border-radius:var(--su-corner-radius-4)}
+.su-slide-track{left:0;right:0;background:var(--track);box-shadow:0 0 0 var(--track-line) var(--track-edge);transition:background .2s,box-shadow .2s}
+.su-slide-track::before{content:"";top:0;left:calc((100% - var(--knob-side))*var(--a));right:calc((100% - var(--knob-side))*(1 - var(--b)));background:linear-gradient(to right,var(--fill-from),transparent) var(--fill);transition:background-color .2s,--fill-from .2s}
+.su-slide:not(:has(input+input)) .su-slide-track::before{left:0}
+.su-slide-knob{position:absolute;top:calc((var(--row) - var(--knob-side))/2);left:calc((100% - var(--knob-side))*var(--b));width:var(--knob-side);height:var(--knob-side);border-radius:var(--su-slider-knob-radius);background:radial-gradient(circle at center,var(--knob-dot) calc(var(--knob-side)*.2 - .25px),transparent calc(var(--knob-side)*.2 + .25px)) var(--knob);box-shadow:0 0 0 6px var(--halo);pointer-events:none;transition:background-color .2s,box-shadow .2s}
+@supports (corner-shape:superellipse(2)){.su-slide-knob{border-radius:calc(var(--su-slider-knob-radius)*2);corner-shape:superellipse(2.13)}[data-size=small]>.su-slide>.su-slide-knob{border-radius:calc(var(--su-slider-knob-radius)*1.5);corner-shape:superellipse(1.68)}}
+.su-slide-knob.first{left:calc((100% - var(--knob-side))*var(--a))}
+.su-slide input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;touch-action:pan-y}
+.su-slide input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--knob-side);height:var(--row)}
+.su-slide:has(input+input) input{pointer-events:none} /* slider.js moves the nearer knob. */
+.su-slide-marks{display:flex;justify-content:space-between;margin-top:calc(var(--su-space-6)*-1);font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family);color:var(--field-help);transition:color .2s}
+.field[data-slide]:is(:hover,[data-state=hover]) .su-slide:hover,.field[data-state=hover] .su-slide{--halo:color-mix(in srgb,var(--su-color-text-brand-primary) 26%,transparent)}
+.su-slide-knob[data-held],.su-slide:has(input:first-of-type:focus-visible) .su-slide-knob:first-of-type,.su-slide:has(input:last-of-type:focus-visible) .su-slide-knob:last-of-type,.field[data-state=focused] .su-slide-knob:last-of-type{box-shadow:0 0 0 var(--su-slider-focus-ring-width) var(--su-slider-focus-ring-gap),0 0 0 4px var(--su-slider-focus-ring-color)}
+.su-slide-knob[data-held]{box-shadow:0 0 0 8px color-mix(in srgb,var(--su-color-border-brand-primary) 32%,transparent)}
+.field[data-slide]:has([aria-invalid=true]) .su-slide{--track-edge:var(--su-slider-track-border-error);--track-line:var(--su-slider-track-border-width-error)}
+.field[data-slide][data-disabled] .su-slide{--track:var(--su-slider-track-fill-disabled);--track-edge:var(--su-slider-track-border-disabled);--fill:var(--su-slider-range-fill-disabled);--fill-from:var(--su-slider-range-fill-disabled);--knob:var(--su-slider-knob-fill-disabled);--knob-dot:var(--su-slider-dot-disabled-fill);--halo:transparent;cursor:not-allowed}
+.field[data-slide][data-disabled] .su-slide-top{color:var(--field-off)}

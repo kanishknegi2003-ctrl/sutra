@@ -1,0 +1,56 @@
+/* Radio. Add it after field.css: the label, help, error and disabled colours are the same as the other fields.
+   data-cards on the field puts each choice in a box of its own. */
+.field[data-radios]{gap:0}
+.radios{display:grid}
+/* The whole row is the button: 37px tall like a checkbox, with 8px above and below the text. */
+.radio{--radio-edge:var(--su-radio-circle-border-default);--radio-line:var(--field-line);--radio-ring:transparent;--radio-fill:var(--su-radio-circle-fill-default);
+  position:relative;display:flex;gap:var(--su-radio-gap);padding:var(--su-radio-padding-y) 0;color:var(--field-label);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}
+.radio input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.radio-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.radio small{display:block;font-size:var(--su-radio-help-font-size);line-height:var(--su-radio-help-line-height);color:var(--field-help);transition:color .2s}
+.radio-end{flex:none} /* Such as a price, at the end of the row. */
+/* The dot is part of the same shape as the circle, so the two always share one centre. */
+@property --radio-dot{syntax:'<length>';inherits:false;initial-value:0px}
+.radio-dot{--radio-dot:0px;position:relative;flex:none;width:var(--su-radio-circle-size);height:var(--su-radio-circle-size);border-radius:50%;background:radial-gradient(circle at center,var(--radio-ink,var(--su-radio-dot-fill-default)) calc(var(--radio-dot) - .25px),transparent calc(var(--radio-dot) + .25px)) var(--radio-fill);transition:background-color .2s,--radio-dot .3s var(--su-ease)}
+.radio-dot::after{content:"";position:absolute;inset:calc(var(--radio-line)/-2);border:var(--radio-line) solid var(--radio-edge);border-radius:50%;box-shadow:0 0 0 var(--su-border-size-1) var(--radio-ring);transition:border-color .2s,border-width .2s,inset .2s,box-shadow .2s}
+.radio :checked~.radio-dot{--radio-dot:4px}
+
+.radio:is(:hover,[data-state=hover]){--radio-edge:var(--su-radio-circle-border-hover);--radio-fill:var(--su-radio-circle-fill-hover)}
+.field:has([aria-invalid=true]) .radio{--radio-line:var(--su-radio-circle-border-width-error);--radio-edge:var(--su-radio-circle-border-error)}
+.radio:has(:checked){--radio-edge:var(--su-radio-circle-border-chosen);--radio-line:var(--su-radio-circle-border-width-default);--radio-fill:var(--su-radio-circle-fill-chosen)}
+.radio:is(:has(:focus-visible),[data-state=focused]){--radio-edge:var(--su-radio-circle-border-default);--radio-line:var(--su-radio-circle-border-width-default);--radio-ring:var(--su-radio-focus-ring-color)}
+.radio:is(:has(:focus-visible),[data-state=focused]):has(:checked){--radio-edge:var(--su-color-border-extra-dark)}
+.field .radio:has(:disabled){--radio-edge:var(--su-radio-circle-border-disabled);--radio-line:var(--su-radio-circle-border-width-default);--radio-fill:var(--su-radio-circle-fill-disabled);--radio-ink:var(--su-radio-dot-fill-disabled);color:var(--field-off);cursor:not-allowed}
+.field .radio:has(:disabled) small{color:var(--field-off)}
+.field .radio:has(:disabled:checked){--radio-fill:var(--su-radio-circle-fill-disabled-chosen)}
+
+/* Cards. 37px tall with 8px corners, or 55px with 12px corners when there is a second line. */
+[data-cards] .radios{gap:var(--su-radio-card-gap);padding:var(--su-space-6) 0}
+[data-cards] .radio{--card-edge:var(--su-radio-card-border-default);--card-line:var(--su-radio-card-border-width-default);--card-ring:transparent;padding:var(--su-radio-card-padding);border-radius:var(--su-radio-card-radius-one-line);background:var(--su-radio-card-fill-default);color:var(--su-radio-card-color-default)}
+[data-cards] .radio:has(small){border-radius:var(--su-radio-card-radius-two-lines)}
+[data-cards] .radio small{color:var(--su-radio-help-color-default)}
+[data-cards] .radio::after{content:"";position:absolute;inset:calc(var(--card-line)/-2);border:var(--card-line) solid var(--card-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-1) var(--card-ring);pointer-events:none;transition:border-color .2s,border-width .2s,inset .2s,box-shadow .2s}
+[data-cards] .radio:is(:hover,[data-state=hover]){--card-edge:var(--su-radio-card-border-hover);background:var(--su-radio-card-fill-hover)}
+.field[data-cards]:has([aria-invalid=true]) .radio{--card-edge:var(--su-radio-card-border-error);--card-line:var(--su-radio-card-border-width-error);--radio-edge:var(--su-radio-card-border-hover);--radio-line:var(--su-radio-card-border-width-default)}
+.field[data-cards] .radio:has(:checked){--card-edge:var(--su-radio-card-border-chosen);--card-line:var(--su-radio-card-border-width-default);--radio-edge:var(--su-radio-circle-border-chosen)}
+.field[data-cards] .radio:is(:has(:focus-visible),[data-state=focused]){--card-edge:var(--su-radio-card-border-hover);--card-line:var(--su-radio-card-border-width-default);--card-ring:var(--su-radio-focus-ring-color);--radio-ring:transparent}
+.field[data-cards] .radio:has(:disabled){--card-edge:var(--su-radio-card-border-disabled);--card-line:var(--su-radio-card-border-width-default);--radio-edge:var(--su-radio-circle-border-disabled);background:var(--su-radio-card-fill-disabled);color:var(--su-radio-card-color-disabled)}
+.field[data-cards] .radio:has(:disabled) small{color:var(--su-radio-card-color-disabled)}
+@supports (corner-shape:superellipse(2)){
+  [data-cards] .radio{border-radius:calc(var(--su-radio-card-radius-one-line)*2);corner-shape:superellipse(2.13)}
+  [data-cards] .radio:has(small){border-radius:calc(var(--su-radio-card-radius-two-lines)*2)}
+}
+
+/* The same dot at the end of a row in another component, such as payment method and address picker. .su-pick is the label; its first child is the input. */
+.su-pick{--radio-edge:var(--su-radio-circle-border-default);--radio-line:var(--su-radio-circle-border-width-default);--radio-ring:transparent;--radio-fill:var(--su-radio-circle-fill-default);position:relative}
+.su-pick>input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.su-pick:is(:hover,[data-state=hover]){--radio-edge:var(--su-radio-circle-border-hover);--radio-fill:var(--su-radio-circle-fill-hover)}
+.su-pick:has(:checked){--radio-edge:var(--pick-dot,var(--su-radio-circle-border-chosen));--radio-fill:var(--pick-dot,var(--su-radio-circle-fill-chosen))}.su-pick>:checked~.radio-dot{--radio-dot:4px}
+.su-pick:has(:disabled){--radio-edge:var(--pick-dot-off,var(--su-radio-circle-border-disabled));--radio-fill:var(--su-radio-circle-fill-disabled)}
+/* The picture in front of such a row. It turns yellow when the row is chosen. */
+.su-pick-pic{flex:none;display:grid;place-items:center;width:var(--pick-side,var(--su-size-40));height:var(--pick-side,var(--su-size-40));border-radius:var(--pick-r,var(--su-corner-radius-8));background:var(--pick-fill,var(--su-color-surface-extra-bold));color:var(--pick-ink,var(--su-color-text-body-1));transition:background .25s,color .25s}
+.su-pick-pic svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}
+:is(.su-pick,.su-item,.su-pay-add):is(:hover,[data-state=hover]) .su-pick-pic{background:var(--pick-fill-hover,var(--su-color-surface-bold));color:var(--su-color-text-default)}
+.su-pick:has(:checked) .su-pick-pic.su-pick-pic{background:var(--pick-fill-on,var(--su-color-surface-brand-primary));color:var(--pick-ink-on,var(--su-color-text-on-brand-primary))}
+.su-pick:has(:disabled) .su-pick-pic.su-pick-pic{background:var(--su-color-surface-disabled-light);color:var(--su-color-text-disabled-primary)}
+@supports (corner-shape:superellipse(2)){.su-pick-pic{border-radius:calc(var(--pick-r,var(--su-corner-radius-8))*2);corner-shape:superellipse(2.13)}}

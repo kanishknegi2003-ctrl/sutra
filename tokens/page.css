@@ -1,0 +1,29 @@
+/* Only for the Tokens pages of the website: the downloads, the box with the files, the rows inside the Accordion, and the search of Component tokens. */
+.token-files{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.token-code{border-radius:24px;background:#000;box-shadow:inset 0 0 0 1px #2C2F39;overflow:hidden}
+.token-code pre{grid-area:1/1;min-width:0;height:320px;margin:0;padding:22px 24px;overflow:auto;overscroll-behavior:contain;border-radius:inherit;corner-shape:inherit;font:13px/1.7 var(--mono);color:#ECEDF0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.token-code pre.on{opacity:1;visibility:visible}
+.doc .token-code code{font:inherit;color:inherit}
+.token-code pre:focus-visible{outline:2px solid var(--su-color-border-focus-primary);outline-offset:-2px}
+.doc .su-acc h2{margin:0;font:inherit}h2:has(>[aria-expanded=false])+.su-fold{grid-template-rows:0fr;visibility:hidden;opacity:0}
+#h-files,#h-master{margin-bottom:16px}.token-say{margin-bottom:20px;color:var(--desc);line-height:1.5}.token-get{display:flex;flex-wrap:wrap;gap:12px}#token-list .su-count{margin-left:4px;vertical-align:middle}
+.token-head,.token{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1fr);gap:16px;align-items:center;width:100%;padding:0 8px;text-align:left;font-size:14px;line-height:1.4}
+.token-head{min-height:40px;color:var(--muted);font-weight:500}
+.token{min-height:44px;padding-block:8px;border-top:1px solid var(--su-color-border-dark);color:var(--muted);font-family:inherit;transition:background .2s,color .2s}
+.doc .token code{color:var(--strong);overflow-wrap:anywhere}
+.token>span{min-width:0}.token>span:last-child{display:flex;align-items:center;gap:10px;color:var(--strong);overflow-wrap:anywhere}
+.token small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--caption)}
+.token i{flex:none;width:20px;height:20px;border-radius:4px;background:linear-gradient(var(--c),var(--c)),repeating-conic-gradient(#fff 0 25%,#b3bfcc 0 50%) 0 0/10px 10px;box-shadow:inset 0 0 0 1px var(--line-soft)}
+.token:hover{background:var(--su-color-surface-extra-bold)}
+.token:focus-visible{outline:2px solid var(--su-color-border-focus-primary);outline-offset:-2px}
+/* Component tokens: a search, then the components in the groups of the left menu. */
+.finder{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.finder .field{--field-width:min(400px,100%)}.finder p{margin:0;font-size:14px;color:var(--desc)}
+.doc .token-kind{margin-top:40px}.doc .token-kind>h2{margin:0 0 16px}#none{margin-top:40px}:is(.token-kind,.su-acc-part,#none)[hidden]{display:none}
+.doc .su-acc h3{margin:0;font:inherit;color:inherit}.token-kind .su-acc>:nth-child(1 of :not([hidden]))::before{display:none}.token-one{display:flex;padding:8px}
+@supports (corner-shape:superellipse(2)){.token-code{border-radius:48px;corner-shape:superellipse(2.13)}.token i{border-radius:8px;corner-shape:superellipse(2.13)}}
+@media (max-width:620px){
+  .token-head,.token{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+  .token>span:nth-child(2),.token-head>span:nth-child(2){display:none}
+  .token:has(small){grid-template-columns:minmax(0,1fr);gap:8px;padding-block:12px}.token-head:has(+.token small){display:none}
+  .token-code pre{padding:20px 16px}
+}

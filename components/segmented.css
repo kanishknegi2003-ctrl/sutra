@@ -1,0 +1,28 @@
+/* Segmented control. Add it after shared.css. It needs no JavaScript: each part is a radio, and the marker follows the chosen one.
+   It is for two to five short choices. data-wide on it fills the space it is in. */
+.su-segments{--n:2;--i:0;position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:100%;padding:var(--su-segmented-inset);border-radius:var(--su-segmented-radius-md);background:var(--su-segmented-fill-default);font:var(--su-font-component-weight) var(--su-segmented-text-md-font-size)/var(--su-segmented-text-md-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-segments[data-wide]{display:grid;width:100%}
+.su-segments::after{content:"";position:absolute;inset:-.5px;border:var(--su-segmented-border-width) solid var(--su-segmented-border-default);border-radius:inherit;corner-shape:inherit;pointer-events:none;transition:border-color .2s}
+.su-segments::before{content:"";position:absolute;left:var(--su-segmented-inset);top:var(--su-segmented-inset);bottom:var(--su-segmented-inset);width:calc((100% - var(--su-segmented-inset)*2)/var(--n));border-radius:var(--su-segmented-part-radius-md);background:var(--su-segmented-part-fill-chosen);transform:translateX(calc(var(--i)*100%));transition:transform .35s var(--su-ease),background .2s,width .3s var(--su-ease)}
+.su-segments:has(.su-segment:nth-child(3)){--n:3}.su-segments:has(.su-segment:nth-child(4)){--n:4}.su-segments:has(.su-segment:nth-child(5)){--n:5}
+.su-segments:has(.su-segment:nth-child(2) :checked){--i:1}.su-segments:has(.su-segment:nth-child(3) :checked){--i:2}.su-segments:has(.su-segment:nth-child(4) :checked){--i:3}.su-segments:has(.su-segment:nth-child(5) :checked){--i:4}
+.su-segments:not(:has(:checked))::before{opacity:0}
+.su-segment{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:var(--su-space-4);min-width:0;height:var(--su-segmented-part-height-md);padding:0 var(--su-segmented-part-padding-x-md);border-radius:var(--su-segmented-part-radius-md);color:var(--su-segmented-part-color-default);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.su-segment input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.su-segment span{overflow:hidden;text-overflow:ellipsis}
+.su-segment svg{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+[data-size=small]>.su-segment,.su-segments[data-size=small]::before{border-radius:var(--su-segmented-part-radius-sm)}
+.su-segments[data-size=small]{border-radius:var(--su-segmented-radius-sm);font:var(--su-font-component-weight) var(--su-segmented-text-sm-font-size)/var(--su-segmented-text-sm-line-height) var(--su-font-component-family)}
+[data-size=small]>.su-segment{height:var(--su-segmented-part-height-sm);padding:0 var(--su-segmented-part-padding-x-sm)}[data-size=small]>.su-segment svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+.su-segment:is(:hover,[data-state=hover]){color:var(--su-segmented-part-color-hover)}
+.su-segment:has(:checked){color:var(--su-segmented-part-color-chosen)}
+.su-segment:is(:has(:focus-visible),[data-state=focused]){box-shadow:0 0 0 var(--su-segmented-focus-ring-width) var(--su-segmented-focus-ring-gap),0 0 0 4px var(--su-segmented-focus-ring-color)}
+.su-segment:has(:disabled){color:var(--su-segmented-part-color-disabled);cursor:not-allowed}
+.su-segments:not(:has(:enabled)){background:var(--su-segmented-fill-disabled)}.su-segments:not(:has(:enabled))::after{border-color:var(--su-segmented-border-disabled)}
+.su-segments:not(:has(:enabled))::before{background:var(--su-segmented-part-fill-disabled-chosen)}
+.su-segment:has(:disabled:checked){color:var(--su-segmented-part-color-disabled-chosen)}
+@supports (corner-shape:superellipse(2)){
+  .su-segments{border-radius:min(var(--su-segmented-radius-md)*2,22.5px);corner-shape:superellipse(2.03)}.su-segments::before,.su-segment{border-radius:calc(var(--su-segmented-part-radius-md)*2);corner-shape:superellipse(2.13)}
+  .su-segments[data-size=small]{border-radius:calc(var(--su-segmented-radius-sm)*2);corner-shape:superellipse(2.13)}[data-size=small]>.su-segment,.su-segments[data-size=small]::before{border-radius:calc(var(--su-segmented-part-radius-sm)*2);corner-shape:superellipse(2.13)}
+}
+@media (prefers-reduced-motion:reduce){.su-segments::before{transition:none}}

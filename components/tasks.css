@@ -1,0 +1,12 @@
+/* Tasks. Add it after ai.css and progress.css. What has to be done, ticked off as the AI goes. The list folds away. It needs no JavaScript of its own, only shared.js. Change data-state on a row.
+   data-state: waiting, running, done or skipped. */
+.su-tasks-top{position:relative;display:flex;align-items:center;gap:var(--su-space-8);width:calc(100% + var(--su-space-16));min-height:var(--su-tasks-height);margin:0 calc(var(--su-space-8)*-1);padding:var(--su-space-4) var(--su-space-8);border:0;border-radius:var(--su-tasks-radius);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.su-tasks-top:is(:hover,[data-state=hover]){background:color-mix(in srgb,currentColor 16%,transparent)}.su-tasks-top:focus-visible{outline:var(--su-tasks-focus-ring-width) solid var(--su-tasks-focus-ring-color);outline-offset:-2px}
+.su-tasks-top::before{content:"";position:absolute;inset:-8px 0 0}.su-tasks-top>span{flex:1;min-width:0}.su-tasks-top small[data-roll]{display:inline-block}
+.su-tasks ul{display:grid;gap:var(--su-tasks-gap);margin:0;padding:var(--su-space-4) 0 0;list-style:none}
+.su-tasks li{display:flex;align-items:flex-start;gap:var(--su-space-8);margin:0;transition:color .3s}.su-tasks li[data-state=waiting]{color:var(--su-ink,var(--su-tasks-text-color-waiting))}.su-tasks li:is([data-state=done],[data-state=skipped]){color:var(--su-note,var(--su-tasks-text-color-done))}
+.su-tasks li>.su-ai-mark{margin-top:1px}
+/* The line through it draws itself. */
+.su-tasks li>span:last-child{min-width:0;overflow-wrap:anywhere}.su-tasks li>span:last-child>span{background:linear-gradient(currentColor,currentColor) 0 55%/0 1px no-repeat;transition:background-size .5s var(--su-ease)}.su-tasks li[data-state=done]>span:last-child>span{background-size:100% 1px}
+/* What ai.css and list-item.css take from this component. */
+.su-tasks{--ai-ink:var(--su-tasks-text-color-now);--ai-size:var(--su-tasks-text-font-size);--ai-lh:var(--su-tasks-text-line-height);--ai-mark:var(--su-tasks-mark-size);--ai-run:var(--su-tasks-mark-color-running);--ai-done:var(--su-tasks-mark-color-done);--ai-wait:var(--su-tasks-mark-color-waiting);--item-h:var(--su-tasks-height);--item-r:var(--su-tasks-radius);--item-ring:var(--su-tasks-focus-ring-color);--item-ring-width:var(--su-tasks-focus-ring-width)}

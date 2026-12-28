@@ -1,0 +1,15 @@
+/* Diff. Add it after ai.css and button.css. What the AI wants to change in your words. The old words are struck out, and the new ones come after them.
+   data-is on a change: yes or no once you have decided. Then only the words you chose stay. */
+.su-changes-text{margin:0;overflow-wrap:anywhere;line-height:26px;white-space:pre-line}
+.su-change{padding:var(--su-space-2) 0;border-radius:var(--su-diff-change-radius);cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s;outline:none}
+.su-change :is(ins,del){padding:var(--su-space-2) 0;text-decoration-thickness:1px;transition:font-size .35s var(--su-ease),opacity .25s,background .3s,color .3s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.su-change del{background:color-mix(in srgb,var(--su-diff-old-fill) 22%,transparent);color:var(--su-diff-old-color)}.su-change ins{background:color-mix(in srgb,var(--su-diff-new-fill) 22%,transparent);color:var(--su-diff-new-color);text-decoration:none}
+.su-change:hover:not([data-is]){box-shadow:0 0 0 var(--su-diff-change-ring-width-hover) var(--su-diff-change-ring-hover)}
+.su-change[aria-current=true]:not([data-is]){box-shadow:0 0 0 var(--su-diff-change-ring-width-current) var(--su-diff-change-ring-current)}.su-change:focus-visible{box-shadow:0 0 0 var(--su-diff-focus-ring-width) var(--su-diff-focus-ring-color)!important}
+.su-change[data-is=yes] del,.su-change[data-is=no] ins{font-size:0;opacity:0}
+.su-change[data-is] :is(ins,del){background:none;color:inherit;text-decoration-color:transparent}
+.su-changes-foot{margin-top:var(--su-space-16)}.su-changes-foot>.su-ai-swap>div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--su-space-8)}
+.su-changes-foot .su-x::before,.su-changes-foot .btn::before{content:"";position:absolute;inset:-8px -4px}
+.su-changes-foot [data-roll]{min-width:48px;font:var(--su-font-component-weight) var(--su-diff-count-font-size)/var(--su-diff-count-line-height) var(--su-font-component-family);color:var(--su-diff-count-color);text-align:center}.su-changes-foot .su-push{margin-left:auto}
+/* What ai.css and list-item.css take from this component. */
+.su-changes{--ai-pad:var(--su-diff-padding);--ai-r:var(--su-diff-radius);--ai-fill:var(--su-diff-fill);--ai-edge:var(--su-diff-border);--ai-line:var(--su-diff-border-width);--ai-ink:var(--su-diff-text-color);--ai-note:var(--su-diff-count-color);--ai-size:var(--su-diff-text-font-size);--ai-lh:var(--su-diff-text-line-height)}

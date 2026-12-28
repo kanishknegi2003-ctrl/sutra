@@ -1,0 +1,9 @@
+/* Plan. Add it after ai.css, checkbox.css and button.css. What the AI wants to do, before it does it. Take out what you don't want, then let it start.
+   data-state: planning, ready or started. */
+.su-plan-steps{display:grid;margin:var(--su-space-4) 0 0;padding:0;list-style:none}.su-plan-steps li{margin:0}
+.su-plan-steps .tick{width:auto;--tick-edge:var(--su-plan-box-border)}.su-plan-steps .tick-text{transition:color .25s}
+.su-plan-steps .tick:has(input:not(:checked)) .tick-text{color:var(--su-note,var(--su-plan-text-color-removed));text-decoration:line-through}.su-plan .field{--field-width:100%;display:block}
+.su-plan-steps .tick:has(:checked:not(:disabled)){--tick-fill:var(--su-plan-box-fill-ticked)}.su-plan-steps .tick:has(:checked:not(:disabled)) .tick-box{color:var(--su-plan-box-color-ticked)}.su-plan-steps .tick:has(:focus-visible){--tick-ring:var(--su-plan-focus-ring-color)}.su-plan-foot{display:grid;align-items:center;margin-top:var(--su-space-8)}.su-plan-foot>*{grid-area:1/1}.su-plan-foot>div{display:flex;gap:var(--su-space-8)}.su-plan-foot .btn::before{content:"";position:absolute;inset:-8px 0}
+.su-plan-foot .btn{transition:opacity .25s,visibility .25s}.su-plan:not([data-state=ready]) .su-plan-foot .btn{opacity:0;visibility:hidden}
+/* What ai.css and list-item.css take from this component. */
+.su-plan{--ai-ink:var(--su-plan-text-color-default);--ai-size:var(--su-plan-text-font-size);--ai-lh:var(--su-plan-text-line-height);--item-ring:var(--su-plan-focus-ring-color)}

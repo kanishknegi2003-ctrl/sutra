@@ -1,0 +1,1158 @@
+; The component tokens. tools/tokens.py reads this file.
+; # button                          a component, named like its page
+; fill: default=surface-default     color of a part: button.fill.default points at color.surface.default
+; s8 space.8 / r8 corner-radius.8 / b1 border-size.1 / size-20 size.20 / c16 and m13 a font size with its line height, c16* also bold
+; f14                              only the font size, for a line height of its own
+; !neutral.200                      a primitive, only where no semantic colour exists. tools/tokens.py lists the ones that are allowed
+; A height that comes from the padding, and a corner that follows the size while people use it, have no token.
+; @name                             a list that several components share, from the lines starting with @ below
+
+@soft brand=surface-brand-primary-extrabold info=surface-info-extrabold success=surface-success-extrabold warning=surface-warning-extrabold error=surface-error-extrabold neutral=surface-extra-bold
+@solid brand=surface-brand-primary info=surface-info-primary success=surface-success-primary warning=surface-warning-primary error=surface-error-primary neutral=surface-medium
+@on-solid brand=text-on-brand-primary info=text-on-surface success=text-on-surface-dark warning=text-on-surface-dark error=text-on-surface neutral=text-on-surface-dark
+@words brand=text-brand-primary info=text-info-primary success=text-success-primary warning=text-warning-primary error=text-error-primary neutral=text-body-2
+@edge brand=border-brand-primary-bold info=border-info-bold success=border-success-bold warning=border-warning-bold error=border-error-bold neutral=border-default
+@panel radius=r24 fill=surface-default border=border-default border-width=b1
+@field-border default=border-bold hover=border-medium error=border-error-primary disabled=border-disabled-primary
+@field-text default=text-default placeholder=text-muted disabled=text-disabled-primary
+@field-label default=text-sub-heading disabled=text-disabled-light
+@field-help default=text-body-2 error=text-error-primary disabled=text-disabled-light
+@marks running=surface-brand-primary done=text-success-primary failed=text-error-primary waiting=border-bold
+
+# button
+height: sm=size-control-sm md=size-control-md lg=size-control-lg
+padding-y: sm=s4 md=s8 lg=s12
+padding-x: sm=s6 md=s12 lg=s16
+gap: sm=s2 md=s4 lg=s6
+radius: sm=r8 md=r8 lg=r12
+text=c16
+icon.size=size-icon-20
+primary.fill: from=surface-bold via=surface-extra-bold to=surface-default
+primary: color=text-on-surface border=border-semi-bold border-width=b1
+secondary.fill: from=surface-light via=!neutral.200 to=surface-muted
+secondary: color=!black
+outline.fill: default=surface-subtle hover=surface-light
+outline: color=!black border=border-default border-width=b2
+ghost.fill: hover=surface-light
+ghost.color: hover=!black
+error.fill: from=surface-error-light via=!red.500 to=surface-error-primary
+error: color=text-on-surface
+success.fill: from=surface-success-primary via=surface-success-bold to=!green.800
+success: color=text-on-surface
+focus.border-width: default=b2 outline=b3
+disabled: fill=!neutral.200 color=text-disabled-light
+primary.fill-hover: from=!neutral.600 via=surface-bold to=surface-extra-bold
+secondary.fill-hover: from=!neutral.200 via=surface-muted to=surface-medium
+error.fill-hover: from=!red.500 via=surface-error-primary to=surface-error-bold
+success.fill-hover: from=surface-success-bold via=!green.800 to=!green.900
+focus.border: default=border-info-light error=border-focus-primary success=border-focus-primary
+
+# chip
+height: sm=size-control-sm md=size-control-md
+padding-x: sm=s8 md=s12
+gap: inside=s4 between=s6
+radius=r8
+text: sm=c14 md=c16
+fill: default=surface-default hover=surface-extra-bold chosen=surface-brand-primary disabled=surface-disabled-primary disabled-chosen=surface-disabled-light
+border: default=border-default hover=border-bold chosen=surface-brand-primary focus=border-bold disabled=border-disabled-primary
+border-width=b1
+color: default=text-body-1 hover=text-default chosen=text-on-brand-primary disabled=text-disabled-primary disabled-chosen=text-disabled-light
+count.color=text-muted
+focus-ring.color=border-focus-primary
+icon.size: sm=size-icon-16 md=size-icon-20
+
+# stepper
+height: sm=size-control-sm md=size-control-md
+radius=r8
+add.fill: default=surface-brand-primary hover=surface-brand-primary-light
+add.color=text-on-brand-primary
+fill: default=surface-default hover=surface-extra-bold disabled=surface-disabled-primary
+border: default=border-bold disabled=border-disabled-primary
+border-width=b1
+number.color: default=text-default disabled=text-disabled-primary
+icon.color: default=text-body-2 hover=text-default limit=text-disabled-primary
+focus-ring.color=border-focus-primary
+text: sm=c14 md=c16
+icon.size: sm=size-icon-16 md=size-icon-20
+
+# action-bar
+padding-y=s12
+padding-x=s16
+gap=s8
+fill=surface-default
+border=border-default
+label=c14
+amount=c20
+label.color=text-body-2
+amount.color=text-default
+note=c14
+note.fill: success=surface-success-extrabold warning=surface-warning-extrabold error=surface-error-extrabold
+note.color: success=text-success-primary warning=text-warning-primary error=text-error-primary
+text=c16
+
+# text-field
+height=size-control-md
+padding-y=s8
+padding-left=s8
+padding-right=s12
+gap=s6
+radius=r8
+text=c16
+label=c16*
+fill: default=surface-default disabled=surface-disabled-primary
+border: @field-border
+border-width: default=b1 error=b2
+text.color: @field-text
+label.color: @field-label
+help.color: @field-help
+icon.size=size-icon-20
+icon.color: default=text-muted error=text-error-primary disabled=text-disabled-primary
+focus-ring: color=border-focus-primary width=b1
+
+# phone-field
+height=size-control-md
+prefix.gap=s4
+gap=s6
+radius=r8
+text=c16
+label=c16*
+fill: default=surface-default disabled=surface-disabled-primary
+border: @field-border
+border-width: default=b1 error=b2
+text.color: @field-text
+label.color: @field-label
+help.color: @field-help
+focus-ring: color=border-focus-primary width=b1
+
+# otp
+radius=r8
+gap: above=s12 below=s16
+text=c16
+message=c14
+fill: default=surface-default typing=surface-extra-bold
+border: default=border-bold error=border-error-primary
+border-width: default=b1 error=b2
+digit.color=text-default
+caret: fill=surface-subtle width=b2
+text.color=text-on-surface
+link.color: default=text-info-light waiting=text-body-2
+message.color: error=text-error-primary
+focus-ring: color=border-focus-primary width=b2
+
+# search-field
+height=size-control-md
+padding-left=s12
+gap=s4
+radius=rfull
+text=c16
+fill: default=surface-default disabled=surface-disabled-primary
+border: default=border-default hover=border-medium disabled=border-disabled-primary
+border-width=b1
+text.color: default=text-default suggestion=text-subtle disabled=text-disabled-primary
+icon.size=size-icon-20
+icon.color: default=text-muted disabled=text-disabled-primary
+focus-ring: color=border-focus-primary width=b1
+
+# select
+height=size-control-md
+gap=s6
+radius=r8
+text=c16
+fill: default=surface-default disabled=surface-disabled-primary
+border: @field-border
+border-width: default=b1 error=b2
+text.color: @field-text
+label.color: @field-label
+help.color: @field-help
+icon.size=size-icon-20
+arrow.color: default=text-muted disabled=text-disabled-primary
+list: padding=s6 gap=s6 radius=r24 fill=surface-default border=border-default
+option: height=size-control-md padding=s8
+option.fill: hover=surface-extra-bold
+option.color: default=text-body-2 hover=text-default chosen=text-default disabled=text-disabled-light
+tick.color=text-brand-primary
+box: size=size-20 radius=r4 fill=surface-brand-primary color=text-on-brand-primary
+focus-ring: color=border-focus-primary width=b1
+
+# date-picker
+height=size-control-md
+radius=r8
+text=c16
+fill: default=surface-default disabled=surface-disabled-primary
+border: @field-border
+border-width: default=b1 error=b2
+text.color: @field-text
+label.color: @field-label
+help.color: error=text-error-primary disabled=text-disabled-light
+icon.size=size-icon-20
+calendar: padding=s6 gap=s6 radius=r24 fill=surface-default border=border-default
+month.color=text-default
+weekday.font-size=f14
+weekday.color=text-muted
+day: size=size-control-md radius=r8
+day.fill: hover=surface-extra-bold range=surface-extra-bold range-hover=surface-bold chosen=surface-brand-primary
+day.color: default=text-body-2 hover=text-default range=text-default chosen=text-on-brand-primary blocked=text-disabled-primary
+today.fill=surface-info-light
+focus-ring: color=border-focus-primary width=b1
+day.focus-ring: color=border-info-light width=b2
+
+# time-slot
+height=size-control-md
+gap: slots=s6 groups=s12
+radius: default=r8 with-cost=r12
+text=c16
+group=c14
+cost=c14
+fill: default=surface-default hover=surface-extra-bold chosen=surface-brand-primary
+border: default=border-default hover=border-bold focus=border-bold error=border-error-primary full=border-disabled-primary disabled=border-disabled-primary
+border-width: default=b1 error=b2
+color: default=text-body-2 hover=text-default chosen=text-on-brand-primary full=text-disabled-primary disabled=text-disabled-primary
+cost.color=text-muted
+help.color: error=text-error-primary disabled=text-disabled-light
+focus-ring.color=border-focus-primary
+
+# checkbox
+padding-y=s8
+gap=s8
+text=c16
+help=c14
+help.color: @field-help
+box: size=size-20 radius=r4
+box.border: default=border-bold hover=border-medium ticked=surface-brand-primary error=border-error-primary disabled=border-disabled-primary
+box.border-width: default=b1 error=b2
+mark.color: default=text-on-brand-primary disabled=text-disabled-light
+focus-ring: color=border-focus-primary gap=border-extra-dark
+text.color: default=text-sub-heading disabled=text-disabled-light
+box.fill: default=surface-default hover=surface-extra-bold ticked=surface-brand-primary disabled=surface-disabled-primary disabled-ticked=surface-disabled-light
+
+# radio
+padding-y=s8
+gap=s8
+text=c16
+help=c14
+help.color: @field-help
+circle.size=size-20
+circle.border-width: default=b1 error=b2
+card: padding=s8 gap=s6
+card.radius: one-line=r8 two-lines=r12
+card.border: default=border-default hover=border-bold chosen=border-brand-primary error=border-error-primary disabled=border-disabled-primary
+focus-ring.color=border-focus-primary
+text.color: default=text-sub-heading disabled=text-disabled-light
+circle.fill: default=surface-default hover=surface-extra-bold chosen=surface-brand-primary disabled=surface-disabled-primary disabled-chosen=surface-disabled-light
+circle.border: default=border-bold hover=border-medium chosen=border-brand-primary error=border-error-primary disabled=border-disabled-primary
+dot.fill: default=text-on-brand-primary disabled=text-disabled-light
+card.fill: default=surface-default hover=surface-extra-bold disabled=surface-disabled-primary
+card.color: default=text-default disabled=text-disabled-primary
+card.border-width: default=b1 error=b2
+
+# switch
+height=size-20
+radius=rfull
+inset=s2
+text=c16
+help=c14
+help.color: @field-help
+border-width: default=b1 error=b2
+card: padding=s8 gap=s6
+card.radius: one-line=r8 two-lines=r12
+focus-ring.color=border-focus-primary
+row: padding-y=s8 gap=s12
+text.color: default=text-sub-heading disabled=text-disabled-light
+fill: off=surface-default hover=surface-extra-bold on=surface-brand-primary disabled=surface-disabled-primary disabled-on=surface-disabled-light
+border: off=border-bold hover=border-medium on=border-brand-primary error=border-error-primary disabled=border-disabled-primary
+knob.fill: off=surface-semi-bold hover=surface-muted on=text-on-brand-primary disabled=surface-disabled-extralight disabled-on=text-disabled-light
+card.fill: default=surface-default hover=surface-extra-bold disabled=surface-disabled-primary
+card.color: default=text-default disabled=text-disabled-primary
+card.border: default=border-default hover=border-bold error=border-error-primary disabled=border-disabled-primary
+card.border-width: default=b1 error=b2
+
+# segmented
+part.height: sm=size-control-sm md=size-control-md
+part.padding-x: sm=s8 md=s12
+part.radius: sm=r4 md=r8
+radius: sm=r8 md=r12
+inset=s4
+fill: default=surface-default disabled=surface-disabled-primary
+border: default=border-default disabled=border-disabled-primary
+part.fill: chosen=surface-brand-primary disabled-chosen=surface-disabled-light
+part.color: default=text-body-2 hover=text-default chosen=text-on-brand-primary disabled=text-disabled-primary disabled-chosen=text-disabled-light
+focus-ring: color=border-focus-primary width=b2 gap=border-extra-dark
+text: sm=c14 md=c16
+border-width=b1
+
+# slider
+press-height: sm=size-control-sm md=size-control-md lg=size-control-lg
+track.fill: default=surface-extra-bold disabled=surface-disabled-primary
+track.border: error=border-error-primary disabled=border-disabled-primary
+track.border-width: error=b2
+knob.radius=r4
+knob.fill: default=surface-brand-primary disabled=surface-disabled-extralight
+dot.fill=text-on-brand-primary
+label.color: @field-label
+help.color: @field-help
+focus-ring: color=border-focus-primary width=b2 gap=border-extra-dark
+gap=s6
+range.fill: from=surface-brand-primary-extralight to=surface-brand-primary disabled=surface-disabled-light
+dot.disabled.fill=text-on-surface-dark
+
+# badge
+height: sm=size-20 md=size-24 lg=size-control-sm
+radius: sm=r4 md=r4 lg=r8
+padding-x: sm=s6 md=s8 lg=s8
+text: sm=c12 md=c14 lg=c16
+soft.fill: @soft
+soft.color: @words
+outline.fill=surface-default
+outline.border: @edge
+outline.border-width=b1
+solid.fill: @solid
+solid.color: @on-solid
+icon.size: md=size-icon-16 lg=size-icon-20
+
+# counter
+height: md=size-20 lg=size-24
+radius=r4
+padding-x: on-icon=s2
+text: md=c12* lg=c14*
+fill: @solid
+color: @on-solid
+icon.color=text-body-1
+icon.size: sm=size-icon-16 md=size-icon-20 lg=size-icon-24
+ring.width=b2
+
+# status
+gap=s8
+text: default=c16 small=c14
+icon.size: default=size-icon-20 box=size-icon-16
+box: height=size-control-sm radius=r8 padding-x=s8
+box.fill: @soft
+dot.fill: brand=surface-brand-primary info=surface-info-light success=surface-success-light warning=surface-warning-primary error=surface-error-light neutral=surface-medium
+color: default=text-body-1 second=text-muted
+box.color: default=text-default second=text-body-1
+
+# live
+height=size-control-sm
+box: radius=r8 padding-x=s8
+text=c14
+first-word=c14*
+color: default=text-body-1 over=text-disabled-light
+dot.fill: live=surface-error-light waiting=surface-warning-primary over=surface-bold
+box.fill: live=surface-error-light waiting=surface-warning-primary over=surface-extra-bold
+box.color: default=text-on-brand-primary over=text-body-2
+
+# progress
+steps.gap=s4
+rail.fill=surface-extra-bold
+fill: default=surface-brand-primary done=surface-success-primary error=surface-error-light
+tracker.box: size=size-control-sm radius=r8
+icon.color=text-on-brand-primary
+color: default=text-body-1 second=text-muted
+text: default=c16 small=c14
+ring.number=c20
+
+# skeleton
+line.radius=r4
+fill: base=!skeleton.base shine=!skeleton.shine
+
+# alert
+padding=s8
+gap=s8
+text=c16
+second-line=c14
+icon.size=size-icon-20
+soft.fill: @soft
+soft.border: @edge
+soft.icon.color: @words
+soft.color: default=text-default second-line=text-body-1
+solid.fill: @solid
+solid.color: @on-solid
+
+# toast
+min-height=size-control-lg
+padding=s8
+gap=s8
+offset=s24
+fill=surface-default
+border=border-default
+border-width=b1
+color: default=text-default second-line=text-body-2
+icon.color: @words
+text=c16
+second-line=c14
+
+# banner
+min-height=size-control-lg
+padding=s8
+gap=s8
+text=c16
+soft.fill: @soft
+soft.border: @edge
+soft.icon.color: @words
+soft.color=text-default
+solid.fill: @solid
+solid.color: @on-solid
+
+# avatar
+size: xs=size-24 sm=size-32 md=size-40
+radius: round=rfull xs=r4 sm=r8 md=r8 lg=r12 xl=r16
+fill: neutral=surface-extra-bold brand=surface-brand-primary-extrabold info=surface-info-extrabold success=surface-success-extrabold warning=surface-warning-extrabold error=surface-error-extrabold
+color: @words
+mark.fill: around=surface-success-primary busy=surface-error-light away=surface-warning-primary
+mark.ring-width=b2
+
+# thumbnail
+radius: sm=r12 md=r16 lg=r24
+tall.radius: sm=r8 md=r12 lg=r24
+fill=surface-default
+border: error=border-default disabled=border-disabled-primary
+border-width: default=b1 chosen=b3
+chosen: border=surface-brand-primary line=text-on-brand-primary
+tick.size=size-20
+icon.color: default=text-on-surface error=text-muted disabled=text-disabled-light
+focus-ring.color=border-focus-primary
+
+# card
+padding=s16
+radius=r24
+name=c16
+text=c14
+fill: default=surface-dark hover=surface-default
+border: default=border-dark hover=border-bold
+border-width=b1
+picture.fill=surface-extra-bold
+name.color: default=text-default closed=text-muted
+text.color: default=text-body-2 closed=text-muted
+save: inset=s8 radius=r16
+save.fill: chosen=surface-brand-primary
+save.color: chosen=text-on-brand-primary
+focus-ring.color=border-focus-primary
+
+# list-item
+height=size-control-md
+padding=s8
+gap: parts=s12 rows=s2 divided=s8
+list: radius=r24 fill=surface-default border=border-default divider=border-dark
+picture: size=size-40 radius=r8
+text=c16
+second-line=c14
+fill: hover=surface-extra-bold
+text.color: default=text-default danger=text-error-primary disabled=text-disabled-primary
+second-line.color=text-body-2
+end.color=text-muted
+tick.color=text-brand-primary
+focus-ring: color=border-focus-primary width=b2
+radius: one-line=r8 two-lines=r12
+
+# accordion
+height=size-control-md
+padding=s8
+gap=s8
+radius: together=r24 apart=r12
+part.radius: together=r16 apart=r4
+question=c16
+answer=c14
+fill=surface-default
+part.fill: hover=surface-extra-bold
+border=border-default
+divider=border-dark
+question.color=text-default
+answer.color=text-body-2
+arrow.color: default=text-muted hover=text-default
+focus-ring: color=border-focus-primary width=b2
+
+# rating
+star.size: sm=size-icon-16 md=size-icon-20 lg=size-icon-24
+star.fill: default=surface-brand-primary hover=surface-brand-primary-light empty=surface-bold error=border-error-primary disabled=text-disabled-light disabled-empty=surface-disabled-light
+number.color=text-default
+text.color: default=text-body-2 error=text-error-primary
+box: border=border-default border-width=b1
+tag: fill=surface-brand-primary color=text-on-brand-primary
+focus-ring: color=border-focus-primary width=b2
+text: sm=c14 md=c16
+total=c28
+bar.fill: default=surface-extra-bold filled=surface-brand-primary
+
+# empty-state
+padding-y: sm=s20 md=s32
+padding-x: sm=s16 md=s20
+radius=r24
+title: sm=c16 md=c20
+text: sm=c14 md=c16
+title.color=text-heading
+text.color=text-body-2
+fill=surface-dark
+border=border-dark
+icon.size: sm=size-icon-20 md=size-icon-24
+icon.color=text-brand-primary
+icon-box: fill=surface-default border=border-default
+icon-box.radius: sm=r8 md=r12
+picture.radius: sm=r12 md=r24
+
+# veg
+size: sm=size-icon-16 md=size-icon-20 lg=size-icon-24
+radius=r4
+border-width=b2
+gap: sm=s4 md=s8
+text: sm=c14 md=c16
+fill: veg=surface-success-primary non-veg=surface-error-light egg=surface-warning-extralight sold-out=surface-bold
+border: veg=border-success-primary non-veg=surface-error-light egg=surface-warning-extralight sold-out=surface-bold
+text.color=text-body-1
+
+# price
+gap=s8
+now: sm=c16 md=c20 lg=c28
+now.color: default=text-default sold-out=text-disabled-light
+before=c14
+before.color=text-muted
+tag.radius=r4
+tag.fill: default=surface-success-light members=surface-brand-primary
+tag.color=text-on-brand-primary
+saving.color=text-success-primary
+coupon: color=text-brand-primary border=border-brand-primary
+
+# offer
+height=size-control-sm
+tag.radius=r8
+ribbon.offset=s12
+coupon.radius=r12
+fill: @solid
+color: @on-solid
+strip.color=text-on-surface
+coupon.fill: @soft
+coupon.code.color=text-default
+coupon.text.color=text-body-1
+coupon.discount.color: @words
+focus-ring: color=border-focus-primary width=b2
+text=c14
+coupon.code=c16
+coupon.text=c14
+
+# coupon
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+side.fill: default=surface-brand-primary applied=surface-success-primary locked=surface-extra-bold over=surface-extra-bold
+side.color: default=text-on-brand-primary applied=text-on-surface-dark locked=text-body-2 over=text-body-2
+title.color: default=text-default over=text-muted
+text.color: default=text-body-2 applied=text-success-primary over=text-disabled-light
+code=c14
+code: radius=r4 border=border-bold color=text-body-1
+bar.fill: default=surface-extra-bold filled=surface-brand-primary
+focus-ring: color=border-focus-primary width=b2
+title=c16
+text=c14
+offer=c20
+foot.gap=s12
+
+# cart-bar
+padding=s4
+radius=r16
+fill=surface-default
+picture: size=size-32 radius=r8
+button: padding-x=s12 radius=r12 color=text-on-brand-primary
+button.fill: default=surface-brand-primary hover=surface-brand-primary-light
+bar.fill: default=surface-extra-bold filled=surface-brand-primary reached=surface-success-primary
+text.color: default=text-body-1 reached=text-success-primary
+focus-ring: color=border-focus-bold width=b2
+text=c16
+note=c14
+color=text-default
+
+# bill
+padding=s8
+radius=r24
+top.radius=r16
+top.fill: hover=surface-extra-bold
+fill=surface-default
+border=border-default
+divider=border-default
+row=c14
+total=c16
+row.color=text-body-2
+price.color: default=text-body-1 old=text-muted
+note.color=text-muted
+total.color=text-default
+savings: radius=r8 fill=surface-success-extrabold color=text-success-primary
+focus-ring: color=border-focus-primary width=b2
+
+# payment
+padding-y=s8
+gap=s6
+radius=r12
+name=c16
+text=c14
+fill: default=surface-default hover=surface-extra-bold
+border: default=border-default hover=border-bold chosen=border-brand-primary focus=border-bold error=border-error-primary disabled=border-disabled-primary
+border-width: default=b1 error=b2
+name.color: default=text-default disabled=text-disabled-primary
+text.color: default=text-body-2 disabled=text-disabled-primary
+picture: size=size-40 radius=r8
+picture.fill: default=surface-extra-bold chosen=surface-brand-primary
+icon.color: default=text-body-1 chosen=text-on-brand-primary
+dot.fill: chosen=surface-brand-primary
+focus-ring.color=border-focus-primary
+
+# address
+padding=s8
+radius: default=r24 short=r16
+row.radius: default=r16 short=r8
+fill=surface-default
+border=border-default
+border-width=b1
+row.fill: hover=surface-extra-bold
+name=c16
+text=c14
+name.color: default=text-default disabled=text-disabled-primary
+text.color: default=text-body-2 disabled=text-disabled-primary
+picture.size=size-40
+picture.fill: default=surface-extra-bold hover=surface-bold chosen=surface-brand-primary
+icon.color: default=text-body-1 chosen=text-on-brand-primary
+dot.fill: chosen=surface-brand-primary
+dot.border: disabled=border-disabled-primary
+focus-ring: color=border-focus-primary width=b2
+
+# order-tracker
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+divider=border-dark
+time=c28
+time.color=text-default
+step: size=size-control-sm radius=r8 gap=s24
+step.fill: done=surface-brand-primary now=surface-default waiting=surface-extra-bold delivered=surface-success-primary cancelled=surface-error-light
+step.border: now=border-brand-primary
+step.border-width: now=b2
+step.color: default=text-default waiting=text-muted
+text.color=text-body-2
+rider.picture.size=size-40
+title=c16
+text=c14
+rider.button.fill: default=surface-extra-bold hover=surface-bold
+
+# chat
+padding-x=s16
+radius=r24
+fill=surface-default
+border=border-default
+divider=border-dark
+bubble: padding-y=s8 padding-x=s12
+bubble.gap: same-person=s2 other-person=s12
+bubble.fill: yours=surface-brand-primary theirs=surface-extra-bold failed=surface-extra-bold
+bubble.color: yours=text-on-brand-primary theirs=text-default
+time=c12
+time.color=text-body-2
+read.color=text-info-extrabold
+error.color=text-error-primary
+typing: fill=surface-medium color=text-brand-primary
+input.height=size-control-md
+focus-ring: color=border-focus-primary width=b2
+text=c16
+note=c14
+
+# tab-bar
+padding=s4
+radius=r12
+tab: radius=r8 gap=s2
+tab.fill: current=surface-brand-primary
+tab.color: default=text-body-2 hover=text-default current=text-on-brand-primary
+icon.size=size-icon-24
+text: default=c12 pill=c14
+fill=surface-default
+border=border-default
+focus-ring: color=border-focus-primary width=b2
+
+# app-bar
+padding=s8
+fill=surface-default
+border: scrolled=border-default
+button: size=size-control-md radius=r8
+icon.size=size-icon-24
+title: default=c16 large=c28
+second-line=c14
+title.color=text-default
+second-line.color=text-body-2
+search.border: default=border-default hover=border-semi-bold
+search.color: default=text-muted hover=text-body-1
+place.fill: hover=surface-extra-bold
+pin.color=text-brand-primary
+focus-ring: color=border-focus-primary width=b2
+border-width=b1
+
+# breadcrumbs
+height=size-control-sm
+padding-x=s6
+radius=r8
+text=c14
+fill: hover=surface-extra-bold
+color: default=text-body-2 hover=text-default current=text-default
+arrow: size=size-icon-16 color=text-subtle
+focus-ring: color=border-focus-primary width=b2
+
+# pagination
+size: sm=size-control-sm md=size-control-md
+gap=s4
+radius=r8
+text: sm=c14 md=c16
+fill: hover=surface-extra-bold current=surface-brand-primary
+color: default=text-body-1 hover=text-default current=text-on-brand-primary disabled=text-disabled-primary
+dots.color=text-subtle
+focus-ring: color=border-focus-primary width=b2
+
+# side-nav
+fill=surface-default
+border=border-dark
+row.height: default=size-control-md nested=size-control-sm
+row: gap=s2 radius=r16
+row.fill: hover=surface-extra-bold current=surface-brand-primary
+row.color: default=text-body-2 hover=text-default current=text-on-brand-primary
+icon.gap=s12
+text: default=c16 nested=c14 group=c12
+group.color=text-muted
+counter.fill: current=text-on-brand-primary
+counter.color: current=text-brand-primary
+focus-ring: color=border-focus-primary width=b2 current=border-focus-bold
+
+# dialog
+margin=s16
+padding-x=s20
+padding-top=s16
+padding-bottom=s20
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+title=c20
+text=c16
+title.color=text-heading
+text.color=text-body-1
+button.gap=s8
+close: inset=s12 radius=r12
+icon.size=size-icon-24
+icon.color=text-brand-primary
+icon-box: fill=surface-brand-primary-extrabold border=border-brand-primary-bold radius=r12
+overlay.fill=!alpha.page-72
+
+# bottom-sheet
+padding=s20
+radius.top=r24
+close.radius=r12
+fill=surface-default
+border=border-default
+border-width=b1
+handle.fill: default=surface-bold hover=surface-semi-bold
+title=c20
+text=c16
+title.color=text-heading
+text.color=text-body-1
+overlay.fill=!alpha.page-72
+
+# side-sheet
+padding=s20
+radius=r24
+close.radius=r12
+fill=surface-default
+border=border-default
+border-width=b1
+title=c20
+text=c16
+title.color=text-heading
+text.color=text-body-1
+overlay.fill=!alpha.page-72
+
+# action-sheet
+margin=s8
+gap=s8
+radius: list=r24 cancel=r12
+row.radius: list=r16 cancel=r8
+fill=surface-default
+border=border-default
+border-width=b1
+row.fill: hover=surface-extra-bold
+text=c16
+row.color: default=text-default danger=text-error-primary
+title.color=text-muted
+icon: size=size-icon-24 gap=s12
+focus-ring: color=border-focus-primary width=b2
+overlay.fill=!alpha.page-72
+
+# menu
+offset=s6
+padding=s8
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+divider=border-dark
+row.fill: hover=surface-extra-bold
+row.color: default=text-body-1 hover=text-default danger=text-error-primary disabled=text-disabled-primary
+text=c16
+end=c14
+end.color=text-muted
+tick.color=text-brand-primary
+focus-ring: color=border-focus-primary width=b2
+row: height=size-control-md gap=s2
+
+# tooltip
+padding-y=s8
+padding-x=s12
+fill=surface-default
+border=border-default
+border-width=b1
+text=c14
+title=c16
+title.color=text-default
+text.color: default=text-default under-title=text-body-2
+
+# prompt-input
+padding=s16
+radius=r24
+fill=surface-default
+border: default=border-default hover=border-bold focus=border-bold dropping=border-brand-primary disabled=border-disabled-primary
+border-width: default=b1 dropping=b2
+text=c16
+text.color: default=text-default placeholder=text-muted disabled=text-disabled-primary
+button.fill: disabled=surface-disabled-light
+button.color: disabled=text-disabled-light
+file: radius=r12 fill=surface-extra-bold
+file.picture: size=size-40 radius=r8 fill=surface-bold
+focus-ring: color=border-focus-primary width=b2
+send.size=size-control-md
+file.text=c14
+
+# model-selector
+list: padding=s8 radius=r24 fill=surface-default border=border-default
+row.radius=r16
+row.fill: hover=surface-extra-bold
+name=c16
+text=c14
+bar-label=c12
+name.color=text-default
+text.color=text-body-2
+bar.fill: default=surface-brand-primary empty=surface-bold
+tick.color=text-brand-primary
+focus-ring: color=border-focus-primary width=b2
+
+# suggestions
+gap=s8
+padding=s16
+radius: card=r24 list=r12 small=r8
+fill: default=surface-default hover=surface-extra-bold
+border: default=border-default hover=border-bold focus=border-bold
+border-width=b1
+title=c20
+text: default=c16 small=c14
+text.color: default=text-default small=text-body-1
+icon: size=size-icon-20 color=text-brand-primary
+small: height=size-control-sm padding-x=s8 gap=s6
+focus-ring: color=border-focus-primary width=b2
+
+# voice
+height=size-control-md
+gap=s12
+bar.gap=s2
+bar.fill: listening=text-brand-primary talking=text-default writing=text-body-2 muted=text-subtle
+text=c14
+text.color=text-body-1
+mute.color=text-error-primary
+done.size=size-control-md
+
+# ghost-text
+height=size-control-md
+radius=r8
+fill: default=surface-default disabled=surface-disabled-primary
+border: default=border-bold disabled=border-disabled-primary
+text=c16
+text.color: default=text-default ghost=text-muted disabled=text-disabled-primary
+label.color: disabled=text-disabled-light
+help.color: disabled=text-disabled-light
+key: radius=r4 padding-x=s6 fill=surface-extra-bold
+key.border: default=border-bold hover=border-semi-bold
+key=c12
+key.color: default=text-body-1 hover=text-default
+focus-ring: color=border-focus-primary width=b1
+
+# selection-toolbar
+padding=s8
+radius=r12
+fill=surface-default
+border=border-default
+border-width=b1
+text=c16
+note=c14
+text.color=text-default
+note.color=text-body-2
+chosen: fill=surface-brand-primary color=text-on-brand-primary
+new.fill=surface-success-light
+focus-ring: color=border-focus-primary width=b2
+button.radius=r4
+
+# queue
+gap=s8
+text=c14
+count=c12
+text.color=text-default
+count.color=text-body-2
+dot.fill: next=surface-brand-primary default=surface-semi-bold
+icon.size=size-icon-16
+icon.color: default=text-body-2 hover=text-default
+
+# reasoning
+height=size-control-sm
+padding-x=s8
+radius=r8
+text=c14
+text.color: default=text-body-2 hover=text-default shine=text-default
+icon.size=size-icon-16
+icon.color: thinking=text-brand-primary
+dot.fill: default=text-muted newest=surface-brand-primary
+divider=border-default
+focus-ring: color=border-focus-primary width=b2
+
+# chain-of-thought
+height=size-control-sm
+padding-y=s4
+padding-x=s8
+indent=s32
+radius=r8
+text=c14
+mark.size=size-icon-16
+mark.color: @marks
+text.color: default=text-default waiting=text-muted failed=text-error-primary
+detail.color=text-body-2
+focus-ring: color=border-focus-primary width=b2
+
+# plan
+text=c14
+text.color: default=text-default removed=text-muted
+box.border=border-bold
+box.fill: ticked=surface-brand-primary
+box.color: ticked=text-on-brand-primary
+focus-ring.color=border-focus-primary
+
+# tasks
+height=size-control-sm
+radius=r8
+gap=s6
+text=c14
+text.color: now=text-default waiting=text-body-1 done=text-muted
+mark.size=size-icon-16
+mark.color: running=surface-brand-primary done=text-success-primary waiting=border-bold
+focus-ring: color=border-focus-primary width=b2
+
+# tool
+height=size-control-sm
+radius=r8
+indent=s24
+name=m13
+heading=c12
+name.color=text-default
+detail.color: default=text-body-2 failed=text-error-primary
+mark.size=size-icon-16
+mark.color: @marks
+focus-ring: color=border-focus-primary width=b2
+
+# subagents
+gap=s8
+picture.size=size-24
+name=c14
+text=c12
+name.color=text-default
+text.color: default=text-body-2 failed=text-error-primary
+bar.fill: default=surface-extra-bold running=surface-brand-primary done=surface-success-primary failed=surface-error-light
+divider=border-default
+
+# confirmation
+icon-box: size=size-32 radius=r8
+icon.size=size-icon-16
+icon-box.fill: default=surface-brand-primary danger=surface-error-primary allowed=surface-success-primary refused=surface-extra-bold
+icon.color: default=text-on-brand-primary danger=text-on-surface allowed=text-on-surface-dark refused=text-body-1
+text=c14
+text.color=text-default
+detail.color=text-body-2
+
+# image-generation
+radius=r24
+border-width=b1
+gap=s8
+text=c14
+text.color=text-default
+second-line.color=text-body-2
+button: inset=s8 color=text-on-surface
+
+# message
+gap=s12
+text=c16
+note=c14
+text.color=text-default
+cursor.fill=surface-brand-primary
+button.color: default=text-body-2 hover=text-default chosen=text-brand-primary copied=text-success-primary
+note.color: stopped=text-body-2 failed=text-error-primary
+button.gap=s16
+
+# inline-citation
+padding-x=s4
+radius=r4
+text=c12
+fill: default=surface-extra-bold hover=surface-brand-primary
+color: default=text-body-1 hover=text-on-brand-primary
+card: @panel
+card.padding=s16
+card.name=c16
+card.text=c14
+card.name.color=text-default
+card.site.color=text-body-2
+card.quote.color=text-body-1
+focus-ring: color=border-focus-primary width=b2
+
+# sources
+height=size-control-md
+padding-x=s8
+radius=r8
+text=c16
+text.color=text-default
+mark: size=size-20 radius=r4 fill=surface-bold color=text-on-surface
+focus-ring: color=border-focus-primary width=b2
+
+# confidence
+height=size-control-md
+padding-x=s8
+radius=r8
+bar.fill: empty=surface-bold low=surface-error-light medium=surface-warning-primary high=surface-success-primary
+text=c16
+reason=c14
+text.color=text-default
+reason.color=text-body-2
+focus-ring: color=border-focus-primary width=b2
+
+# response-comparison
+padding=s16
+gap=s12
+radius=r24
+fill=surface-default
+border: default=border-default hover=border-semi-bold chosen=border-brand-primary
+border-width: default=b1 chosen=b2
+text=c16
+label=c14
+text.color: default=text-default not-chosen=text-muted
+label.color=text-body-2
+focus-ring: color=border-focus-primary width=b2
+
+# diff
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+text=c16
+count=c14
+text.color=text-default
+count.color=text-body-2
+old: color=text-error-light fill=surface-error-light
+new: color=text-success-light fill=surface-success-light
+change.radius=r4
+change.ring: hover=border-semi-bold current=border-brand-primary
+change.ring-width: hover=b1 current=b2
+focus-ring: color=border-focus-primary width=b2
+
+# checkpoint
+height=size-control-md
+padding-y=s12
+gap: line=s12 parts=s8
+line.fill: default=border-default back=border-brand-primary
+icon.size=size-icon-16
+icon.color: default=text-body-2 back=text-brand-primary
+text=c14
+text.color=text-body-2
+
+# file-tree
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+row: height=size-control-md padding-x=s8 gap=s8 radius=r8
+row.fill: hover=surface-extra-bold chosen=surface-brand-primary
+row.color: default=text-default chosen=text-on-brand-primary removed=text-muted
+indent=s20
+guide=border-dark
+text=c16
+mark=c12
+mark.color: added=text-success-primary changed=!yellow.600 removed=text-error-primary
+icon: size=size-icon-20 color=text-body-2
+arrow.size=size-icon-16
+focus-ring: color=border-focus-primary width=b2
+
+# terminal
+padding-top=s12
+padding-x=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+divider=border-dark
+text=m13
+text.color: output=text-body-1 command=text-default note=text-muted
+sign.color=text-brand-primary
+result.color: success=text-success-primary error=text-error-primary
+cursor.fill=surface-brand-primary
+focus-ring: color=border-focus-primary width=b2
+
+# stack-trace
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+text=m13
+error.color=text-error-primary
+row: padding=s8 radius=r8
+row.fill: hover=surface-extra-bold
+text.color: default=text-default file=text-info-light other=text-muted copied=text-success-primary
+focus-ring: color=border-focus-primary width=b2
+
+# test-runner
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+bar.radius=r4
+bar.fill: passed=surface-success-primary failed=surface-error-light waiting=surface-extra-bold
+row.fill: hover=surface-extra-bold
+text=c16
+text.color: default=text-default waiting=text-muted
+reason=m13
+reason.color: name=text-body-2 expected=text-success-primary received=text-error-primary
+focus-ring: color=border-focus-primary width=b2
+row.radius=r16
+
+# memory
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+row: padding-y=s8 gap=s12
+divider=border-dark
+text.color: default=text-default forgotten=text-body-2
+icon.size=size-icon-20
+icon.color: default=text-body-2 new=text-brand-primary
+button.color: default=text-body-2 danger=text-error-primary
+
+# context
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+border-width=b1
+bar: radius=r4 gap=s2
+bar.fill: free=surface-extra-bold first=surface-brand-primary second=!blue.500 third=!violet.400
+row: padding-y=s4 padding-x=s8
+row.fill: hover=surface-extra-bold
+dot.radius=r4
+text=c14
+text.color=text-default
+number.color: default=text-body-2 warning=!yellow.600 full=text-error-primary

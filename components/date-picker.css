@@ -1,0 +1,48 @@
+/* Date picker. Add it after field.css: the box, label, help, error and disabled look are the same as the other fields.
+   data-range on the field lets people choose a first and a last day. */
+.field[data-date] .field-icon{margin:calc((var(--su-size-control-md) - var(--su-size-icon-20))/2) var(--su-space-8) 0 0}
+.field[data-date][data-open]:not(:has([aria-invalid=true])){--field-edge:var(--su-date-picker-border-default);--field-ring:var(--su-date-picker-focus-ring-color)}
+
+/* The calendar: seven 37px days and 6px of padding, the same width as the field. */
+.date-pop{position:absolute;z-index:10;left:-.5px;right:-.5px;top:calc(100% + var(--su-date-picker-calendar-gap));padding:var(--su-date-picker-calendar-padding);border:var(--su-date-picker-border-width-default) solid var(--su-date-picker-calendar-border);border-radius:var(--su-date-picker-calendar-radius);background:var(--su-date-picker-calendar-fill);color:var(--su-date-picker-day-color-default);cursor:default;box-shadow:var(--su-shadow);
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,visibility .2s,transform .3s var(--su-ease)}
+[data-up] .date-pop{top:auto;bottom:calc(100% + var(--su-date-picker-calendar-gap));transform:translateY(8px)}
+[data-open] .date-pop{opacity:1;visibility:visible;transform:none;transition:opacity .2s,visibility 0s,transform .3s var(--su-ease)}
+.date-pop button{position:relative;display:flex;align-items:center;justify-content:center;height:var(--su-date-picker-day-size);margin:0;padding:0;border:0;--su-in:var(--su-date-picker-day-radius);--su-half:calc(var(--su-date-picker-day-size)/2);background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.date-pop button:hover{background:var(--su-date-picker-day-fill-hover);color:var(--su-date-picker-day-color-hover)}
+.date-pop button:focus-visible{outline:var(--su-date-picker-day-focus-ring-width) solid var(--su-date-picker-day-focus-ring-color);outline-offset:-2px;z-index:1}
+.date-pop button[aria-disabled=true]{background:none;color:var(--su-date-picker-day-color-blocked);cursor:not-allowed}
+.date-pop svg{flex:none;width:var(--su-date-picker-icon-size);height:var(--su-date-picker-icon-size);fill:currentColor}
+/* These sit in the corners of the calendar, so they follow its corner. The days are further away and have their own. */
+.date-head,.date-end{display:flex}.date-pop :is(.date-head,.date-end) button{--su-in:calc(var(--su-date-picker-calendar-radius) - var(--su-date-picker-calendar-padding) - 1px)}
+.date-head button{width:var(--su-date-picker-day-size)}
+.date-head .date-title{width:auto;margin-right:auto;padding:0 var(--su-space-4) 0 var(--su-space-8);gap:var(--su-space-2);color:var(--su-date-picker-month-color);font-weight:var(--su-font-component-weight-strong)}
+.date-title svg{color:var(--su-color-text-muted);transition:transform .3s var(--su-ease)}
+[data-view=years] .date-title svg{transform:rotate(180deg)}
+.date-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:26px;overflow:hidden;color:var(--su-date-picker-weekday-color);font-size:var(--su-date-picker-weekday-font-size);line-height:26px;text-align:center;transition:height .3s var(--su-ease),opacity .2s}
+.date-pop:not([data-view=days]) .date-week{height:0;opacity:0}
+
+/* date-picker.js sets --rows, so the calendar grows and shrinks smoothly between months. */
+.date-body{position:relative;height:calc(var(--rows,5)*var(--su-date-picker-day-size));overflow:hidden;transition:height .3s var(--su-ease)}
+.date-page{position:absolute;inset:0 0 auto}
+.date-row{display:grid;grid-template-columns:repeat(var(--cols,7),minmax(0,1fr))}
+.date-row>span{transition:background .2s}
+.date-row button{width:100%}
+/* The band between the first and last day. Its ends, and the ends of each week, are rounded. */
+.date-row>.in{background:var(--su-date-picker-day-fill-range)}
+.date-row>.in button:not([aria-disabled=true]):hover{background:var(--su-date-picker-day-fill-range-hover)}
+.date-row>.in:is(.from,:first-child,.lead){border-top-left-radius:var(--su-date-picker-day-radius);border-bottom-left-radius:var(--su-date-picker-day-radius)}
+.date-row>.in:is(.to,:last-child,.tail){border-top-right-radius:var(--su-date-picker-day-radius);border-bottom-right-radius:var(--su-date-picker-day-radius)}
+.date-row>.in button{color:var(--su-date-picker-day-color-range)}
+.date-row>.on button,.date-row>.on.in button:not([aria-disabled=true]):hover{background:var(--su-date-picker-day-fill-chosen);color:var(--su-date-picker-day-color-chosen)}
+/* A small dot marks today. */
+.date-row>.now button::after{content:"";position:absolute;left:calc(50% - 2px);bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--su-date-picker-today-fill);transition:background .2s}
+.date-row>.on.now button::after{background:var(--su-color-text-on-brand-primary)}
+.date-end{justify-content:space-between}
+.date-end button{padding:0 var(--su-space-8)}
+@supports (corner-shape:superellipse(2)){
+  .date-pop{border-radius:calc(var(--su-date-picker-calendar-radius)*2);corner-shape:superellipse(2.13)}
+  .date-row>.in{corner-shape:superellipse(2.13)}
+  .date-row>.in:is(.from,:first-child,.lead){border-top-left-radius:calc(var(--su-date-picker-day-radius)*2);border-bottom-left-radius:calc(var(--su-date-picker-day-radius)*2)}
+  .date-row>.in:is(.to,:last-child,.tail){border-top-right-radius:calc(var(--su-date-picker-day-radius)*2);border-bottom-right-radius:calc(var(--su-date-picker-day-radius)*2)}
+}

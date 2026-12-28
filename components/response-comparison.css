@@ -1,0 +1,15 @@
+/* Response comparison. Add it after ai.css, radio.css and chip.css. Two answers to the same question, and you pick the better one. It needs no JavaScript: they are radio buttons.
+   They stand side by side when there is room. */
+.su-compare{container-type:inline-size;width:100%;margin:0;padding:0;border:0;min-width:0;color:var(--su-ink,var(--su-response-comparison-text-color-default));font:var(--su-font-component-weight) var(--su-response-comparison-text-font-size)/var(--su-response-comparison-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-compare legend{float:left;width:100%;margin-bottom:var(--su-response-comparison-gap);padding:0}.su-compare-two{clear:both;display:grid;gap:var(--su-response-comparison-gap)}
+@container (min-width:480px){.su-compare-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.su-compare-one.su-ai{display:flex;flex-direction:column;gap:var(--su-space-8);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s,color .25s}
+.su-compare-one p{margin:0;overflow-wrap:anywhere}.su-compare-one>span:first-of-type{display:flex;align-items:center;justify-content:space-between;gap:var(--su-space-8);color:var(--su-response-comparison-label-color);font:var(--su-font-component-weight) var(--su-response-comparison-label-font-size)/var(--su-response-comparison-label-line-height) var(--su-font-component-family)}
+.su-compare-one :checked~span .radio-dot{--radio-dot:4px}
+.su-compare-one:is(:hover,[data-state=hover]){box-shadow:inset 0 0 0 var(--su-response-comparison-border-width-default) var(--su-response-comparison-border-hover)}
+.su-compare-one:has(:checked){box-shadow:inset 0 0 0 var(--su-response-comparison-border-width-chosen) var(--su-response-comparison-border-chosen)}.su-compare-one:has(:focus-visible){box-shadow:inset 0 0 0 var(--su-response-comparison-border-width-default) var(--su-response-comparison-border-hover),0 0 0 var(--su-response-comparison-focus-ring-width) var(--su-response-comparison-focus-ring-color)}.su-compare-one:has(:checked:focus-visible){box-shadow:inset 0 0 0 var(--su-response-comparison-border-width-chosen) var(--su-response-comparison-border-chosen),0 0 0 var(--su-response-comparison-focus-ring-width) var(--su-response-comparison-focus-ring-color)}
+/* The one you didn't pick steps back. */
+.su-compare:has(.su-compare-one :checked) .su-compare-one:not(:has(:checked),:hover){color:var(--su-response-comparison-text-color-not-chosen)}
+.su-compare-foot{display:flex;justify-content:center;gap:var(--su-space-6);margin-top:var(--su-space-12)}
+/* What ai.css and list-item.css take from this component. */
+.su-compare-one{--ai-pad:var(--su-response-comparison-padding);--ai-r:var(--su-response-comparison-radius);--ai-fill:var(--su-response-comparison-fill);--ai-edge:var(--su-response-comparison-border-default);--ai-line:var(--su-response-comparison-border-width-default);--ai-ink:var(--su-response-comparison-text-color-default);--ai-size:var(--su-response-comparison-text-font-size);--ai-lh:var(--su-response-comparison-text-line-height)}

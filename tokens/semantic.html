@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic tokens | Sutra</title>
+<meta name="description" content="What each colour, font, size, space, corner and border of Sutra is for, ready to copy into your code.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Semantic tokens | Sutra"><meta property="og:description" content="What each colour, font, size, space, corner and border of Sutra is for, ready to copy into your code."><meta property="og:url" content="https://sutra-design-system.vercel.app/tokens/semantic.html"><meta property="og:image" content="https://sutra-design-system.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=a4341d94">
+<link rel="stylesheet" href="../styles.css?v=7c222d09">
+<link rel="stylesheet" href="../foundations.css?v=bf22ac88">
+<link rel="stylesheet" href="primitive.css?v=a41b1ff2">
+<link rel="stylesheet" href="semantic.css?v=01849f0d">
+<link rel="stylesheet" href="component.css?v=dcf6efdd">
+<link rel="stylesheet" href="../components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="../components/field.css?v=f45f190b">
+<link rel="stylesheet" href="../components/button.css?v=981036cb">
+<link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
+<link rel="stylesheet" href="../components/shared.css?v=28c81d83">
+<link rel="stylesheet" href="../components/segmented.css?v=a800b731">
+<link rel="stylesheet" href="../components/accordion.css?v=8c258fef">
+<link rel="stylesheet" href="../components/counter.css?v=1a2c656d">
+<link rel="stylesheet" href="page.css?v=e560cae9">
+<script src="../script.js?v=913ac1f5" defer blocking="render"></script>
+<script src="../foundations.js?v=66e8e2de" defer></script>
+<script src="../components/shared.js?v=967f652f" defer></script>
+<script src="../components/overlay.js?v=df7e6d58" defer></script>
+<script src="../components/accordion.js?v=244b6ce9" defer></script>
+<script src="page.js?v=98c00b4e" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow-circle" viewBox="0 0 36 36" fill="none"><rect x="0.5" y="0.5" width="35" height="35" rx="17.5" stroke="currentColor"/><path d="M23.1171 16.3836C23.1171 16.3836 19.086 18.8002 16.5009 20.3591C13.9888 21.8738 10.2867 24.579 10.2867 24.579L8.56993 21.7218C8.56993 21.7218 12.6965 19.723 15.2133 18.2161C17.8033 16.6654 21.8295 14.2407 21.8295 14.2407C21.8295 14.2407 19.0228 13.8483 17.2605 13.4241C15.2566 12.9418 12.2241 11.8458 12.2241 11.8458L12.8496 9.42833C12.8496 9.42833 16.5883 10.9474 19.0815 11.6008C21.9501 12.3525 26.5717 12.8496 26.5717 12.8496C26.5717 12.8496 24.9232 17.2509 24.2319 20.1724C23.6483 22.6388 23.1504 26.5717 23.1504 26.5717L20.7222 25.989C20.7222 25.989 21.1671 23.4115 21.5532 21.7819C22.0593 19.6462 23.1171 16.3836 23.1171 16.3836Z" fill="currentColor"/></symbol><symbol id="external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4M10.5 13.5 20.5 3.5M15 3.5h5.5V9"/></symbol><symbol id="icon-expand_more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"/></symbol><symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z"/><path d="M5.00006 21H19.0001"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
+<header class="top" id="top">
+  <a class="brand" href="../index.html"><img src="../assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <nav class="parts" aria-label="Main">
+    <a href="../getting-started.html" data-part="getting-started">Getting started</a>
+    <a href="../foundations.html" data-part="foundations">Foundations</a>
+    <a href="../tokens.html" data-part="tokens" aria-current="true">Tokens</a>
+    <a href="../components.html" data-part="components">Components</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://sutra-design-system.vercel.app/storybook/" target="_blank" rel="noopener">Storybook <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme" aria-label="Light mode" aria-haspopup="dialog" data-opens="light-mode"><span>Light mode</span><i class="sky" aria-hidden="true"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></svg></i></button>
+  </div>
+  <button class="btn menu" data-type="secondary" data-size="md" type="button" aria-expanded="false" aria-controls="side-panel">Menu</button>
+</header>
+<aside class="side" id="side">
+  <div class="side-panel" id="side-panel">
+    <nav aria-label="Tokens">
+      <div class="group"><div class="sub" id="sub" style="--i:1;--n:3"><i></i><a href="../tokens.html">Primitive</a><a href="semantic.html" aria-current="page">Semantic</a><a href="component.html">Component</a></div></div>
+    </nav>
+    <div class="side-foot">
+    </div>
+  </div>
+</aside>
+<script>try{const y=+sessionStorage.getItem('sutra-side');document.querySelectorAll('.side nav,.side-panel').forEach(e=>{e.scrollTop=y})}catch(e){}</script>
+
+<main id="main" tabindex="-1">
+  <div class="doc">
+    <header class="doc-head">
+      <h1>Semantic tokens</h1>
+      <p>What each value is for. Every one points at a primitive, so a change there reaches everything. Press a token to copy it.</p>
+    </header>
+
+    <section aria-labelledby="h-master">
+      <h2 id="h-master">Take them all</h2>
+      <p class="token-say">One master file with every token: primitive, semantic and component. The zip also has all the components, the icons and the font.</p>
+      <div class="token-get"><a class="btn" data-type="secondary" data-size="md" href="../package/dist/tokens.css" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">All tokens, CSS</span></a><a class="btn" data-type="secondary" data-size="md" href="../package/dist/tokens.json" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">All tokens, JSON</span></a><a class="btn" data-type="primary" data-size="md" href="../package/sutra.zip" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">Tokens and components</span></a></div>
+    </section>
+
+    <section aria-labelledby="h-files">
+      <h2 id="h-files">Only the semantic tokens</h2>
+      <div class="token-files">
+        <div class="su-segments" id="token-files" role="radiogroup" aria-label="File"><label class="su-segment"><input type="radio" name="token-files" value="0" checked><span>CSS</span></label><label class="su-segment"><input type="radio" name="token-files" value="1"><span>JSON</span></label></div>
+        <button type="button" class="btn" data-type="secondary" data-size="md" id="token-copy"><span class="lab">Copy all</span></button>
+      </div>
+      <div class="token-code stack"><pre class="on" tabindex="0" aria-label="CSS"><code><!--css-->/* Sutra semantic tokens, for dark. They point at the primitive ones, so load primitive.css first.
+   Made by tools/tokens.py, so change the source and run it again. */
+:root {
+  /* Color */
+  --su-color-text-default: var(--su-color-neutral-50);
+  --su-color-text-heading: var(--su-color-neutral-50);
+  --su-color-text-sub-heading: var(--su-color-neutral-100);
+  --su-color-text-body-1: var(--su-color-neutral-300);
+  --su-color-text-body-2: var(--su-color-neutral-400);
+  --su-color-text-muted: var(--su-color-neutral-500);
+  --su-color-text-subtle: var(--su-color-neutral-600);
+  --su-color-text-on-surface: var(--su-color-white);
+  --su-color-text-on-surface-dark: var(--su-color-neutral-900);
+  --su-color-text-on-brand-primary: var(--su-color-brand-ink);
+  --su-color-text-brand-primary: var(--su-color-brand-yellow);
+  --su-color-text-error-light: var(--su-color-red-300);
+  --su-color-text-error-primary: var(--su-color-red-400);
+  --su-color-text-warning-primary: var(--su-color-yellow-700);
+  --su-color-text-info-light: var(--su-color-blue-300);
+  --su-color-text-info-primary: var(--su-color-blue-400);
+  --su-color-text-info-extrabold: var(--su-color-blue-700);
+  --su-color-text-success-light: var(--su-color-green-300);
+  --su-color-text-success-primary: var(--su-color-green-500);
+  --su-color-text-disabled-light: var(--su-color-neutral-600);
+  --su-color-text-disabled-primary: var(--su-color-neutral-700);
+  --su-color-surface-default: var(--su-color-neutral-900);
+  --su-color-surface-subtle: var(--su-color-neutral-50);
+  --su-color-surface-light: var(--su-color-neutral-100);
+  --su-color-surface-muted: var(--su-color-neutral-300);
+  --su-color-surface-medium: var(--su-color-neutral-400);
+  --su-color-surface-semi-bold: var(--su-color-neutral-500);
+  --su-color-surface-bold: var(--su-color-neutral-700);
+  --su-color-surface-extra-bold: var(--su-color-neutral-800);
+  --su-color-surface-dark: var(--su-color-level-card);
+  --su-color-surface-extra-dark: var(--su-color-level-page);
+  --su-color-surface-brand-primary-extralight: var(--su-color-brand-pale);
+  --su-color-surface-brand-primary-light: var(--su-color-brand-hover);
+  --su-color-surface-brand-primary: var(--su-color-brand-yellow);
+  --su-color-surface-brand-primary-extrabold: color-mix(in srgb, var(--su-color-brand-yellow) 15%, var(--su-color-neutral-900));
+  --su-color-surface-error-light: var(--su-color-red-400);
+  --su-color-surface-error-primary: var(--su-color-red-600);
+  --su-color-surface-error-bold: var(--su-color-red-700);
+  --su-color-surface-error-extrabold: color-mix(in srgb, var(--su-color-red-400) 15%, var(--su-color-neutral-900));
+  --su-color-surface-warning-extralight: var(--su-color-yellow-500);
+  --su-color-surface-warning-primary: var(--su-color-yellow-700);
+  --su-color-surface-warning-extrabold: color-mix(in srgb, var(--su-color-yellow-700) 15%, var(--su-color-neutral-900));
+  --su-color-surface-info-light: var(--su-color-blue-400);
+  --su-color-surface-info-primary: var(--su-color-blue-700);
+  --su-color-surface-info-extrabold: color-mix(in srgb, var(--su-color-blue-400) 15%, var(--su-color-neutral-900));
+  --su-color-surface-success-light: var(--su-color-green-500);
+  --su-color-surface-success-primary: var(--su-color-green-600);
+  --su-color-surface-success-bold: var(--su-color-green-700);
+  --su-color-surface-success-extrabold: color-mix(in srgb, var(--su-color-green-500) 15%, var(--su-color-neutral-900));
+  --su-color-surface-disabled-extralight: var(--su-color-neutral-700);
+  --su-color-surface-disabled-light: var(--su-color-neutral-800);
+  --su-color-surface-disabled-primary: var(--su-color-neutral-900);
+  --su-color-border-default: var(--su-color-neutral-700);
+  --su-color-border-medium: var(--su-color-neutral-400);
+  --su-color-border-semi-bold: var(--su-color-neutral-500);
+  --su-color-border-bold: var(--su-color-neutral-600);
+  --su-color-border-dark: var(--su-color-neutral-800);
+  --su-color-border-extra-dark: var(--su-color-neutral-900);
+  --su-color-border-focus-primary: var(--su-color-blue-500);
+  --su-color-border-focus-bold: var(--su-color-blue-700);
+  --su-color-border-brand-primary: var(--su-color-brand-yellow);
+  --su-color-border-brand-primary-bold: color-mix(in srgb, var(--su-color-brand-yellow) 45%, var(--su-color-neutral-900));
+  --su-color-border-error-primary: var(--su-color-red-500);
+  --su-color-border-error-bold: color-mix(in srgb, var(--su-color-red-400) 45%, var(--su-color-neutral-900));
+  --su-color-border-warning-bold: color-mix(in srgb, var(--su-color-yellow-700) 45%, var(--su-color-neutral-900));
+  --su-color-border-info-light: var(--su-color-blue-400);
+  --su-color-border-info-bold: color-mix(in srgb, var(--su-color-blue-400) 45%, var(--su-color-neutral-900));
+  --su-color-border-success-primary: var(--su-color-green-600);
+  --su-color-border-success-bold: color-mix(in srgb, var(--su-color-green-500) 45%, var(--su-color-neutral-900));
+  --su-color-border-disabled-primary: var(--su-color-neutral-800);
+
+  /* Font */
+  --su-font-display-family: var(--su-font-family-display);
+  --su-font-display-weight: var(--su-font-weight-regular);
+  --su-font-display-d48-size: var(--su-number-48);
+  --su-font-display-d48-line-height: var(--su-number-48);
+  --su-font-display-d40-size: var(--su-number-40);
+  --su-font-display-d40-line-height: var(--su-number-40);
+  --su-font-heading-family: var(--su-font-family-display);
+  --su-font-heading-weight: var(--su-font-weight-regular);
+  --su-font-heading-h28-size: var(--su-number-28);
+  --su-font-heading-h28-line-height: var(--su-number-36);
+  --su-font-heading-h23-size: var(--su-number-23);
+  --su-font-heading-h23-line-height: var(--su-number-30);
+  --su-font-body-family: var(--su-font-family-body);
+  --su-font-body-weight: var(--su-font-weight-regular);
+  --su-font-body-weight-strong: var(--su-font-weight-medium);
+  --su-font-body-b16-size: var(--su-number-16);
+  --su-font-body-b16-line-height: var(--su-number-21);
+  --su-font-body-b13-size: var(--su-number-13);
+  --su-font-body-b13-line-height: var(--su-number-17);
+  --su-font-component-family: var(--su-font-family-component);
+  --su-font-component-weight: var(--su-font-weight-regular);
+  --su-font-component-weight-strong: var(--su-font-weight-bold);
+  --su-font-component-c28-size: var(--su-number-28);
+  --su-font-component-c28-line-height: var(--su-number-36);
+  --su-font-component-c20-size: var(--su-number-20);
+  --su-font-component-c20-line-height: var(--su-number-26);
+  --su-font-component-c16-size: var(--su-number-16);
+  --su-font-component-c16-line-height: var(--su-number-21);
+  --su-font-component-c14-size: var(--su-number-14);
+  --su-font-component-c14-line-height: var(--su-number-18);
+  --su-font-component-c12-size: var(--su-number-12);
+  --su-font-component-c12-line-height: var(--su-number-16);
+  --su-font-code-family: var(--su-font-family-code);
+  --su-font-code-weight: var(--su-font-weight-regular);
+  --su-font-code-m13-size: var(--su-number-13);
+  --su-font-code-m13-line-height: var(--su-number-18);
+
+  /* Size */
+  --su-size-20: var(--su-number-20);
+  --su-size-24: var(--su-number-24);
+  --su-size-32: var(--su-number-32);
+  --su-size-40: var(--su-number-40);
+  --su-size-icon-16: var(--su-number-16);
+  --su-size-icon-20: var(--su-number-20);
+  --su-size-icon-24: var(--su-number-24);
+  --su-size-control-sm: var(--su-number-29);
+  --su-size-control-md: var(--su-number-37);
+  --su-size-control-lg: var(--su-number-45);
+  --su-size-touch: var(--su-number-44);
+
+  /* Space */
+  --su-space-2: var(--su-number-2);
+  --su-space-4: var(--su-number-4);
+  --su-space-6: var(--su-number-6);
+  --su-space-8: var(--su-number-8);
+  --su-space-12: var(--su-number-12);
+  --su-space-16: var(--su-number-16);
+  --su-space-20: var(--su-number-20);
+  --su-space-24: var(--su-number-24);
+  --su-space-32: var(--su-number-32);
+  --su-space-40: var(--su-number-40);
+  --su-space-48: var(--su-number-48);
+
+  /* Corner radius */
+  --su-corner-radius-4: var(--su-number-4);
+  --su-corner-radius-8: var(--su-number-8);
+  --su-corner-radius-12: var(--su-number-12);
+  --su-corner-radius-16: var(--su-number-16);
+  --su-corner-radius-24: var(--su-number-24);
+  --su-corner-radius-full: var(--su-number-9999);
+
+  /* Border size */
+  --su-border-size-1: var(--su-number-1);
+  --su-border-size-2: var(--su-number-2);
+  --su-border-size-3: var(--su-number-3);
+}
+<!--/css--></code></pre><pre tabindex="0" aria-label="JSON"><code><!--json-->{
+  "color": {
+    "text": {
+      "default": { "$type": "color", "$value": "{color.neutral.50}" },
+      "heading": { "$type": "color", "$value": "{color.neutral.50}" },
+      "sub-heading": { "$type": "color", "$value": "{color.neutral.100}" },
+      "body-1": { "$type": "color", "$value": "{color.neutral.300}" },
+      "body-2": { "$type": "color", "$value": "{color.neutral.400}" },
+      "muted": { "$type": "color", "$value": "{color.neutral.500}" },
+      "subtle": { "$type": "color", "$value": "{color.neutral.600}" },
+      "on-surface": { "$type": "color", "$value": "{color.white}" },
+      "on-surface-dark": { "$type": "color", "$value": "{color.neutral.900}" },
+      "on-brand-primary": { "$type": "color", "$value": "{color.brand.ink}" },
+      "brand-primary": { "$type": "color", "$value": "{color.brand.yellow}" },
+      "error-light": { "$type": "color", "$value": "{color.red.300}" },
+      "error-primary": { "$type": "color", "$value": "{color.red.400}" },
+      "warning-primary": { "$type": "color", "$value": "{color.yellow.700}" },
+      "info-light": { "$type": "color", "$value": "{color.blue.300}" },
+      "info-primary": { "$type": "color", "$value": "{color.blue.400}" },
+      "info-extrabold": { "$type": "color", "$value": "{color.blue.700}" },
+      "success-light": { "$type": "color", "$value": "{color.green.300}" },
+      "success-primary": { "$type": "color", "$value": "{color.green.500}" },
+      "disabled-light": { "$type": "color", "$value": "{color.neutral.600}" },
+      "disabled-primary": { "$type": "color", "$value": "{color.neutral.700}" }
+    },
+    "surface": {
+      "default": { "$type": "color", "$value": "{color.neutral.900}" },
+      "subtle": { "$type": "color", "$value": "{color.neutral.50}" },
+      "light": { "$type": "color", "$value": "{color.neutral.100}" },
+      "muted": { "$type": "color", "$value": "{color.neutral.300}" },
+      "medium": { "$type": "color", "$value": "{color.neutral.400}" },
+      "semi-bold": { "$type": "color", "$value": "{color.neutral.500}" },
+      "bold": { "$type": "color", "$value": "{color.neutral.700}" },
+      "extra-bold": { "$type": "color", "$value": "{color.neutral.800}" },
+      "dark": { "$type": "color", "$value": "{color.level.card}" },
+      "extra-dark": { "$type": "color", "$value": "{color.level.page}" },
+      "brand-primary-extralight": { "$type": "color", "$value": "{color.brand.pale}" },
+      "brand-primary-light": { "$type": "color", "$value": "{color.brand.hover}" },
+      "brand-primary": { "$type": "color", "$value": "{color.brand.yellow}" },
+      "brand-primary-extrabold": { "$type": "color", "$value": "#3d372e", "$description": "A mix: 15% color.brand.yellow + 85% color.neutral.900" },
+      "error-light": { "$type": "color", "$value": "{color.red.400}" },
+      "error-primary": { "$type": "color", "$value": "{color.red.600}" },
+      "error-bold": { "$type": "color", "$value": "{color.red.700}" },
+      "error-extrabold": { "$type": "color", "$value": "#3c2d31", "$description": "A mix: 15% color.red.400 + 85% color.neutral.900" },
+      "warning-extralight": { "$type": "color", "$value": "{color.yellow.500}" },
+      "warning-primary": { "$type": "color", "$value": "{color.yellow.700}" },
+      "warning-extrabold": { "$type": "color", "$value": "#373827", "$description": "A mix: 15% color.yellow.700 + 85% color.neutral.900" },
+      "info-light": { "$type": "color", "$value": "{color.blue.400}" },
+      "info-primary": { "$type": "color", "$value": "{color.blue.700}" },
+      "info-extrabold": { "$type": "color", "$value": "#2a3749", "$description": "A mix: 15% color.blue.400 + 85% color.neutral.900" },
+      "success-light": { "$type": "color", "$value": "{color.green.500}" },
+      "success-primary": { "$type": "color", "$value": "{color.green.600}" },
+      "success-bold": { "$type": "color", "$value": "{color.green.700}" },
+      "success-extrabold": { "$type": "color", "$value": "#263f33", "$description": "A mix: 15% color.green.500 + 85% color.neutral.900" },
+      "disabled-extralight": { "$type": "color", "$value": "{color.neutral.700}" },
+      "disabled-light": { "$type": "color", "$value": "{color.neutral.800}" },
+      "disabled-primary": { "$type": "color", "$value": "{color.neutral.900}" }
+    },
+    "border": {
+      "default": { "$type": "color", "$value": "{color.neutral.700}" },
+      "medium": { "$type": "color", "$value": "{color.neutral.400}" },
+      "semi-bold": { "$type": "color", "$value": "{color.neutral.500}" },
+      "bold": { "$type": "color", "$value": "{color.neutral.600}" },
+      "dark": { "$type": "color", "$value": "{color.neutral.800}" },
+      "extra-dark": { "$type": "color", "$value": "{color.neutral.900}" },
+      "focus-primary": { "$type": "color", "$value": "{color.blue.500}" },
+      "focus-bold": { "$type": "color", "$value": "{color.blue.700}" },
+      "brand-primary": { "$type": "color", "$value": "{color.brand.yellow}" },
+      "brand-primary-bold": { "$type": "color", "$value": "#7d5e35", "$description": "A mix: 45% color.brand.yellow + 55% color.neutral.900" },
+      "error-primary": { "$type": "color", "$value": "{color.red.500}" },
+      "error-bold": { "$type": "color", "$value": "#793f3d", "$description": "A mix: 45% color.red.400 + 55% color.neutral.900" },
+      "warning-bold": { "$type": "color", "$value": "#6c5f1e", "$description": "A mix: 45% color.yellow.700 + 55% color.neutral.900" },
+      "info-light": { "$type": "color", "$value": "{color.blue.400}" },
+      "info-bold": { "$type": "color", "$value": "#455c84", "$description": "A mix: 45% color.blue.400 + 55% color.neutral.900" },
+      "success-primary": { "$type": "color", "$value": "{color.green.600}" },
+      "success-bold": { "$type": "color", "$value": "#397444", "$description": "A mix: 45% color.green.500 + 55% color.neutral.900" },
+      "disabled-primary": { "$type": "color", "$value": "{color.neutral.800}" }
+    }
+  },
+  "font": {
+    "display": {
+      "family": { "$type": "fontFamily", "$value": "{font.family.display}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "d48": {
+        "size": { "$type": "dimension", "$value": "{number.48}" },
+        "line-height": { "$type": "dimension", "$value": "{number.48}" }
+      },
+      "d40": {
+        "size": { "$type": "dimension", "$value": "{number.40}" },
+        "line-height": { "$type": "dimension", "$value": "{number.40}" }
+      }
+    },
+    "heading": {
+      "family": { "$type": "fontFamily", "$value": "{font.family.display}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "h28": {
+        "size": { "$type": "dimension", "$value": "{number.28}" },
+        "line-height": { "$type": "dimension", "$value": "{number.36}" }
+      },
+      "h23": {
+        "size": { "$type": "dimension", "$value": "{number.23}" },
+        "line-height": { "$type": "dimension", "$value": "{number.30}" }
+      }
+    },
+    "body": {
+      "family": { "$type": "fontFamily", "$value": "{font.family.body}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "weight-strong": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
+      "b16": {
+        "size": { "$type": "dimension", "$value": "{number.16}" },
+        "line-height": { "$type": "dimension", "$value": "{number.21}" }
+      },
+      "b13": {
+        "size": { "$type": "dimension", "$value": "{number.13}" },
+        "line-height": { "$type": "dimension", "$value": "{number.17}" }
+      }
+    },
+    "component": {
+      "family": { "$type": "fontFamily", "$value": "{font.family.component}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "weight-strong": { "$type": "fontWeight", "$value": "{font.weight.bold}" },
+      "c28": {
+        "size": { "$type": "dimension", "$value": "{number.28}" },
+        "line-height": { "$type": "dimension", "$value": "{number.36}" }
+      },
+      "c20": {
+        "size": { "$type": "dimension", "$value": "{number.20}" },
+        "line-height": { "$type": "dimension", "$value": "{number.26}" }
+      },
+      "c16": {
+        "size": { "$type": "dimension", "$value": "{number.16}" },
+        "line-height": { "$type": "dimension", "$value": "{number.21}" }
+      },
+      "c14": {
+        "size": { "$type": "dimension", "$value": "{number.14}" },
+        "line-height": { "$type": "dimension", "$value": "{number.18}" }
+      },
+      "c12": {
+        "size": { "$type": "dimension", "$value": "{number.12}" },
+        "line-height": { "$type": "dimension", "$value": "{number.16}" }
+      }
+    },
+    "code": {
+      "family": { "$type": "fontFamily", "$value": "{font.family.code}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "m13": {
+        "size": { "$type": "dimension", "$value": "{number.13}" },
+        "line-height": { "$type": "dimension", "$value": "{number.18}" }
+      }
+    }
+  },
+  "size": {
+    "20": { "$type": "dimension", "$value": "{number.20}" },
+    "24": { "$type": "dimension", "$value": "{number.24}" },
+    "32": { "$type": "dimension", "$value": "{number.32}" },
+    "40": { "$type": "dimension", "$value": "{number.40}" },
+    "icon-16": { "$type": "dimension", "$value": "{number.16}" },
+    "icon-20": { "$type": "dimension", "$value": "{number.20}" },
+    "icon-24": { "$type": "dimension", "$value": "{number.24}" },
+    "control-sm": { "$type": "dimension", "$value": "{number.29}" },
+    "control-md": { "$type": "dimension", "$value": "{number.37}" },
+    "control-lg": { "$type": "dimension", "$value": "{number.45}" },
+    "touch": { "$type": "dimension", "$value": "{number.44}" }
+  },
+  "space": {
+    "2": { "$type": "dimension", "$value": "{number.2}" },
+    "4": { "$type": "dimension", "$value": "{number.4}" },
+    "6": { "$type": "dimension", "$value": "{number.6}" },
+    "8": { "$type": "dimension", "$value": "{number.8}" },
+    "12": { "$type": "dimension", "$value": "{number.12}" },
+    "16": { "$type": "dimension", "$value": "{number.16}" },
+    "20": { "$type": "dimension", "$value": "{number.20}" },
+    "24": { "$type": "dimension", "$value": "{number.24}" },
+    "32": { "$type": "dimension", "$value": "{number.32}" },
+    "40": { "$type": "dimension", "$value": "{number.40}" },
+    "48": { "$type": "dimension", "$value": "{number.48}" }
+  },
+  "corner-radius": {
+    "4": { "$type": "dimension", "$value": "{number.4}" },
+    "8": { "$type": "dimension", "$value": "{number.8}" },
+    "12": { "$type": "dimension", "$value": "{number.12}" },
+    "16": { "$type": "dimension", "$value": "{number.16}" },
+    "24": { "$type": "dimension", "$value": "{number.24}" },
+    "full": { "$type": "dimension", "$value": "{number.9999}" }
+  },
+  "border-size": {
+    "1": { "$type": "dimension", "$value": "{number.1}" },
+    "2": { "$type": "dimension", "$value": "{number.2}" },
+    "3": { "$type": "dimension", "$value": "{number.3}" }
+  }
+}
+<!--/json--></code></pre></div>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <h2 id="h-list" class="su-hide">All semantic tokens</h2>
+      <div class="su-acc" id="token-list">
+<!--rows-->
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-color"><span>Color <span class="su-count" data-tone="neutral">70</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-color"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-color-text-default)"><span><code>color.text.default</code><small>Main words and values</small></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>{color.neutral.50}<small>#f6f7f9</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-heading)"><span><code>color.text.heading</code><small>Titles</small></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>{color.neutral.50}<small>#f6f7f9</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-sub-heading)"><span><code>color.text.sub-heading</code><small>The name above a field</small></span><span>color</span><span><i style="--c:#eceff3"></i><span>{color.neutral.100}<small>#eceff3</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-body-1)"><span><code>color.text.body-1</code><small>Second lines, menu items and chips</small></span><span>color</span><span><i style="--c:#ced6de"></i><span>{color.neutral.300}<small>#ced6de</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-body-2)"><span><code>color.text.body-2</code><small>Help text, times and quiet icons</small></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>{color.neutral.400}<small>#b3bfcc</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-muted)"><span><code>color.text.muted</code><small>Placeholders, old prices, steps not reached yet</small></span><span>color</span><span><i style="--c:#91a3b5"></i><span>{color.neutral.500}<small>#91a3b5</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-subtle)"><span><code>color.text.subtle</code><small>Suggestions waiting in the search field</small></span><span>color</span><span><i style="--c:#7289a1"></i><span>{color.neutral.600}<small>#7289a1</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-on-surface)"><span><code>color.text.on-surface</code><small>On solid blue and red, and on pictures</small></span><span>color</span><span><i style="--c:#ffffff"></i><span>{color.white}<small>#ffffff</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-on-surface-dark)"><span><code>color.text.on-surface-dark</code><small>On solid green, yellow and grey</small></span><span>color</span><span><i style="--c:#1d242b"></i><span>{color.neutral.900}<small>#1d242b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-on-brand-primary)"><span><code>color.text.on-brand-primary</code><small>On brand yellow</small></span><span>color</span><span><i style="--c:#0d0e12"></i><span>{color.brand.ink}<small>#0d0e12</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-brand-primary)"><span><code>color.text.brand-primary</code><small>Icons that are on, a code to copy, someone typing</small></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.brand.yellow}<small>#f2a541</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-error-light)"><span><code>color.text.error-light</code><small>Words taken out in a diff</small></span><span>color</span><span><i style="--c:#ee928b"></i><span>{color.red.300}<small>#ee928b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-error-primary)"><span><code>color.text.error-primary</code><small>Something went wrong, or can’t be undone</small></span><span>color</span><span><i style="--c:#ea5f53"></i><span>{color.red.400}<small>#ea5f53</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-warning-primary)"><span><code>color.text.warning-primary</code><small>Look out: running late, nearly full</small></span><span>color</span><span><i style="--c:#cda70e"></i><span>{color.yellow.700}<small>#cda70e</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-info-light)"><span><code>color.text.info-light</code><small>A link inside text</small></span><span>color</span><span><i style="--c:#9fc2f4"></i><span>{color.blue.300}<small>#9fc2f4</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-info-primary)"><span><code>color.text.info-primary</code><small>Good to know</small></span><span>color</span><span><i style="--c:#75a0f0"></i><span>{color.blue.400}<small>#75a0f0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-info-extrabold)"><span><code>color.text.info-extrabold</code><small>The read ticks on a chat bubble</small></span><span>color</span><span><i style="--c:#1b4ac0"></i><span>{color.blue.700}<small>#1b4ac0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-success-light)"><span><code>color.text.success-light</code><small>Words added in a diff</small></span><span>color</span><span><i style="--c:#9ff4a3"></i><span>{color.green.300}<small>#9ff4a3</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-success-primary)"><span><code>color.text.success-primary</code><small>It worked, or you saved money</small></span><span>color</span><span><i style="--c:#5cd662"></i><span>{color.green.500}<small>#5cd662</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-disabled-light)"><span><code>color.text.disabled-light</code><small>The label and help of a disabled field</small></span><span>color</span><span><i style="--c:#7289a1"></i><span>{color.neutral.600}<small>#7289a1</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-text-disabled-primary)"><span><code>color.text.disabled-primary</code><small>Words and icons inside something disabled</small></span><span>color</span><span><i style="--c:#52667a"></i><span>{color.neutral.700}<small>#52667a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-default)"><span><code>color.surface.default</code><small>Fields, panels, menus, lists and chips</small></span><span>color</span><span><i style="--c:#1d242b"></i><span>{color.neutral.900}<small>#1d242b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-subtle)"><span><code>color.surface.subtle</code><small>The outline button, and the caret of the OTP</small></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>{color.neutral.50}<small>#f6f7f9</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-light)"><span><code>color.surface.light</code><small>The outline and ghost button under the mouse</small></span><span>color</span><span><i style="--c:#eceff3"></i><span>{color.neutral.100}<small>#eceff3</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-muted)"><span><code>color.surface.muted</code><small>The knob of a switch under the mouse</small></span><span>color</span><span><i style="--c:#ced6de"></i><span>{color.neutral.300}<small>#ced6de</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-medium)"><span><code>color.surface.medium</code><small>The dots while someone is typing</small></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>{color.neutral.400}<small>#b3bfcc</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-semi-bold)"><span><code>color.surface.semi-bold</code><small>Small dots, and the knob of a switch that is off</small></span><span>color</span><span><i style="--c:#91a3b5"></i><span>{color.neutral.500}<small>#91a3b5</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-bold)"><span><code>color.surface.bold</code><small>A sheet’s grip, empty stars, small picture boxes</small></span><span>color</span><span><i style="--c:#52667a"></i><span>{color.neutral.700}<small>#52667a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-extra-bold)"><span><code>color.surface.extra-bold</code><small>Under the mouse. Also chat bubbles, rails and lines between rows</small></span><span>color</span><span><i style="--c:#313d49"></i><span>{color.neutral.800}<small>#313d49</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-dark)"><span><code>color.surface.dark</code><small>Cards and boxed empty states</small></span><span>color</span><span><i style="--c:#12161a"></i><span>{color.level.card}<small>#12161a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-extra-dark)"><span><code>color.surface.extra-dark</code><small>The page, under everything</small></span><span>color</span><span><i style="--c:#060713"></i><span>{color.level.page}<small>#060713</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-brand-primary-extralight)"><span><code>color.surface.brand-primary-extralight</code><small>Where the slider’s fill starts</small></span><span>color</span><span><i style="--c:#f9d29b"></i><span>{color.brand.pale}<small>#f9d29b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-brand-primary-light)"><span><code>color.surface.brand-primary-light</code><small>Brand yellow under the mouse</small></span><span>color</span><span><i style="--c:#f6bf72"></i><span>{color.brand.hover}<small>#f6bf72</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-brand-primary)"><span><code>color.surface.brand-primary</code><small>Chosen, on, or the one thing to press</small></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.brand.yellow}<small>#f2a541</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-brand-primary-extrabold)"><span><code>color.surface.brand-primary-extrabold</code><small>Behind a quiet brand message</small></span><span>color</span><span><i style="--c:#3d372e"></i><span>15% {color.brand.yellow} + 85% {color.neutral.900}<small>#3d372e</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-error-light)"><span><code>color.surface.error-light</code><small>Dots, and bars that failed</small></span><span>color</span><span><i style="--c:#ea5f53"></i><span>{color.red.400}<small>#ea5f53</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-error-primary)"><span><code>color.surface.error-primary</code><small>Loud problems and unread counts</small></span><span>color</span><span><i style="--c:#c32b1d"></i><span>{color.red.600}<small>#c32b1d</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-error-bold)"><span><code>color.surface.error-bold</code><small>The error button under the mouse</small></span><span>color</span><span><i style="--c:#a12217"></i><span>{color.red.700}<small>#a12217</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-error-extrabold)"><span><code>color.surface.error-extrabold</code><small>Behind a quiet error</small></span><span>color</span><span><i style="--c:#3c2d31"></i><span>15% {color.red.400} + 85% {color.neutral.900}<small>#3c2d31</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-warning-extralight)"><span><code>color.surface.warning-extralight</code><small>The egg mark</small></span><span>color</span><span><i style="--c:#ead04d"></i><span>{color.yellow.500}<small>#ead04d</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-warning-primary)"><span><code>color.surface.warning-primary</code><small>Loud warnings, and the away dot</small></span><span>color</span><span><i style="--c:#cda70e"></i><span>{color.yellow.700}<small>#cda70e</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-warning-extrabold)"><span><code>color.surface.warning-extrabold</code><small>Behind a quiet warning</small></span><span>color</span><span><i style="--c:#373827"></i><span>15% {color.yellow.700} + 85% {color.neutral.900}<small>#373827</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-info-light)"><span><code>color.surface.info-light</code><small>Dots, and today in the calendar</small></span><span>color</span><span><i style="--c:#75a0f0"></i><span>{color.blue.400}<small>#75a0f0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-info-primary)"><span><code>color.surface.info-primary</code><small>Loud news</small></span><span>color</span><span><i style="--c:#1b4ac0"></i><span>{color.blue.700}<small>#1b4ac0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-info-extrabold)"><span><code>color.surface.info-extrabold</code><small>Behind quiet news</small></span><span>color</span><span><i style="--c:#2a3749"></i><span>15% {color.blue.400} + 85% {color.neutral.900}<small>#2a3749</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-success-light)"><span><code>color.surface.success-light</code><small>Dots, and the discount tag</small></span><span>color</span><span><i style="--c:#5cd662"></i><span>{color.green.500}<small>#5cd662</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-success-primary)"><span><code>color.surface.success-primary</code><small>Done and paid. Finished progress</small></span><span>color</span><span><i style="--c:#33cc3b"></i><span>{color.green.600}<small>#33cc3b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-success-bold)"><span><code>color.surface.success-bold</code><small>The middle of the success button</small></span><span>color</span><span><i style="--c:#2caf32"></i><span>{color.green.700}<small>#2caf32</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-success-extrabold)"><span><code>color.surface.success-extrabold</code><small>Behind quiet good news</small></span><span>color</span><span><i style="--c:#263f33"></i><span>15% {color.green.500} + 85% {color.neutral.900}<small>#263f33</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-disabled-extralight)"><span><code>color.surface.disabled-extralight</code><small>The knob of a disabled slider or switch</small></span><span>color</span><span><i style="--c:#52667a"></i><span>{color.neutral.700}<small>#52667a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-disabled-light)"><span><code>color.surface.disabled-light</code><small>Chosen, but can’t be changed</small></span><span>color</span><span><i style="--c:#313d49"></i><span>{color.neutral.800}<small>#313d49</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-surface-disabled-primary)"><span><code>color.surface.disabled-primary</code><small>Anything that can’t be used</small></span><span>color</span><span><i style="--c:#1d242b"></i><span>{color.neutral.900}<small>#1d242b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-default)"><span><code>color.border.default</code><small>Panels, menus, lists, chips and the search field</small></span><span>color</span><span><i style="--c:#52667a"></i><span>{color.neutral.700}<small>#52667a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-medium)"><span><code>color.border.medium</code><small>Fields, checkboxes and switches under the mouse</small></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>{color.neutral.400}<small>#b3bfcc</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-semi-bold)"><span><code>color.border.semi-bold</code><small>The primary button</small></span><span>color</span><span><i style="--c:#91a3b5"></i><span>{color.neutral.500}<small>#91a3b5</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-bold)"><span><code>color.border.bold</code><small>Fields. Chips and cards under the mouse</small></span><span>color</span><span><i style="--c:#7289a1"></i><span>{color.neutral.600}<small>#7289a1</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-dark)"><span><code>color.border.dark</code><small>Between the parts of one panel</small></span><span>color</span><span><i style="--c:#313d49"></i><span>{color.neutral.800}<small>#313d49</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-extra-dark)"><span><code>color.border.extra-dark</code><small>The gap between something chosen and its focus ring</small></span><span>color</span><span><i style="--c:#1d242b"></i><span>{color.neutral.900}<small>#1d242b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-focus-primary)"><span><code>color.border.focus-primary</code><small>Reached with the keyboard, or being typed in</small></span><span>color</span><span><i style="--c:#4876ea"></i><span>{color.blue.500}<small>#4876ea</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-focus-bold)"><span><code>color.border.focus-bold</code><small>The same, on brand yellow</small></span><span>color</span><span><i style="--c:#1b4ac0"></i><span>{color.blue.700}<small>#1b4ac0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-brand-primary)"><span><code>color.border.brand-primary</code><small>Chosen</small></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.brand.yellow}<small>#f2a541</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-brand-primary-bold)"><span><code>color.border.brand-primary-bold</code><small>Around a quiet brand message</small></span><span>color</span><span><i style="--c:#7d5e35"></i><span>45% {color.brand.yellow} + 55% {color.neutral.900}<small>#7d5e35</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-error-primary)"><span><code>color.border.error-primary</code><small>A wrong answer, 2px wide</small></span><span>color</span><span><i style="--c:#d93526"></i><span>{color.red.500}<small>#d93526</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-error-bold)"><span><code>color.border.error-bold</code><small>Around a quiet error</small></span><span>color</span><span><i style="--c:#793f3d"></i><span>45% {color.red.400} + 55% {color.neutral.900}<small>#793f3d</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-warning-bold)"><span><code>color.border.warning-bold</code><small>Around a quiet warning</small></span><span>color</span><span><i style="--c:#6c5f1e"></i><span>45% {color.yellow.700} + 55% {color.neutral.900}<small>#6c5f1e</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-info-light)"><span><code>color.border.info-light</code><small>Around a button or a calendar day reached with the keyboard</small></span><span>color</span><span><i style="--c:#75a0f0"></i><span>{color.blue.400}<small>#75a0f0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-info-bold)"><span><code>color.border.info-bold</code><small>Around quiet news</small></span><span>color</span><span><i style="--c:#455c84"></i><span>45% {color.blue.400} + 55% {color.neutral.900}<small>#455c84</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-success-primary)"><span><code>color.border.success-primary</code><small>The veg mark</small></span><span>color</span><span><i style="--c:#33cc3b"></i><span>{color.green.600}<small>#33cc3b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-success-bold)"><span><code>color.border.success-bold</code><small>Around quiet good news</small></span><span>color</span><span><i style="--c:#397444"></i><span>45% {color.green.500} + 55% {color.neutral.900}<small>#397444</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-border-disabled-primary)"><span><code>color.border.disabled-primary</code><small>Anything that can’t be used</small></span><span>color</span><span><i style="--c:#313d49"></i><span>{color.neutral.800}<small>#313d49</small></span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-font"><span>Font <span class="su-count" data-tone="neutral">36</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-font"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-font-display-family)"><span><code>font.display.family</code><small>Big titles on the website</small></span><span>fontFamily</span><span><span>{font.family.display}<small>Yatra One</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-weight)"><span><code>font.display.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-d48-size)"><span><code>font.display.d48.size</code><small>The largest title on the website</small></span><span>dimension</span><span><span>{number.48}<small>48px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-d48-line-height)"><span><code>font.display.d48.line-height</code></span><span>dimension</span><span><span>{number.48}<small>48px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-d40-size)"><span><code>font.display.d40.size</code><small>Page titles on the website</small></span><span>dimension</span><span><span>{number.40}<small>40px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-display-d40-line-height)"><span><code>font.display.d40.line-height</code></span><span>dimension</span><span><span>{number.40}<small>40px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-family)"><span><code>font.heading.family</code><small>Titles on the website</small></span><span>fontFamily</span><span><span>{font.family.display}<small>Yatra One</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-weight)"><span><code>font.heading.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-h28-size)"><span><code>font.heading.h28.size</code><small>Section titles on the website</small></span><span>dimension</span><span><span>{number.28}<small>28px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-h28-line-height)"><span><code>font.heading.h28.line-height</code></span><span>dimension</span><span><span>{number.36}<small>36px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-h23-size)"><span><code>font.heading.h23.size</code><small>Card titles on the website</small></span><span>dimension</span><span><span>{number.23}<small>23px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-heading-h23-line-height)"><span><code>font.heading.h23.line-height</code></span><span>dimension</span><span><span>{number.30}<small>30px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-family)"><span><code>font.body.family</code><small>Words on the website</small></span><span>fontFamily</span><span><span>{font.family.body}<small>Space Grotesk</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-weight)"><span><code>font.body.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-weight-strong)"><span><code>font.body.weight-strong</code><small>Labels and names that stand out</small></span><span>fontWeight</span><span><span>{font.weight.medium}<small>500</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-b16-size)"><span><code>font.body.b16.size</code><small>Reading text on the website</small></span><span>dimension</span><span><span>{number.16}<small>16px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-b16-line-height)"><span><code>font.body.b16.line-height</code></span><span>dimension</span><span><span>{number.21}<small>21px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-b13-size)"><span><code>font.body.b13.size</code><small>Labels on the website</small></span><span>dimension</span><span><span>{number.13}<small>13px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-body-b13-line-height)"><span><code>font.body.b13.line-height</code></span><span>dimension</span><span><span>{number.17}<small>17px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-family)"><span><code>font.component.family</code><small>Every word inside a component</small></span><span>fontFamily</span><span><span>{font.family.component}<small>Istok Web</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-weight)"><span><code>font.component.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-weight-strong)"><span><code>font.component.weight-strong</code><small>Labels and names that stand out</small></span><span>fontWeight</span><span><span>{font.weight.bold}<small>700</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c28-size)"><span><code>font.component.c28.size</code><small>Large titles</small></span><span>dimension</span><span><span>{number.28}<small>28px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c28-line-height)"><span><code>font.component.c28.line-height</code></span><span>dimension</span><span><span>{number.36}<small>36px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c20-size)"><span><code>font.component.c20.size</code><small>Titles of dialogs and sheets, prices</small></span><span>dimension</span><span><span>{number.20}<small>20px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c20-line-height)"><span><code>font.component.c20.line-height</code></span><span>dimension</span><span><span>{number.26}<small>26px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c16-size)"><span><code>font.component.c16.size</code><small>Normal words</small></span><span>dimension</span><span><span>{number.16}<small>16px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c16-line-height)"><span><code>font.component.c16.line-height</code></span><span>dimension</span><span><span>{number.21}<small>21px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c14-size)"><span><code>font.component.c14.size</code><small>Help text, second lines, small controls</small></span><span>dimension</span><span><span>{number.14}<small>14px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c14-line-height)"><span><code>font.component.c14.line-height</code></span><span>dimension</span><span><span>{number.18}<small>18px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c12-size)"><span><code>font.component.c12.size</code><small>Tab bar words, small badges</small></span><span>dimension</span><span><span>{number.12}<small>12px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-component-c12-line-height)"><span><code>font.component.c12.line-height</code></span><span>dimension</span><span><span>{number.16}<small>16px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-code-family)"><span><code>font.code.family</code><small>Code</small></span><span>fontFamily</span><span><span>{font.family.code}<small>Menlo</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-code-weight)"><span><code>font.code.weight</code><small>Normal weight</small></span><span>fontWeight</span><span><span>{font.weight.regular}<small>400</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-code-m13-size)"><span><code>font.code.m13.size</code><small>Terminal, stack trace, names of files</small></span><span>dimension</span><span><span>{number.13}<small>13px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-code-m13-line-height)"><span><code>font.code.m13.line-height</code></span><span>dimension</span><span><span>{number.18}<small>18px</small></span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-size"><span>Size <span class="su-count" data-tone="neutral">11</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-size"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-size-20)"><span><code>size.20</code><small>Tags, badges, counters</small></span><span>dimension</span><span><span>{number.20}<small>20px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-24)"><span><code>size.24</code><small>Larger badges and counters</small></span><span>dimension</span><span><span>{number.24}<small>24px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-32)"><span><code>size.32</code><small>Small pictures and round marks</small></span><span>dimension</span><span><span>{number.32}<small>32px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-40)"><span><code>size.40</code><small>Pictures in a list</small></span><span>dimension</span><span><span>{number.40}<small>40px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-icon-16)"><span><code>size.icon-16</code><small>Icons in small controls</small></span><span>dimension</span><span><span>{number.16}<small>16px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-icon-20)"><span><code>size.icon-20</code><small>Icons in medium and large controls</small></span><span>dimension</span><span><span>{number.20}<small>20px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-icon-24)"><span><code>size.icon-24</code><small>Icons in bars and sheets</small></span><span>dimension</span><span><span>{number.24}<small>24px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-control-sm)"><span><code>size.control-sm</code><small>Small button, chip and icon button</small></span><span>dimension</span><span><span>{number.29}<small>29px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-control-md)"><span><code>size.control-md</code><small>Button, every field, menu items</small></span><span>dimension</span><span><span>{number.37}<small>37px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-control-lg)"><span><code>size.control-lg</code><small>Large button, banner, toast</small></span><span>dimension</span><span><span>{number.45}<small>45px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-size-touch)"><span><code>size.touch</code><small>The smallest area to press</small></span><span>dimension</span><span><span>{number.44}<small>44px</small></span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-space"><span>Space <span class="su-count" data-tone="neutral">11</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-space"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-space-2)"><span><code>space.2</code><small>Between items in a list</small></span><span>dimension</span><span><span>{number.2}<small>2px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-4)"><span><code>space.4</code><small>Above and below in a small button</small></span><span>dimension</span><span><span>{number.4}<small>4px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-6)"><span><code>space.6</code><small>Between a label, its field and the help text</small></span><span>dimension</span><span><span>{number.6}<small>6px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-8)"><span><code>space.8</code><small>Text in a field, above and below</small></span><span>dimension</span><span><span>{number.8}<small>8px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-12)"><span><code>space.12</code><small>Sides of a button</small></span><span>dimension</span><span><span>{number.12}<small>12px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-16)"><span><code>space.16</code><small>Sides of a large button</small></span><span>dimension</span><span><span>{number.16}<small>16px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-20)"><span><code>space.20</code><small>Sides of dialogs and sheets</small></span><span>dimension</span><span><span>{number.20}<small>20px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-24)"><span><code>space.24</code><small>Between groups</small></span><span>dimension</span><span><span>{number.24}<small>24px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-32)"><span><code>space.32</code><small>Around an empty state</small></span><span>dimension</span><span><span>{number.32}<small>32px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-40)"><span><code>space.40</code><small>Room beside a corner button</small></span><span>dimension</span><span><span>{number.40}<small>40px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-space-48)"><span><code>space.48</code><small>Room for a key hint</small></span><span>dimension</span><span><span>{number.48}<small>48px</small></span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-corner-radius"><span>Corner radius <span class="su-count" data-tone="neutral">6</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-corner-radius"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-corner-radius-4)"><span><code>corner-radius.4</code><small>Shorter side up to 24px</small></span><span>dimension</span><span><span>{number.4}<small>4px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-corner-radius-8)"><span><code>corner-radius.8</code><small>Shorter side 25 to 40px</small></span><span>dimension</span><span><span>{number.8}<small>8px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-corner-radius-12)"><span><code>corner-radius.12</code><small>Shorter side 41 to 64px</small></span><span>dimension</span><span><span>{number.12}<small>12px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-corner-radius-16)"><span><code>corner-radius.16</code><small>Shorter side 65 to 80px</small></span><span>dimension</span><span><span>{number.16}<small>16px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-corner-radius-24)"><span><code>corner-radius.24</code><small>Shorter side over 80px</small></span><span>dimension</span><span><span>{number.24}<small>24px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-corner-radius-full)"><span><code>corner-radius.full</code><small>Pills and the search field</small></span><span>dimension</span><span><span>{number.9999}<small>9999px</small></span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-border-size"><span>Border size <span class="su-count" data-tone="neutral">3</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-border-size"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-border-size-1)"><span><code>border-size.1</code><small>Fields, cards and panels</small></span><span>dimension</span><span><span>{number.1}<small>1px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-border-size-2)"><span><code>border-size.2</code><small>Errors, focus and the outline button</small></span><span>dimension</span><span><span>{number.2}<small>2px</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-border-size-3)"><span><code>border-size.3</code><small>Chosen pictures</small></span><span>dimension</span><span><span>{number.3}<small>3px</small></span></span></button>
+          </div></div>
+        </div>
+        <!--/rows-->
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More tokens"><a href="../tokens.html"><span>Previous</span>Primitive</a><a href="component.html"><span>Next</span>Component</a></nav>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-brand"><span>Sutra</span><p>Tokens, components and guidelines in one place.</p></div>
+      <div class="foot-cols">
+        <div><span class="label">DOCUMENTATION</span><a href="../index.html">Overview</a><a href="../getting-started.html">Getting started</a><a href="../foundations.html">Foundations</a><a href="../components.html">Components</a><a href="../tokens.html">Tokens</a></div>
+        <div><span class="label">RESOURCES</span><a href="https://www.figma.com/design/51KhovSC8nCTIxJ9eM9JDR/Design-Systems" target="_blank" rel="noopener">Figma library</a><a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://hugeicons.com/icons/stroke-rounded" target="_blank" rel="noopener">Icons by Hugeicons</a></div>
+      </div>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

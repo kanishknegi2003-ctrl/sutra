@@ -1,0 +1,9 @@
+/* Checkpoint. Add it after ai.css and button.css. A point in the conversation you can go back to. Put it between two messages.
+   data-state="restored" after going back. What came after it steps back too, until you undo it or go on. */
+.su-checkpoint{display:flex;align-items:center;gap:var(--su-checkpoint-gap-line);width:100%;min-height:var(--su-checkpoint-height);margin:var(--su-checkpoint-padding-y) 0;color:var(--su-note,var(--su-checkpoint-text-color));font:var(--su-font-component-weight) var(--su-checkpoint-text-font-size)/var(--su-checkpoint-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-checkpoint::before,.su-checkpoint::after{content:"";flex:1;min-width:var(--su-space-12);height:1px;background:var(--su-rail,var(--su-checkpoint-line-fill-default));transition:background .3s}
+.su-checkpoint[data-state=restored]::before,.su-checkpoint[data-state=restored]::after{background:var(--su-brand,var(--su-checkpoint-line-fill-back))}
+.su-checkpoint-in{display:flex;align-items:center;gap:var(--su-checkpoint-gap-parts);min-width:0}
+.su-checkpoint-in>svg{flex:none;width:var(--su-checkpoint-icon-size);height:var(--su-checkpoint-icon-size);color:var(--su-note,var(--su-checkpoint-icon-color-default));transition:color .3s}.su-checkpoint[data-state=restored] .su-checkpoint-in>svg{color:var(--su-brand,var(--su-checkpoint-icon-color-back))}
+.su-checkpoint .btn::before{content:"";position:absolute;inset:-8px 0}.su-checkpoint .btn .su-ai-swap{justify-items:center}
+.su-checkpoint~*{transition:opacity .35s,filter .35s}.su-checkpoint~[data-undone]{opacity:.3;filter:grayscale(1)}

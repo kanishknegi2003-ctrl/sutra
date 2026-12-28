@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing | Sutra</title>
+<meta name="description" content="Three scales of gaps and insets: mobile, web and marketing website.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Spacing | Sutra"><meta property="og:description" content="Three scales of gaps and insets: mobile, web and marketing website."><meta property="og:url" content="https://sutra-design-system.vercel.app/foundations/spacing.html"><meta property="og:image" content="https://sutra-design-system.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=a4341d94">
+<link rel="stylesheet" href="../styles.css?v=7c222d09">
+<link rel="stylesheet" href="../foundations.css?v=bf22ac88">
+<link rel="stylesheet" href="../tokens/primitive.css?v=a41b1ff2">
+<link rel="stylesheet" href="../tokens/semantic.css?v=01849f0d">
+<link rel="stylesheet" href="../tokens/component.css?v=dcf6efdd">
+<link rel="stylesheet" href="../components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="../components/shared.css?v=28c81d83">
+<link rel="stylesheet" href="../components/field.css?v=f45f190b">
+<link rel="stylesheet" href="../components/segmented.css?v=a800b731">
+<link rel="stylesheet" href="../components/button.css?v=981036cb">
+<link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
+<link rel="expect" href="#doc-end" blocking="render">
+<script src="../script.js?v=913ac1f5" defer blocking="render"></script>
+<script src="../components/shared.js?v=967f652f" defer></script>
+<script src="../components/overlay.js?v=df7e6d58" defer></script>
+<script src="../foundations.js?v=66e8e2de" defer></script>
+<script src="../foundations/art.js?v=02ae4c3a" defer blocking="render"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow-circle" viewBox="0 0 36 36" fill="none"><rect x="0.5" y="0.5" width="35" height="35" rx="17.5" stroke="currentColor"/><path d="M23.1171 16.3836C23.1171 16.3836 19.086 18.8002 16.5009 20.3591C13.9888 21.8738 10.2867 24.579 10.2867 24.579L8.56993 21.7218C8.56993 21.7218 12.6965 19.723 15.2133 18.2161C17.8033 16.6654 21.8295 14.2407 21.8295 14.2407C21.8295 14.2407 19.0228 13.8483 17.2605 13.4241C15.2566 12.9418 12.2241 11.8458 12.2241 11.8458L12.8496 9.42833C12.8496 9.42833 16.5883 10.9474 19.0815 11.6008C21.9501 12.3525 26.5717 12.8496 26.5717 12.8496C26.5717 12.8496 24.9232 17.2509 24.2319 20.1724C23.6483 22.6388 23.1504 26.5717 23.1504 26.5717L20.7222 25.989C20.7222 25.989 21.1671 23.4115 21.5532 21.7819C22.0593 19.6462 23.1171 16.3836 23.1171 16.3836Z" fill="currentColor"/></symbol><symbol id="external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4M10.5 13.5 20.5 3.5M15 3.5h5.5V9"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
+<header class="top" id="top">
+  <a class="brand" href="../index.html"><img src="../assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <nav class="parts" aria-label="Main">
+    <a href="../getting-started.html" data-part="getting-started">Getting started</a>
+    <a href="../foundations.html" data-part="foundations" aria-current="true">Foundations</a>
+    <a href="../tokens.html" data-part="tokens">Tokens</a>
+    <a href="../components.html" data-part="components">Components</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://sutra-design-system.vercel.app/storybook/" target="_blank" rel="noopener">Storybook <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme" aria-label="Light mode" aria-haspopup="dialog" data-opens="light-mode"><span>Light mode</span><i class="sky" aria-hidden="true"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></svg></i></button>
+  </div>
+  <button class="btn menu" data-type="secondary" data-size="md" type="button" aria-expanded="false" aria-controls="side-panel">Menu</button>
+</header>
+<aside class="side" id="side">
+  <div class="side-panel" id="side-panel">
+    <nav aria-label="Foundations">
+      <div class="group"><div class="sub" id="sub" style="--i:3;--n:9"><i></i><a href="../foundations.html">Overview</a><a href="colours.html">Colours</a><a href="typography.html">Typography</a><a href="spacing.html" aria-current="page">Spacing</a><a href="layout.html">Layout</a><a href="radius.html">Radius</a><a href="elevation.html">Elevation</a><a href="motion.html">Motion</a><a href="sizing.html">Sizing</a></div></div>
+    </nav>
+    <div class="side-foot">
+    </div>
+  </div>
+</aside>
+<script>try{const y=+sessionStorage.getItem('sutra-side');document.querySelectorAll('.side nav,.side-panel').forEach(e=>{e.scrollTop=y})}catch(e){}</script>
+
+<main id="main" tabindex="-1">
+  <div class="doc">
+    <header class="doc-head with-art">
+      <div><h1>Spacing</h1>
+      <p>Three scales, one for each kind of product. Small steps hold a component together, large ones separate ideas.</p></div>
+      <div class="demo" data-art="spacing"></div>
+    </header>
+
+    <section aria-label="Spacing">
+      <div class="su-segments" id="scale" role="radiogroup" aria-label="Spacing scale"></div>
+      <div class="split"><div class="stack" id="spaces"></div>
+        <div class="stage" id="gap" aria-hidden="true"><div class="gap"><b></b><span><em id="gap-n"></em></span><b></b></div></div></div>
+    </section>
+
+    <nav class="pager" id="doc-end" aria-label="More foundations"><a href="typography.html"><span>Previous</span>Typography</a><a href="layout.html"><span>Next</span>Layout</a></nav>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-brand"><span>Sutra</span><p>Tokens, components and guidelines in one place.</p></div>
+      <div class="foot-cols">
+        <div><span class="label">DOCUMENTATION</span><a href="../index.html">Overview</a><a href="../getting-started.html">Getting started</a><a href="../foundations.html">Foundations</a><a href="../components.html">Components</a><a href="../tokens.html">Tokens</a></div>
+        <div><span class="label">RESOURCES</span><a href="https://www.figma.com/design/51KhovSC8nCTIxJ9eM9JDR/Design-Systems" target="_blank" rel="noopener">Figma library</a><a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://hugeicons.com/icons/stroke-rounded" target="_blank" rel="noopener">Icons by Hugeicons</a></div>
+      </div>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach your AI | Sutra</title>
+<meta name="description" content="CLAUDE.md and components.md teach your AI to build with Sutra.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Teach your AI | Sutra"><meta property="og:description" content="CLAUDE.md and components.md teach your AI to build with Sutra."><meta property="og:url" content="https://sutra-design-system.vercel.app/getting-started/ai.html"><meta property="og:image" content="https://sutra-design-system.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=a4341d94">
+<link rel="stylesheet" href="../styles.css?v=7c222d09">
+<link rel="stylesheet" href="../foundations.css?v=bf22ac88">
+<link rel="stylesheet" href="../tokens/primitive.css?v=a41b1ff2">
+<link rel="stylesheet" href="../tokens/semantic.css?v=01849f0d">
+<link rel="stylesheet" href="../tokens/component.css?v=dcf6efdd">
+<link rel="stylesheet" href="../components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="../components/field.css?v=f45f190b">
+<link rel="stylesheet" href="../components/button.css?v=981036cb">
+<link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
+<link rel="stylesheet" href="../components/shared.css?v=28c81d83">
+<link rel="stylesheet" href="../components/segmented.css?v=a800b731">
+<link rel="stylesheet" href="../components/accordion.css?v=8c258fef">
+<link rel="stylesheet" href="../components/alert.css?v=ab7fc7f5">
+<link rel="stylesheet" href="../components/list-item.css?v=a87365ee">
+<link rel="stylesheet" href="../components/docs.css?v=2a0a6ff9">
+<link rel="stylesheet" href="../tokens/page.css?v=e560cae9">
+<link rel="stylesheet" href="../getting-started/page.css?v=b370002f">
+<script src="../script.js?v=913ac1f5" defer blocking="render"></script>
+<script src="../foundations.js?v=66e8e2de" defer></script>
+<script src="../components/shared.js?v=967f652f" defer></script>
+<script src="../components/overlay.js?v=df7e6d58" defer></script>
+<script src="../components/accordion.js?v=244b6ce9" defer></script>
+<script src="../getting-started/page.js?v=31bdd813" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow-circle" viewBox="0 0 36 36" fill="none"><rect x="0.5" y="0.5" width="35" height="35" rx="17.5" stroke="currentColor"/><path d="M23.1171 16.3836C23.1171 16.3836 19.086 18.8002 16.5009 20.3591C13.9888 21.8738 10.2867 24.579 10.2867 24.579L8.56993 21.7218C8.56993 21.7218 12.6965 19.723 15.2133 18.2161C17.8033 16.6654 21.8295 14.2407 21.8295 14.2407C21.8295 14.2407 19.0228 13.8483 17.2605 13.4241C15.2566 12.9418 12.2241 11.8458 12.2241 11.8458L12.8496 9.42833C12.8496 9.42833 16.5883 10.9474 19.0815 11.6008C21.9501 12.3525 26.5717 12.8496 26.5717 12.8496C26.5717 12.8496 24.9232 17.2509 24.2319 20.1724C23.6483 22.6388 23.1504 26.5717 23.1504 26.5717L20.7222 25.989C20.7222 25.989 21.1671 23.4115 21.5532 21.7819C22.0593 19.6462 23.1171 16.3836 23.1171 16.3836Z" fill="currentColor"/></symbol><symbol id="external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4M10.5 13.5 20.5 3.5M15 3.5h5.5V9"/></symbol><symbol id="icon-content_copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></symbol><symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z"/><path d="M5.00006 21H19.0001"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
+<header class="top" id="top">
+  <a class="brand" href="../index.html"><img src="../assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <nav class="parts" aria-label="Main">
+    <a href="../getting-started.html" data-part="getting-started" aria-current="true">Getting started</a>
+    <a href="../foundations.html" data-part="foundations">Foundations</a>
+    <a href="../tokens.html" data-part="tokens">Tokens</a>
+    <a href="../components.html" data-part="components">Components</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://sutra-design-system.vercel.app/storybook/" target="_blank" rel="noopener">Storybook <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme" aria-label="Light mode" aria-haspopup="dialog" data-opens="light-mode"><span>Light mode</span><i class="sky" aria-hidden="true"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></svg></i></button>
+  </div>
+  <button class="btn menu" data-type="secondary" data-size="md" type="button" aria-expanded="false" aria-controls="side-panel">Menu</button>
+</header>
+<aside class="side" id="side">
+  <div class="side-panel" id="side-panel">
+    <nav aria-label="Getting started">
+      <div class="group"><div class="sub" id="sub" style="--i:5;--n:6"><i></i><a href="../getting-started.html">Start here</a><a href="../getting-started/install.html">Install</a><a href="../getting-started/first-screen.html">Your first screen</a><a href="../getting-started/tokens.html">Your colour</a><a href="../getting-started/icons.html">Icons</a><a href="../getting-started/ai.html" aria-current="page">Teach your AI</a></div></div>
+    </nav>
+    <div class="side-foot">
+    </div>
+  </div>
+</aside>
+<script>try{const y=+sessionStorage.getItem('sutra-side');document.querySelectorAll('.side nav,.side-panel').forEach(e=>{e.scrollTop=y})}catch(e){}</script>
+
+<main id="main" tabindex="-1">
+  <div class="doc learn">
+    <header class="doc-head">
+      <h1>Teach your AI</h1>
+      <p>Your AI doesn’t know Sutra yet. Two files teach it all the rules, so what it builds looks like it belongs.</p>
+    </header>
+
+    <section aria-labelledby="h-two">
+      <h2 id="h-two">Two files</h2>
+      <p>You need both. They are in the zip too.</p><dl class="keys"><div><dt>CLAUDE.md</dt><dd>The rules. What to do and what not, the three levels of tokens, the icons, how to build a component from start to finish and how to test it. Your AI reads it every time</dd></div><div><dt>components.md</dt><dd>The HTML, options and events of all 81 components. It is long, so your AI only opens the part it needs. CLAUDE.md tells it when</dd></div></dl><div class="token-get"><a class="btn" data-type="primary" data-size="md" href="../package/CLAUDE.md" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">CLAUDE.md</span></a><a class="btn" data-type="secondary" data-size="md" href="../package/components.md" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">components.md</span></a></div>
+    </section>
+
+    <section aria-labelledby="h-put">
+      <h2 id="h-put">Put them in your project</h2>
+      <h3>1. Install Sutra</h3><p>Follow <a href="../getting-started/install.html">Install</a>. After that, both files are already in the folder <code>sutra</code>.</p><h3>2. Tell your AI where to look</h3><p>Most tools read one file in the main folder of your project. Which one do you use?</p><div class="su-segments" id="tool" role="radiogroup" aria-label="Your AI"><label class="su-segment"><input type="radio" name="tool" value="claude" checked><span>Claude Code</span></label><label class="su-segment"><input type="radio" name="tool" value="other"><span>Another one</span></label></div><div class="ways"><div class="way" data-way="claude"><div><p>Make a file called <code>CLAUDE.md</code> in the main folder, or open the one you have, and add this line. Claude Code then reads Sutra’s rules every time.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>@sutra/CLAUDE.md</code><span class="copy-note">Click to copy</span></button><p class="small">With npm: <code>@node_modules/sutra-design-system/CLAUDE.md</code></p></div></div><div class="way" data-way="other" data-away><div><p>Codex, Cursor and many others read <code>AGENTS.md</code>. Make that file in the main folder, or open the one you have, and add this.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>Before you build or change anything people see, read sutra/CLAUDE.md and follow it.</code><span class="copy-note">Click to copy</span></button><p class="small">In a chat without files, such as on a website, add both files to your message.</p></div></div></div><h3>3. Check that it worked</h3><p>Start a new chat and ask this. It should name three levels, and say that you never type a colour by hand.</p><button type="button" class="code" data-code aria-label="Copy the code"><code>What are the rules for tokens in Sutra?</code><span class="copy-note">Click to copy</span></button>
+    </section>
+
+    <section aria-labelledby="h-ask">
+      <h2 id="h-ask">Ask for something</h2>
+      <p>Say what you want, not how it should look. The files know that part.</p><h3>A screen</h3><button type="button" class="code" data-code aria-label="Copy the code"><code>Build a checkout with Sutra: the address, the bill, how to pay and a button at the bottom. Use only Sutra components.</code><span class="copy-note">Click to copy</span></button><h3>Something Sutra doesn’t have</h3><button type="button" class="code" data-code aria-label="Copy the code"><code>Build a seat picker for a restaurant, following “Build a component” in Sutra’s CLAUDE.md. Go through every step, then test it and tell me what you tested.</code><span class="copy-note">Click to copy</span></button><h3>All components in your own technology</h3><button type="button" class="code" data-code aria-label="Copy the code"><code>Rebuild Sutra’s components in React, one at a time, in the order of the list in Sutra’s CLAUDE.md. Finish and test one from end to end before you start the next. Start with Button, and stop after each one so I can look.</code><span class="copy-note">Click to copy</span></button><h3>Check what is there</h3><button type="button" class="code" data-code aria-label="Copy the code"><code>Check this project against Sutra’s CLAUDE.md. List every colour, size or corner that isn’t a token, and every part that should be a Sutra component. Don’t change anything yet.</code><span class="copy-note">Click to copy</span></button>
+    </section>
+
+    <section aria-labelledby="h-read">
+      <h2 id="h-read">Read CLAUDE.md</h2>
+      <p>This is the whole file, so you know what your AI knows.</p><div class="token-files"><span class="small" id="guide-size"></span><button type="button" class="btn" data-type="secondary" data-size="md" id="guide-copy"><svg aria-hidden="true"><use href="#icon-content_copy"/></svg><span class="lab">Copy all</span></button></div><div class="token-code"><pre class="on" id="guide" tabindex="0" aria-label="CLAUDE.md"><code><!--guide--># Sutra: rules for AI
+
+This file teaches you to design and build with Sutra, a design system for apps about food, delivery and money. Follow it whenever you make or change something people see. If the project's own instructions say something else, they win.
+
+## Which file to read for what
+
+The files are together in one folder: `sutra/` when it was downloaded, `node_modules/sutra-design-system/` when it came from npm. From npm, everything but the two `.md` files is in `dist/` inside it.
+
+| You need | Read | When |
+|---|---|---|
+| The rules, the list of components, colours and icons | This file | Always |
+| The HTML, options, events and functions of a component | `components.md` | Before you use, change or copy any component. Search for `## Name`, such as `## Bill summary`, and read only that part |
+| The name or value of a token | `tokens.css` | Before you write any colour, size, space, corner, font or time. Search for the name, such as `--su-chip-` |
+| The same tokens for a tool, such as Figma or Style Dictionary | `tokens.json` | Only when a tool asks for JSON. Shadow, layout and movement are not in it |
+| How a component is really styled or behaves | `sutra.css`, `sutra.js` | Only when the files above don't answer it. Search for `===== chip.css` |
+
+**Never guess.** If you haven't read a component's part of `components.md` in this chat, you don't know its HTML. If a token isn't in `tokens.css`, it doesn't exist. Never change any of these files: an update would undo it.
+
+## What Sutra is made of
+
+- Plain HTML, CSS and JavaScript. No framework, no build step, no other packages. It works inside React, Vue, Svelte or anything else that ends up as HTML.
+- `sutra.css` and `sutra.js` hold all 81 components, the tokens, the icons and the font.
+- The font in components is **Istok Web**. It is in the package.
+- The icons are **Hugeicons, Stroke rounded**, free and MIT: https://hugeicons.com/icons/stroke-rounded.
+- Dark only for now. Don't build a light version from it yet.
+- Corners are smoothed with `corner-shape: superellipse()`. Browsers that don't know it show normal round corners.
+
+## Set it up
+
+```html
+&lt;link rel="stylesheet" href="sutra/sutra.css"&gt;
+&lt;script src="sutra/sutra.js" defer&gt;&lt;/script&gt;
+```
+
+With npm: `import 'sutra-design-system/sutra.css'` and `import 'sutra-design-system'`, once, where the app starts.
+
+Then give the page its ground. Sutra styles only its own components, never the rest of the page:
+
+```css
+body {
+  margin: 0;
+  background: var(--su-color-surface-extra-dark);
+  color: var(--su-color-text-default);
+  font: var(--su-font-component-weight) var(--su-font-component-c16-size)/var(--su-font-component-c16-line-height) var(--su-font-component-family);
+}
+```
+
+If the page already has a `sutra.css`, it is set up. Don't add it twice.
+
+## How to work
+
+For everything you are asked to build, in this order:
+
+1. **Use a component.** Look in the list below, also under other names: a stepper is a Quantity stepper, a modal is a Dialog, a snackbar is a Toast.
+2. **Put components together.** Cards, lists, dialogs and sheets hold other components.
+3. **Build a new one** only when neither works. Say so first, then follow "Build a component".
+
+Do one component at a time, from end to end: read, build, all states, test. Don't start the next one before the last one is finished.
+
+## Do
+
+- Copy the HTML from `components.md` exactly: classes, `data-` attributes, `aria-` attributes and the order of the parts.
+- Change how a component looks with its options, then with its own tokens.
+- Use brand yellow for what is chosen, on, or the one thing to press. One primary button per screen.
+- Listen to the component's events, such as `text:change`.
+- Before a form is sent, call `element.field.check()` on fields that must be filled in. It shows the error itself, and gives back `true` when all is well. Put `novalidate` on the `&lt;form&gt;`, or the browser shows its own message first.
+- Make the whole component react to a press, not only its words or icon, on an area of at least 44px.
+- Let everything that changes move there smoothly: colour, size, position, opening and closing.
+- Write short, plain, friendly words in sentence case: "Leave your biryani behind?", not "Confirm cart abandonment".
+
+## Don't
+
+- Don't type a colour, px size, corner, shadow or time by hand. Take a token.
+- Don't draw a second version of a component Sutra already has.
+- Don't invent classes, attributes, tokens or icon names.
+- Don't override Sutra's classes with your own CSS, and never use `!important` on them.
+- Don't use blue or white for something chosen.
+- Don't put a shadow on cards, buttons, chips or fields.
+- Don't mix in other icon sets, emoji as icons, or icons you drew.
+- Don't use colour as the only sign. Add a word or an icon.
+- Don't use capitals for whole words.
+- Don't remove the focus ring.
+- Don't put a component flush against the edge of a box with `overflow: hidden`. Borders and focus rings are drawn up to 5px outside it and would be cut off. Give the box padding.
+
+## Tokens: three levels
+
+Every value has a name. There are three levels, and each one points at the one before:
+
+| Level | Answers | Example | Use it |
+|---|---|---|---|
+| 1. Primitive | What is the value? | `--su-color-neutral-800`, `--su-number-8` | Almost never. Only when nothing at level 2 fits |
+| 2. Semantic | What is it for? | `--su-color-surface-extra-bold`, `--su-space-8` | For pages and layouts, and as the source of level 3 |
+| 3. Component | Which part of which component? | `--su-chip-fill-hover` | Inside that component only |
+
+So `--su-chip-fill-hover` → `--su-color-surface-extra-bold` → `--su-color-neutral-800` → a colour. Change one level and everything after it follows.
+
+- **Names** go from the component to the part, what it is, and its state: `--su-chip-fill-hover`. The words are fill, color, border, border-width, radius, padding-x, padding-y, gap, height and size.
+- In `tokens.json` the same names have dots: `chip.fill.hover`.
+- **Choosing a colour:** decide what it is for, then find that in the lists below. Never choose by how it looks. `surface-` is for fills, `text-` for words and icons, `border-` for lines.
+- **Another brand colour:** after `sutra.css`, set these on `:root`. Check that the ink can be read on the colour, at least 4.5 to 1.
+
+```css
+:root {
+  --su-color-brand-yellow: #5CD662; /* the brand colour */
+  --su-color-brand-ink: #0D0E12;    /* words on it */
+  --su-color-brand-hover: #89E18D;  /* under the mouse, a little lighter */
+  --su-color-brand-pale: #A9E9AD;   /* where a slider starts, lighter still */
+}
+```
+
+- **One component different:** set its own tokens where it is, such as `.checkout { --su-chip-radius: var(--su-corner-radius-12); }`. A token that others point at must be changed on `:root`, because CSS works out `var()` where it is written.
+
+### Colours and what they are for
+
+&lt;!--colours--&gt;
+**`--su-color-text-…`**
+
+- `default`: Main words and values
+- `heading`: Titles
+- `sub-heading`: The name above a field
+- `body-1`: Second lines, menu items and chips
+- `body-2`: Help text, times and quiet icons
+- `muted`: Placeholders, old prices, steps not reached yet
+- `subtle`: Suggestions waiting in the search field
+- `on-surface`: On solid blue and red, and on pictures
+- `on-surface-dark`: On solid green, yellow and grey
+- `on-brand-primary`: On brand yellow
+- `brand-primary`: Icons that are on, a code to copy, someone typing
+- `error-light`: Words taken out in a diff
+- `error-primary`: Something went wrong, or can’t be undone
+- `warning-primary`: Look out: running late, nearly full
+- `info-light`: A link inside text
+- `info-primary`: Good to know
+- `info-extrabold`: The read ticks on a chat bubble
+- `success-light`: Words added in a diff
+- `success-primary`: It worked, or you saved money
+- `disabled-light`: The label and help of a disabled field
+- `disabled-primary`: Words and icons inside something disabled
+
+**`--su-color-surface-…`**
+
+- `default`: Fields, panels, menus, lists and chips
+- `subtle`: The outline button, and the caret of the OTP
+- `light`: The outline and ghost button under the mouse
+- `muted`: The knob of a switch under the mouse
+- `medium`: The dots while someone is typing
+- `semi-bold`: Small dots, and the knob of a switch that is off
+- `bold`: A sheet’s grip, empty stars, small picture boxes
+- `extra-bold`: Under the mouse. Also chat bubbles, rails and lines between rows
+- `dark`: Cards and boxed empty states
+- `extra-dark`: The page, under everything
+- `brand-primary-extralight`: Where the slider’s fill starts
+- `brand-primary-light`: Brand yellow under the mouse
+- `brand-primary`: Chosen, on, or the one thing to press
+- `brand-primary-extrabold`: Behind a quiet brand message
+- `error-light`: Dots, and bars that failed
+- `error-primary`: Loud problems and unread counts
+- `error-bold`: The error button under the mouse
+- `error-extrabold`: Behind a quiet error
+- `warning-extralight`: The egg mark
+- `warning-primary`: Loud warnings, and the away dot
+- `warning-extrabold`: Behind a quiet warning
+- `info-light`: Dots, and today in the calendar
+- `info-primary`: Loud news
+- `info-extrabold`: Behind quiet news
+- `success-light`: Dots, and the discount tag
+- `success-primary`: Done and paid. Finished progress
+- `success-bold`: The middle of the success button
+- `success-extrabold`: Behind quiet good news
+- `disabled-extralight`: The knob of a disabled slider or switch
+- `disabled-light`: Chosen, but can’t be changed
+- `disabled-primary`: Anything that can’t be used
+
+**`--su-color-border-…`**
+
+- `default`: Panels, menus, lists, chips and the search field
+- `medium`: Fields, checkboxes and switches under the mouse
+- `semi-bold`: The primary button
+- `bold`: Fields. Chips and cards under the mouse
+- `dark`: Between the parts of one panel
+- `extra-dark`: The gap between something chosen and its focus ring
+- `focus-primary`: Reached with the keyboard, or being typed in
+- `focus-bold`: The same, on brand yellow
+- `brand-primary`: Chosen
+- `brand-primary-bold`: Around a quiet brand message
+- `error-primary`: A wrong answer, 2px wide
+- `error-bold`: Around a quiet error
+- `warning-bold`: Around a quiet warning
+- `info-light`: Around a button or a calendar day reached with the keyboard
+- `info-bold`: Around quiet news
+- `success-primary`: The veg mark
+- `success-bold`: Around quiet good news
+- `disabled-primary`: Anything that can’t be used
+&lt;!--/colours--&gt;
+
+## Foundations
+
+**Size.** A control is its padding plus one line of text.
+
+| Token | Height | For |
+|---|---|---|
+| `--su-size-control-sm` | 29px | Small button, chip and icon button |
+| `--su-size-control-md` | 37px | Buttons, every field, menu items, list rows |
+| `--su-size-control-lg` | 45px | Large button, banner, toast |
+| `--su-size-touch` | 44px | The smallest area to press. When the control is smaller, make the area larger with an invisible `::before` |
+
+Icons: `--su-size-icon-16` in small controls, `--su-size-icon-20` in others, `--su-size-icon-24` in bars and sheets.
+
+**Space.** Only 2, 4, 6, 8, 12, 16, 20, 24, 32, 40 and 48, as `--su-space-8`. For page sections also 64, 80, 96, 128, 160 and 256. In between label, field and help: 6. Sides of dialogs and sheets: 20.
+
+**Corners.** The shorter side decides: up to 24px → `--su-corner-radius-4`, up to 40 → `-8`, up to 64 → `-12`, up to 80 → `-16`, larger → `-24`. Pills → `-full`.
+
+- Something you can press inside a container: inner corner = outer corner − the padding between them, never less than 4. The Button (`.btn`) is the exception: it always keeps its own corner, 8 or 12 for the large one, wherever it is.
+- Something that opens or grows keeps the corner it starts with.
+- For smooth corners, write the plain corner first, then inside `@supports (corner-shape: superellipse(2))` write twice the corner with `corner-shape: superellipse(2.13)`. Twice the corner can't be more than half the height: a 29px control stops at 14.5px with `superellipse(1.975)`.
+
+**Height above the page.** Higher is lighter.
+
+| Level | Fill | Border | Shadow |
+|---|---|---|---|
+| Page | `--su-color-surface-extra-dark` | None | None |
+| Card | `--su-color-surface-dark` | 1px `--su-color-border-dark` | None |
+| Pop-up: menu, list, toast, tooltip | `--su-color-surface-default` | 1px `--su-color-border-default` | `--su-shadow` |
+
+Dialogs and sheets darken the page behind them, so they have no shadow.
+
+**Text.** Sizes come with their line height: `--su-font-component-c16-size` and `--su-font-component-c16-line-height`.
+
+| Style | Size / line | For |
+|---|---|---|
+| `c12` | 12 / 16 | Tab bar, small badges |
+| `c14` | 14 / 18 | Help, second lines, small controls |
+| `c16` | 16 / 21 | Normal words |
+| `c20` | 20 / 26 | Titles of dialogs and sheets, prices |
+| `c28` | 28 / 36 | Large titles |
+| `--su-font-code-m13-…` | 13 / 18 | Code |
+
+Weights: `--su-font-component-weight` and `--su-font-component-weight-strong`.
+
+**Layout.** Up to 620px: 4 columns, 20px outside. 621 to 860px: 8 columns, 20px. Wider: 12 columns, 48px. Always 24px between columns, `--su-gutter`. Content is at most `--su-content`, 1040px. Media queries can't read tokens, so write 620px and 860px there.
+
+**Movement.** Each token already has a time and a curve: `transition: background var(--su-quick)`.
+
+| Token | For |
+|---|---|
+| `--su-quick` | Colour, hover, borders |
+| `--su-fade` | Coming into view and leaving |
+| `--su-expand` | Folding open, growing |
+| `--su-roll` | Numbers that change |
+| `--su-slide` | Things that travel, such as tabs |
+| `--su-enter`, `--su-exit` | Dialogs and sheets |
+| `--su-shake` | Something is wrong, once |
+| `--su-pulse`, `--su-spin`, `--su-shimmer` | Happening now, saving, loading. Add `infinite` |
+
+Always respect `prefers-reduced-motion`.
+
+## Icons
+
+They are in `sutra.js`, which puts them on the page. Use one by its name:
+
+```html
+&lt;svg aria-hidden="true"&gt;&lt;use href="#icon-check"/&gt;&lt;/svg&gt;
+```
+
+- They are lines. Give them their colour with `color`, never with `fill`.
+- Outside a component, give the `&lt;svg&gt;` a width and height from `--su-size-icon-…`.
+- A button with only an icon needs an `aria-label`.
+- These are all of them. When one is missing, take it from Hugeicons, Stroke rounded, and nowhere else.
+
+&lt;!--icons--&gt;
+`add`, `arrow_back`, `arrow_forward`, `attach`, `audio_wave`, `bank`, `bolt`, `bookmark`, `brain`, `broken_image`, `calendar`, `call`, `cash`, `chat`, `check_circle`, `check`, `chevron_left`, `chevron_right`, `close`, `cloud_off`, `content_copy`, `credit_card`, `delete`, `done_all`, `down`, `download`, `edit`, `error`, `expand_more`, `eye`, `favorite`, `file`, `flag`, `folder`, `food`, `globe`, `help`, `home`, `info`, `left`, `local_offer`, `local_shipping`, `location_on`, `lock`, `logout`, `menu`, `mic_off`, `mic`, `moon`, `more_horiz`, `my_location`, `notifications`, `person`, `play_arrow`, `receipt_long`, `remove`, `replay`, `restaurant`, `right`, `sad`, `schedule`, `search`, `send`, `settings`, `share`, `shopping_bag`, `smartphone`, `sparkles`, `star`, `stop`, `sun`, `takeout_dining`, `terminal`, `thumb_down`, `thumb_up`, `tune`, `two_wheeler`, `up`, `wallet`, `warning`, `work`
+&lt;!--/icons--&gt;
+
+## The components
+
+Read a component's part of `components.md` before you use it.
+
+&lt;!--components--&gt;
+**Actions**
+
+- **Button** `.btn`: Starts an action. Use one primary button per screen, and a quieter type for everything else.
+- **Chip** `.su-chips`: A small thing to press: a filter to choose, an extra to remove or a shortcut to use.
+- **Quantity stepper** `.su-stepper`: Starts as an Add button. Press it to choose how many.
+- **Bottom action bar** `.su-actions`: What to do next, always in reach of your thumb.
+
+**Typing**
+
+- **Text field** `.field`: Asks for words: a name, an address, a note. One line for short answers, many lines for longer ones.
+- **Phone field** `.field`: Asks for a mobile number. The country code is already there, so people type only their ten digits.
+- **OTP** `.otp`: Asks for the code sent to someone’s phone. Each digit gets its own box, and the next box is always ready.
+- **Search field** `.field`: Finds things. While it waits, it suggests what to look for, one idea at a time.
+
+**Choosing**
+
+- **Select** `.field`: Opens a list to choose from. Use it when the answers are known and there are more than a few.
+- **Date picker** `.field`: Opens a calendar to choose a day, or a first and last day. Use it for bookings, deliveries and stays.
+- **Time slot** `.field`: Shows the times people can book, all at once. Use it after a date picker, for tables, deliveries and visits.
+- **Checkbox** `.field`: Turns one thing on, or picks several from a short list. Every choice stays in view.
+- **Radio** `.field`: Picks one from a short list, with every choice in view. For more than about six, use Select.
+- **Switch** `.field`: Turns a setting on or off right away. If people have to press Save first, use a checkbox.
+- **Segmented control** `.su-segments`: Two to five short choices side by side, with one always chosen.
+- **Slider** `.field`: Pick a rough amount by dragging. For an exact number, use a text field.
+
+**Labels**
+
+- **Badge** `.su-badge`: A word or two about something, such as new or sold out. It can’t be pressed.
+- **Counter** `.su-count-on`: How many, as a small number on something. To let people choose how many, use a quantity stepper.
+- **Status** `.su-status`: How something is doing right now, in a word and a colour.
+- **Live indicator** `.su-live`: Shows that something is happening this very moment.
+
+**Messages**
+
+- **Progress** `.su-progress`: How far along something is. Seven kinds, from a bar to an order tracker.
+- **Skeleton** `.su-load`: Holds the place of something still loading, so the page doesn’t jump.
+- **Alert** `.su-alert`: A message that stays on the page, next to what it is about.
+- **Toast** `SutraToast()`: A short answer to something you just did. It comes, waits and leaves.
+- **Banner** `.su-banner`: News for everyone, across the top of the page.
+
+**Pictures**
+
+- **Avatar** `.su-avatar`: A person, as a picture, their initials or an icon.
+- **Thumbnail** `.su-thumb`: A small picture you can choose, play or remove.
+
+**Content**
+
+- **Card** `.su-card`: One dish, place or order, with a picture, a few words and something to do.
+- **List item** `.su-list`: A row with something in front, words, and something at the end. For settings, dishes and people.
+- **Accordion** `.su-acc`: Questions that open to show their answer, so a long page stays short.
+- **Rating** `.su-rate`: Give stars, or show how many something has.
+- **Empty state** `.su-empty`: What people see when there is nothing: why, and what to do next.
+
+**Food**
+
+- **Veg marker** `.su-veg`: Veg, non-veg or has egg, at a glance. The square mark people know from Indian menus.
+- **Price** `.su-price`: What it costs, and how good the deal is. Ten ways to show it.
+- **Offer tag** `.su-offer`: Tells people about a deal. A tag, a ribbon, a strip or a coupon to copy.
+- **Coupon card** `.su-coupon`: A discount to use, with its rules folded away.
+
+**Paying and delivery**
+
+- **Cart bar** `.su-cart`: What is in the cart, and the way to pay. It stays at the bottom while people shop.
+- **Bill summary** `.su-bill`: What the food costs, what is added, what comes off and what is left to pay.
+- **Payment method** `.field`: How people want to pay. One choice, and only the questions it needs.
+- **Address picker** `.su-address`: Where the food should go.
+- **Order tracker** `.su-order`: Where the food is, when it comes and who brings it.
+- **Chat** `.su-chat`: Talk to the rider, the kitchen or us. Mostly about the cat.
+
+**Finding the way**
+
+- **Tab bar** `.su-tabs`: The main places in an app, at the bottom of the screen. Three to five of them.
+- **App bar** `.su-appbar`: The top of a screen: where you are, the way back and one or two actions.
+- **Breadcrumbs** `.su-crumbs`: The way back up, one step at a time.
+- **Pagination** `.su-pages`: Moves through a long list, one page at a time.
+- **Side navigation** `.su-side`: The places in a bigger app, down the side. On phones it opens as a drawer.
+
+**On top of the page**
+
+- **Dialog** `.btn`: Stops everything to ask one question. Use it when the answer matters.
+- **Bottom sheet** `.btn`: Slides up from the bottom with more to choose or read.
+- **Side sheet** `.btn`: Slides in from the side, for a cart, news or filters.
+- **Action sheet** `.btn`: A short list of things to do with something, on a phone.
+- **Menu** `.btn`: A short list of things to do that opens beside a button.
+- **Tooltip** `.btn`: A few extra words when you point at something.
+
+**AI input**
+
+- **Prompt input** `.su-ai`: Ask the AI for anything, and bring your own files.
+- **Model selector** `.su-model`: Pick who answers: the quick one or the clever one.
+- **Suggestions** `.su-ideas`: For when the page is empty and so is your stomach.
+- **Voice input** `.su-ai`: Say it with your mouth full. It understands.
+- **Ghost text** `.field`: It finishes your sentences, like an old couple.
+- **Selection toolbar** `.su-ai`: Select some words and make them behave.
+- **Queue** `.su-queue`: Keep asking. It will get to you.
+
+**AI activity**
+
+- **Reasoning** `.su-reasoning`: What it’s thinking, out loud.
+- **Chain of thought** `.su-ai`: Every step it takes, and what it found there.
+- **Plan** `.su-ai`: What it wants to do, before it does it.
+- **Tasks** `.su-ai`: A to-do list that does itself.
+- **Tool** `.su-ai`: One tool it used, and what came out.
+- **Subagents** `.su-ai`: Many cooks. This time it helps.
+- **Confirmation** `.su-ai`: It asks before it touches your money.
+- **Image generation** `.su-picture`: Watch it paint your dinner.
+
+**AI output**
+
+- **Message** `.su-answer`: What it says, and what you can do about it.
+- **Inline citation** `.su-sources`: Says who? Says them.
+- **Sources** `.su-sources`: Everyone it asked before it answered.
+- **Confidence score** `.su-sure`: How sure it is. Sometimes it’s just hungry.
+- **Response comparison** `.su-compare`: Two answers walk into a kitchen.
+- **Diff** `.su-ai`: What it changed, and whether you like it.
+- **Checkpoint** `.su-checkpoint`: Go back to before the onions.
+
+**AI coding**
+
+- **File tree** `.su-ai`: Where it keeps the recipes.
+- **Terminal** `.su-ai`: What it types when it thinks nobody is looking.
+- **Stack trace** `.su-ai`: Who dropped the plate.
+- **Test runner** `.su-ai`: Is the rice hot? Prove it.
+
+**AI memory**
+
+- **Memory** `.su-ai`: What it knows about you. Awkward.
+- **Context** `.su-ai`: How much still fits in its head.
+&lt;!--/components--&gt;
+
+## Components and JavaScript
+
+- Components start by themselves, also when they are added to the page later. Don't start them by hand.
+- Events are CustomEvents named `component:what`. What happened is in `event.detail`:
+
+```js
+document.querySelector('#city').addEventListener('select:change', e =&gt; save(e.detail.value));
+```
+
+- Functions start with `Sutra` and are on `window`, such as `SutraToast('Added to cart')` and `SutraOpen(dialog)`. `components.md` says which component has which.
+- **In React and other frameworks:** write the same HTML in your component. Add events with `addEventListener` on a ref, inside an effect, and take them away when it leaves. A Sutra component changes its own HTML, such as `aria-expanded`, so let it keep its own state, and give it a new `key` when it must start again. Functions on `window` exist only in the browser, not on the server.
+
+## Build a component
+
+For something Sutra doesn't have, or when you build Sutra's components in another technology. Every single one goes through all of these steps.
+
+1. **Check** that it isn't in the list, also under another name. Use the name the industry uses.
+2. **Look at the closest component** in `components.md` and `sutra.css`, and do what it does.
+3. **Write down its parts** (container, icon, words, end) **and its states**: normal, hover, focus, pressed or chosen, disabled, error, loading and empty. Leave out only what can't happen.
+4. **Give it tokens** at level 3, each pointing at level 2. A component of your own gets your own prefix, such as `app-`, so it never collides with Sutra.
+5. **Write the HTML** with real elements: `button`, `a`, `input`, `label`, `dialog`. States are attributes, such as `aria-expanded`, `disabled` or `data-state`, not classes.
+6. **Write the CSS** with only its own tokens. A transition on everything that changes.
+7. **Write JavaScript** only for what HTML and CSS can't do. Send events, and let the page decide.
+8. **Test it**, with the list below.
+
+When you build one of Sutra's own components in another technology, keep its HTML, attributes, events and token names the same.
+
+### An example from start to finish
+
+A seat picker, because Sutra has none. It is a group of radio buttons, so the browser does the choosing, the arrow keys and the form.
+
+```html
+&lt;fieldset class="app-seats"&gt;
+  &lt;legend&gt;Where do you want to sit?&lt;/legend&gt;
+  &lt;div class="app-seats-list"&gt;
+    &lt;label class="app-seat"&gt;&lt;input type="radio" name="seat" value="1" checked&gt;&lt;span&gt;1&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="app-seat"&gt;&lt;input type="radio" name="seat" value="2"&gt;&lt;span&gt;2&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="app-seat"&gt;&lt;input type="radio" name="seat" value="3" disabled&gt;&lt;span&gt;3&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;
+```
+
+```css
+/* Level 3 points at level 2. No value is typed in. */
+:root {
+  --app-seat-size: var(--su-size-touch);
+  --app-seat-gap: var(--su-space-8);
+  --app-seat-radius: var(--su-corner-radius-12);
+  --app-seat-fill-default: var(--su-color-surface-default);
+  --app-seat-fill-hover: var(--su-color-surface-extra-bold);
+  --app-seat-fill-chosen: var(--su-color-surface-brand-primary);
+  --app-seat-fill-disabled: var(--su-color-surface-disabled-primary);
+  --app-seat-color-default: var(--su-color-text-default);
+  --app-seat-color-chosen: var(--su-color-text-on-brand-primary);
+  --app-seat-color-disabled: var(--su-color-text-disabled-primary);
+  --app-seat-border-default: var(--su-color-border-default);
+  --app-seat-border-hover: var(--su-color-border-bold);
+  --app-seat-border-chosen: var(--su-color-border-brand-primary);
+  --app-seat-border-disabled: var(--su-color-border-disabled-primary);
+  --app-seat-focus-color: var(--su-color-border-focus-primary);
+}
+.app-seats { margin: 0; padding: 0; border: 0; }
+.app-seats legend { padding: 0; margin-bottom: var(--app-seat-gap); color: var(--su-color-text-sub-heading); }
+.app-seats-list { display: flex; flex-wrap: wrap; gap: var(--app-seat-gap); }
+.app-seat {
+  position: relative; box-sizing: border-box; display: grid; place-items: center;
+  width: var(--app-seat-size); height: var(--app-seat-size);
+  border: var(--su-border-size-1) solid var(--app-seat-border-default); border-radius: var(--app-seat-radius);
+  background: var(--app-seat-fill-default); color: var(--app-seat-color-default); cursor: pointer;
+  transition: background var(--su-quick), color var(--su-quick), border-color var(--su-quick);
+}
+/* The real radio button covers the whole seat, so all of it can be pressed. */
+.app-seat input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.app-seat:hover { background: var(--app-seat-fill-hover); border-color: var(--app-seat-border-hover); }
+.app-seat:has(:checked) { background: var(--app-seat-fill-chosen); color: var(--app-seat-color-chosen); border-color: var(--app-seat-border-chosen); }
+.app-seat:has(:focus-visible) { outline: var(--su-border-size-2) solid var(--app-seat-focus-color); outline-offset: var(--su-space-2); }
+.app-seat:has(:disabled) { background: var(--app-seat-fill-disabled); color: var(--app-seat-color-disabled); border-color: var(--app-seat-border-disabled); cursor: not-allowed; }
+@supports (corner-shape: superellipse(2)) { .app-seat { border-radius: calc(var(--app-seat-radius) * 2); corner-shape: superellipse(2.13); } }
+@media (prefers-reduced-motion: reduce) { .app-seat { transition: none; } }
+```
+
+## Test every component
+
+Test each one by itself, in a real browser when you have one, before you say it is done. Test the ones you only put on a page too.
+
+- [ ] **States:** every state and option from step 3, and every way from one to the next. Nothing jumps.
+- [ ] **Mouse and touch:** a press anywhere on it works, also a slow one. The area is at least 44px.
+- [ ] **Keyboard:** Tab reaches it, the focus can be seen, Enter and Space press it, arrow keys move inside groups, Escape closes.
+- [ ] **Screen reader:** it has a name, a role and a state. Errors are read out.
+- [ ] **Words:** very long, very short and none. Nothing is cut off or overlaps.
+- [ ] **Widths:** 320, 390, 900 and 1440px. The page never scrolls sideways.
+- [ ] **Twice:** two on one page work apart from each other. One that is added later works too.
+- [ ] **Reduced motion:** it still works without movement.
+- [ ] **Tokens:** no typed-in colour, px, corner or time. Every `var(--su-…)` exists in `tokens.css`: a wrong name fails without a message.
+- [ ] **Icons:** every `#icon-…` is in the list above.
+- [ ] **Console:** no errors.
+
+Then say what you built, what you tested and what you couldn't test. Never say something works when you haven't tried it.<!--/guide--></code></pre></div>
+    </section>
+
+    <nav class="pager" aria-label="More steps"><a href="../getting-started/icons.html"><span>Previous</span>Icons</a></nav>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-brand"><span>Sutra</span><p>Tokens, components and guidelines in one place.</p></div>
+      <div class="foot-cols">
+        <div><span class="label">DOCUMENTATION</span><a href="../index.html">Overview</a><a href="../getting-started.html">Getting started</a><a href="../foundations.html">Foundations</a><a href="../components.html">Components</a><a href="../tokens.html">Tokens</a></div>
+        <div><span class="label">RESOURCES</span><a href="https://www.figma.com/design/51KhovSC8nCTIxJ9eM9JDR/Design-Systems" target="_blank" rel="noopener">Figma library</a><a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://hugeicons.com/icons/stroke-rounded" target="_blank" rel="noopener">Icons by Hugeicons</a></div>
+      </div>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Quantity stepper. Add it after shared.css. Minus, a number and plus. It starts at zero as one Add button, .su-stepper-add. Leave that out where there is always at least one, such as in a cart. */
+.su-stepper{--step-edge:var(--su-stepper-border-default);--step-line:var(--su-stepper-border-width);--step-ring:transparent;position:relative;display:inline-flex;align-items:center;width:112px;height:var(--su-stepper-height-md);border-radius:var(--su-stepper-radius);background:var(--su-stepper-fill-default);color:var(--su-stepper-number-color-default);font:var(--su-font-component-weight) var(--su-stepper-text-md-font-size)/var(--su-stepper-text-md-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased;overflow:clip;overflow-clip-margin:3px;transition:background .2s,color .2s}
+.su-stepper[data-size=small]{width:88px;height:var(--su-stepper-height-sm);font:var(--su-font-component-weight) var(--su-stepper-text-sm-font-size)/var(--su-stepper-text-sm-line-height) var(--su-font-component-family)}
+.su-stepper::after{content:"";position:absolute;inset:calc(var(--step-line)/-2);border:var(--step-line) solid var(--step-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-1) var(--step-ring);pointer-events:none;transition:border-color .2s,box-shadow .2s}
+.su-stepper button{flex:none;display:grid;place-items:center;width:var(--su-stepper-height-md);height:100%;margin:0;padding:0;border:0;border-radius:var(--su-stepper-radius);background:none;color:var(--su-stepper-icon-color-default);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,opacity .2s,visibility .2s}
+.su-stepper[data-size=small] button:not(.su-stepper-add){width:var(--su-stepper-height-sm)}
+.su-stepper button svg{width:var(--su-stepper-icon-size-md);height:var(--su-stepper-icon-size-md);fill:currentColor}.su-stepper[data-size=small] button svg{width:var(--su-stepper-icon-size-sm);height:var(--su-stepper-icon-size-sm)}
+.su-stepper button:is(:hover,[data-state=hover]):not([aria-disabled=true]){background:var(--su-stepper-fill-hover);color:var(--su-stepper-icon-color-hover)}
+.su-stepper button[aria-disabled=true]{color:var(--su-stepper-icon-color-limit);cursor:not-allowed}
+.su-stepper output{position:relative;flex:1;height:21px;overflow:hidden;text-align:center;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.su-stepper[data-size=small] output{height:18px}
+.su-stepper:is(:has(:focus-visible),[data-state=focused]){--step-ring:var(--su-stepper-focus-ring-color)}.su-stepper button:focus-visible{outline:none;background:var(--su-stepper-fill-hover)}
+/* At nothing it is one wide Add button. */
+.su-stepper button.su-stepper-add{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:var(--su-space-4);width:100%;background:var(--su-stepper-add-fill-default);color:var(--su-stepper-add-color);opacity:0;visibility:hidden}
+.su-stepper[data-value="0"] .su-stepper-add{opacity:1;visibility:visible;transition:background .2s,color .2s,opacity .2s}
+.su-stepper .su-stepper-add:is(:hover,:focus-visible,[data-state=hover]):not([aria-disabled=true]){background:var(--su-stepper-add-fill-hover);color:var(--su-stepper-add-color)}
+.su-stepper[data-value="0"]:has(.su-stepper-add){--step-edge:transparent}
+.su-stepper[data-disabled]{--step-edge:var(--su-stepper-border-disabled);color:var(--su-stepper-number-color-disabled)}
+.su-stepper[data-disabled] .su-stepper-add{background:var(--su-stepper-fill-disabled);color:var(--su-stepper-number-color-disabled)}.su-stepper[data-disabled][data-value="0"]:has(.su-stepper-add){--step-edge:var(--su-stepper-border-disabled)}
+@supports (corner-shape:superellipse(2)){.su-stepper,.su-stepper button{border-radius:calc(var(--su-stepper-radius)*2);corner-shape:superellipse(2.13)}.su-stepper[data-size=small],.su-stepper[data-size=small] button{border-radius:min(var(--su-stepper-radius)*2,14.5px);corner-shape:superellipse(1.975)}}

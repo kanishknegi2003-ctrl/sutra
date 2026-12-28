@@ -1,0 +1,99 @@
+/* Every field: text, phone, search, select and date picker. Sizes are from the Sutra Figma file: page "Phone field". Figma's fill is light; here it is neutral-900 with a neutral-600 stroke.
+   Padding is 8px above and below the text, so a field is 37px tall like the medium button. Figma has 6px.
+   data-state="hover" or "focused" is only for showing a state in docs. The error look follows aria-invalid on the input.
+   Without data-theme="light" on the page, the words around the field are light, for a dark page. Figma draws it on white; data-ground="dark" on any parent keeps them light in a light theme too. */
+.field{
+  --f-prefix:var(--su-phone-field-prefix-gap);
+  --field-label:var(--su-color-surface-extra-bold);--field-help:var(--su-color-text-disabled-primary);--field-wrong:var(--su-color-red-700);--field-icon:var(--su-color-surface-error-primary);--field-off:var(--su-color-text-subtle);
+  --field-fill:var(--f-fill);--field-ink:var(--f-ink);--field-edge:var(--f-edge);--field-ring:transparent;--field-line:var(--f-line);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-gap);width:var(--field-width,273px);max-width:100%;text-align:left;
+  font:var(--su-font-component-weight) var(--f-size)/var(--f-lh) var(--su-font-component-family);-webkit-font-smoothing:antialiased;
+}
+[data-ground=dark] .field,:where(:root:not([data-theme=light])) .field{--field-label:var(--f-label);--field-help:var(--f-help);--field-wrong:var(--f-wrong);--field-icon:var(--f-icon-wrong);--field-off:var(--f-label-off)}
+.field-label{width:fit-content;max-width:100%;font:var(--f-label-weight) var(--f-label-size)/var(--f-label-lh) var(--su-font-component-family);color:var(--field-label);transition:color .2s;overflow-wrap:anywhere}
+.field-box{position:relative;display:flex;align-items:start;height:var(--f-tall);border-radius:var(--field-r,var(--f-r));background:var(--field-fill);color:var(--field-ink);cursor:text;transition:background .2s,color .2s,height .3s var(--su-ease),border-radius .3s var(--su-ease)}
+/* The border sits half inside and half outside the edge, so no state changes the size. */
+.field-box::after{content:"";position:absolute;inset:calc(var(--field-line)/-2);border:var(--field-line) solid var(--field-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--f-ring-width) var(--field-ring);pointer-events:none;transition:border-color .2s,border-width .2s,inset .2s,box-shadow .2s}
+/* 100% smoothing: the curve starts at twice the radius. text-field.js sets --field-r from the smallest height of a many-line field, and it stays while the field grows. */
+@supports (corner-shape:superellipse(2)){.field-box{border-radius:calc(var(--field-r,var(--f-r))*2);corner-shape:superellipse(2.13)}}
+.field-prefix{flex:none;display:grid;place-items:center;width:36px;height:var(--f-tall);padding-left:1px;cursor:text}
+.field-input{flex:1;min-width:0;height:var(--f-tall);margin:0;padding:0 var(--f-right) 0 var(--f-prefix);border:0;border-radius:inherit;background:none;color:inherit;font:inherit;outline:none;-webkit-appearance:none;appearance:none}
+.field-input::placeholder{color:var(--f-hint);opacity:1;transition:color .2s}
+.field-input:disabled{-webkit-text-fill-color:currentColor;opacity:1}.field-input:disabled::placeholder{color:var(--f-ink-off)}
+.field-input:-webkit-autofill{-webkit-text-fill-color:var(--f-ink);transition:background-color 99999s}
+/* Text field: no prefix, and many lines when the input is a textarea. text-field.js sets --field-h as the text grows. */
+[data-text] .field-input{padding-left:var(--f-left)}[data-search] .field-input{padding-left:var(--su-space-8)}
+.field[data-many]{--f-r:var(--f-r-many)}.field[data-many] .field-box{height:var(--field-h,79px)}
+/* No corners of its own: a scrolling box cuts its text along them. */
+textarea.field-input{border-radius:0;height:var(--field-h,79px);padding:var(--f-pad) var(--f-right) var(--f-pad) var(--f-left);resize:none;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--su-color-text-disabled-primary) transparent}
+/* Icons. The left one is a picture; the right one is a button that hides and shows the text. */
+.field-icon{flex:none;width:var(--f-icon-size);height:var(--f-icon-size);margin:calc((var(--f-tall) - var(--f-icon-size))/2) calc(var(--su-space-4)*-1) 0 var(--f-left);fill:currentColor;color:var(--f-icon);pointer-events:none;transition:color .2s}
+:is(.field-eye,.field-clear){position:relative;flex:none;display:grid;place-items:center;width:33px;height:var(--f-tall);margin:0;padding:0;border:0;border-radius:var(--su-corner-radius-8);background:none;color:var(--f-icon);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+:is(.field-eye,.field-clear)::before{content:"";position:absolute;inset:-6px} /* A larger area to press. */
+:is(.field-eye,.field-clear):hover{color:var(--field-ink)}
+:is(.field-eye,.field-clear):focus-visible{outline:var(--su-border-size-2) solid var(--su-color-border-info-light);outline-offset:-5px}
+/* The line across the eye draws itself. */
+.field-eye svg{width:var(--f-icon-size);height:var(--f-icon-size);stroke-dashoffset:1;transition:stroke-dashoffset .3s var(--su-ease)}
+[data-hidden] .field-eye svg{stroke-dashoffset:0}
+[data-hidden] textarea.field-input{-webkit-text-security:disc}
+.field-input::-ms-reveal{display:none}
+.field:has(.field-input:disabled) :is(.field-icon,.field-eye){color:var(--f-icon-off);cursor:not-allowed}
+.field[data-search]:has(.field-input:disabled) :is(.field-icon,.field-rolls){color:var(--f-icon-off)}
+/* Search field. The suggestions lie where a placeholder would. The one in view is "now"; the one that just left is "gone". */
+
+/* A pill: fully round, so it needs a little more room at the ends. */
+[data-search] .field-box{border-radius:var(--su-search-field-radius);corner-shape:round}
+[data-search] .field-icon{margin-right:calc(var(--su-search-field-gap)*-1)}
+.field-label.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* Only for screen readers. */
+.field-input::-webkit-search-cancel-button,.field-input::-webkit-search-decoration{display:none}
+.field-rolls{position:absolute;left:37px;right:8px;top:0;bottom:0;margin:0;padding:0;list-style:none;overflow:hidden;color:var(--f-hint);pointer-events:none;transition:opacity .2s,color .2s}
+.field-rolls li{position:absolute;left:0;right:0;top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transform:translateY(22px)}
+.field-rolls .now{opacity:1;transform:none;transition:transform .5s var(--su-ease),opacity .35s}
+.field-rolls .gone{transform:translateY(-22px);transition:transform .5s var(--su-ease),opacity .25s}
+[data-filled] .field-rolls{opacity:0}
+.field-clear{margin-right:var(--su-space-4);border-radius:var(--su-corner-radius-full);opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .2s,visibility .2s,transform .3s var(--su-ease),color .2s}
+[data-filled] .field-clear{opacity:1;visibility:visible;transform:none}
+.field-clear svg{width:var(--f-icon-size);height:var(--f-icon-size);fill:currentColor}
+/* Help and error share one place and cross-fade. */
+.field-foot{display:grid;font-size:var(--su-font-component-c14-size);line-height:var(--su-font-component-c14-line-height)}
+.field-foot>*{grid-area:1/1;margin:0;transition:opacity .25s,visibility .25s,color .2s}
+/* The character count sits at the end of the help line. */
+.field-foot:has(.field-count){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--su-space-12)}
+.field-foot>.field-count{grid-column:2;color:var(--field-help);font-variant-numeric:tabular-nums}
+.field-foot>.field-count.full{color:var(--field-label)}.field-foot>.field-count.off{opacity:0;visibility:hidden}
+.field:has(.field-input:disabled) .field-count{color:var(--field-off)}
+.field-help{color:var(--field-help)}
+.field-error{display:flex;gap:var(--su-space-2);line-height:17px;color:var(--field-wrong);opacity:0;visibility:hidden}
+.field-error svg{flex:none;width:var(--su-size-icon-16);height:var(--su-size-icon-16);margin-top:calc((17px - 16px)/2);color:var(--field-icon)}
+
+.field:is([data-state=hover],:has(.field-box:hover)){--field-edge:var(--f-edge-hover)}
+.field:is([data-state=focused],:has(.field-input:focus)){--field-edge:var(--su-color-border-bold);--field-ring:var(--f-ring)}
+.field:has([aria-invalid=true]){--field-edge:var(--f-edge-error);--field-line:var(--f-line-error)} /* 1px in Figma. */
+.field:has([aria-invalid=true]) .field-help{opacity:0;visibility:hidden}
+.field:has([aria-invalid=true]) .field-error{opacity:1;visibility:visible}
+.field:has(.field-input:disabled){--field-fill:var(--f-fill-off);--field-ink:var(--f-ink-off);--field-edge:var(--f-edge-off);--field-label:var(--f-label-off);--field-help:var(--f-help-off)}
+.field:has(.field-input:disabled) :is(.field-box,.field-prefix,.field-input){cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.field *,.field ::after{transition:none!important}}
+@supports (corner-shape:superellipse(2)){.field-eye{border-radius:calc(var(--su-corner-radius-8)*2);corner-shape:superellipse(2.13)}}
+/* Fields that open something, such as Select and the date picker. The whole box is one button. */
+.field-pick{display:block;padding:0 var(--su-space-4) 0 var(--f-left);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.field-pick::before{content:"";position:absolute;inset:0;border-radius:inherit} /* The whole box is the button. */
+.field:has(.field-pick) .field-box{cursor:pointer}
+.field-value{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--f-hint);transition:color .2s}
+[data-filled] .field-value{color:var(--field-ink)}
+.field:has(.field-pick:disabled) .field-value{color:var(--f-ink-off)}
+.field:has(.field-pick:disabled) .field-pick{cursor:not-allowed}
+/* For components without a .field-input, such as time slots and checkboxes. */
+.field[data-disabled]{--field-label:var(--f-label-off);--field-help:var(--f-help-off)}
+/* What each kind of field gives to the rules above. A kind only names what it has of its own; the rest is the text field's. */
+.field{--f-gap:var(--su-text-field-gap);--f-tall:var(--su-text-field-height);--f-pad:var(--su-text-field-padding-y);--f-left:var(--su-text-field-padding-left);--f-right:var(--su-text-field-padding-right);--f-r:var(--su-text-field-radius);--f-size:var(--su-text-field-text-font-size);--f-lh:var(--su-text-field-text-line-height);--f-fill:var(--su-text-field-fill-default);--f-fill-off:var(--su-text-field-fill-disabled);--f-ink:var(--su-text-field-text-color-default);--f-ink-off:var(--su-text-field-text-color-disabled);--f-hint:var(--su-text-field-text-color-placeholder);--f-edge:var(--su-text-field-border-default);--f-edge-hover:var(--su-text-field-border-hover);--f-edge-error:var(--su-text-field-border-error);--f-edge-off:var(--su-text-field-border-disabled);--f-line:var(--su-text-field-border-width-default);--f-line-error:var(--su-text-field-border-width-error);--f-label:var(--su-text-field-label-color-default);--f-label-off:var(--su-text-field-label-color-disabled);--f-help:var(--su-text-field-help-color-default);--f-wrong:var(--su-text-field-help-color-error);--f-help-off:var(--su-text-field-help-color-disabled);--f-icon-size:var(--su-text-field-icon-size);--f-icon:var(--su-text-field-icon-color-default);--f-icon-wrong:var(--su-text-field-icon-color-error);--f-icon-off:var(--su-text-field-icon-color-disabled);--f-label-size:var(--su-text-field-label-font-size);--f-label-lh:var(--su-text-field-label-line-height);--f-label-weight:var(--su-text-field-label-font-weight);--f-ring:var(--su-text-field-focus-ring-color);--f-ring-width:var(--su-text-field-focus-ring-width);--f-r-many:var(--su-corner-radius-16)}
+.field:has(.field-prefix){--f-gap:var(--su-phone-field-gap);--f-tall:var(--su-phone-field-height);--f-r:var(--su-phone-field-radius);--f-size:var(--su-phone-field-text-font-size);--f-lh:var(--su-phone-field-text-line-height);--f-fill:var(--su-phone-field-fill-default);--f-fill-off:var(--su-phone-field-fill-disabled);--f-ink:var(--su-phone-field-text-color-default);--f-ink-off:var(--su-phone-field-text-color-disabled);--f-hint:var(--su-phone-field-text-color-placeholder);--f-edge:var(--su-phone-field-border-default);--f-edge-hover:var(--su-phone-field-border-hover);--f-edge-error:var(--su-phone-field-border-error);--f-edge-off:var(--su-phone-field-border-disabled);--f-line:var(--su-phone-field-border-width-default);--f-line-error:var(--su-phone-field-border-width-error);--f-label:var(--su-phone-field-label-color-default);--f-label-off:var(--su-phone-field-label-color-disabled);--f-help:var(--su-phone-field-help-color-default);--f-wrong:var(--su-phone-field-help-color-error);--f-help-off:var(--su-phone-field-help-color-disabled);--f-label-size:var(--su-phone-field-label-font-size);--f-label-lh:var(--su-phone-field-label-line-height);--f-label-weight:var(--su-phone-field-label-font-weight);--f-ring:var(--su-phone-field-focus-ring-color);--f-ring-width:var(--su-phone-field-focus-ring-width)}
+:is(.field[data-search],[data-search] .field){--f-tall:var(--su-search-field-height);--f-left:var(--su-search-field-padding-left);--f-r:var(--su-search-field-radius);--f-size:var(--su-search-field-text-font-size);--f-lh:var(--su-search-field-text-line-height);--f-fill:var(--su-search-field-fill-default);--f-fill-off:var(--su-search-field-fill-disabled);--f-ink:var(--su-search-field-text-color-default);--f-ink-off:var(--su-search-field-text-color-disabled);--f-hint:var(--su-search-field-text-color-suggestion);--f-edge:var(--su-search-field-border-default);--f-edge-hover:var(--su-search-field-border-hover);--f-edge-off:var(--su-search-field-border-disabled);--f-line:var(--su-search-field-border-width);--f-icon-size:var(--su-search-field-icon-size);--f-icon:var(--su-search-field-icon-color-default);--f-icon-off:var(--su-search-field-icon-color-disabled);--f-ring:var(--su-search-field-focus-ring-color);--f-ring-width:var(--su-search-field-focus-ring-width)}
+.field:has(.field-pick,.field-arrow):not([data-date]){--f-gap:var(--su-select-gap);--f-tall:var(--su-select-height);--f-r:var(--su-select-radius);--f-size:var(--su-select-text-font-size);--f-lh:var(--su-select-text-line-height);--f-fill:var(--su-select-fill-default);--f-fill-off:var(--su-select-fill-disabled);--f-ink:var(--su-select-text-color-default);--f-ink-off:var(--su-select-text-color-disabled);--f-hint:var(--su-select-text-color-placeholder);--f-edge:var(--su-select-border-default);--f-edge-hover:var(--su-select-border-hover);--f-edge-error:var(--su-select-border-error);--f-edge-off:var(--su-select-border-disabled);--f-line:var(--su-select-border-width-default);--f-line-error:var(--su-select-border-width-error);--f-label:var(--su-select-label-color-default);--f-label-off:var(--su-select-label-color-disabled);--f-help:var(--su-select-help-color-default);--f-wrong:var(--su-select-help-color-error);--f-help-off:var(--su-select-help-color-disabled);--f-icon-size:var(--su-select-icon-size);--f-ring:var(--su-select-focus-ring-color);--f-ring-width:var(--su-select-focus-ring-width);--f-arrow:var(--su-select-arrow-color-default);--f-arrow-off:var(--su-select-arrow-color-disabled)}
+.field[data-date]{--f-tall:var(--su-date-picker-height);--f-r:var(--su-date-picker-radius);--f-size:var(--su-date-picker-text-font-size);--f-lh:var(--su-date-picker-text-line-height);--f-fill:var(--su-date-picker-fill-default);--f-fill-off:var(--su-date-picker-fill-disabled);--f-ink:var(--su-date-picker-text-color-default);--f-ink-off:var(--su-date-picker-text-color-disabled);--f-hint:var(--su-date-picker-text-color-placeholder);--f-edge:var(--su-date-picker-border-default);--f-edge-hover:var(--su-date-picker-border-hover);--f-edge-error:var(--su-date-picker-border-error);--f-edge-off:var(--su-date-picker-border-disabled);--f-line:var(--su-date-picker-border-width-default);--f-line-error:var(--su-date-picker-border-width-error);--f-label:var(--su-date-picker-label-color-default);--f-label-off:var(--su-date-picker-label-color-disabled);--f-wrong:var(--su-date-picker-help-color-error);--f-help-off:var(--su-date-picker-help-color-disabled);--f-icon-size:var(--su-date-picker-icon-size);--f-ring:var(--su-date-picker-focus-ring-color);--f-ring-width:var(--su-date-picker-focus-ring-width)}
+.field:has(.slots){--f-tall:var(--su-time-slot-height);--f-size:var(--su-time-slot-text-font-size);--f-lh:var(--su-time-slot-text-line-height);--f-wrong:var(--su-time-slot-help-color-error);--f-help-off:var(--su-time-slot-help-color-disabled)}
+.field[data-ticks]{--f-size:var(--su-checkbox-text-font-size);--f-lh:var(--su-checkbox-text-line-height);--f-label:var(--su-checkbox-text-color-default);--f-label-off:var(--su-checkbox-text-color-disabled);--f-help:var(--su-checkbox-help-color-default);--f-wrong:var(--su-checkbox-help-color-error);--f-help-off:var(--su-checkbox-help-color-disabled);--f-ring:var(--su-checkbox-focus-ring-color)}
+.field[data-radios]{--f-size:var(--su-radio-text-font-size);--f-lh:var(--su-radio-text-line-height);--f-label:var(--su-radio-text-color-default);--f-label-off:var(--su-radio-text-color-disabled);--f-help:var(--su-radio-help-color-default);--f-wrong:var(--su-radio-help-color-error);--f-help-off:var(--su-radio-help-color-disabled);--f-ring:var(--su-radio-focus-ring-color)}
+.field[data-flips]{--f-size:var(--su-switch-text-font-size);--f-lh:var(--su-switch-text-line-height);--f-label:var(--su-switch-text-color-default);--f-label-off:var(--su-switch-text-color-disabled);--f-help:var(--su-switch-help-color-default);--f-wrong:var(--su-switch-help-color-error);--f-help-off:var(--su-switch-help-color-disabled);--f-ring:var(--su-switch-focus-ring-color)}
+.field[data-slide]{--f-gap:var(--su-slider-gap);--f-label:var(--su-slider-label-color-default);--f-label-off:var(--su-slider-label-color-disabled);--f-help:var(--su-slider-help-color-default);--f-wrong:var(--su-slider-help-color-error);--f-help-off:var(--su-slider-help-color-disabled);--f-ring:var(--su-slider-focus-ring-color);--f-ring-width:var(--su-slider-focus-ring-width)}
+.field.su-ghost{--f-tall:var(--su-ghost-text-height);--f-r:var(--su-ghost-text-radius);--f-size:var(--su-ghost-text-text-font-size);--f-lh:var(--su-ghost-text-text-line-height);--f-fill:var(--su-ghost-text-fill-default);--f-fill-off:var(--su-ghost-text-fill-disabled);--f-ink:var(--su-ghost-text-text-color-default);--f-ink-off:var(--su-ghost-text-text-color-disabled);--f-edge:var(--su-ghost-text-border-default);--f-edge-off:var(--su-ghost-text-border-disabled);--f-label-off:var(--su-ghost-text-label-color-disabled);--f-help-off:var(--su-ghost-text-help-color-disabled);--f-ring:var(--su-ghost-text-focus-ring-color);--f-ring-width:var(--su-ghost-text-focus-ring-width)}

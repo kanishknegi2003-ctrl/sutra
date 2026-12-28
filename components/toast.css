@@ -1,0 +1,14 @@
+/* Toast. Add it after shared.css and button.css. A short message that comes, waits and leaves by itself. toast.js makes them. */
+.su-toasts{position:fixed;z-index:60;left:16px;right:16px;bottom:var(--su-toast-offset);display:flex;flex-direction:column;align-items:center;gap:var(--su-toast-gap);pointer-events:none}
+.su-toasts[data-place=top]{top:var(--su-toast-offset);bottom:auto;flex-direction:column-reverse}
+.su-toast{position:relative;display:flex;align-items:center;gap:var(--su-toast-gap);max-width:min(420px,100%);min-height:var(--su-toast-min-height);padding:var(--su-toast-padding);background:var(--su-toast-fill);color:var(--su-toast-color-default);font:var(--su-font-component-weight) var(--su-toast-text-font-size)/var(--su-toast-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased;pointer-events:auto;filter:drop-shadow(var(--su-shadow))}
+.su-toast::after{content:"";position:absolute;inset:-.5px;border:var(--su-toast-border-width) solid var(--su-toast-border);border-radius:inherit;corner-shape:inherit;pointer-events:none}
+.su-toast>.su-icon{align-self:start;margin:calc((var(--su-size-control-sm) - var(--su-size-icon-20))/2) 0 calc((var(--su-size-control-sm) - var(--su-size-icon-20))/2) var(--su-space-4);color:var(--tone);transition:color .25s}
+.su-toast-text{flex:1;min-width:0;padding:var(--su-space-4) var(--su-space-4) var(--su-space-4) 0;overflow-wrap:anywhere}
+.su-toast-text small{display:block;font:var(--su-font-component-weight) var(--su-toast-second-line-font-size)/var(--su-toast-second-line-line-height) var(--su-font-component-family);color:var(--su-toast-color-second-line)}
+.su-toast .btn{max-width:45%}
+/* In the corner of the toast the close button follows its corner. A Button keeps its own. */
+.su-toast .su-x{--su-in:max(var(--su-corner-radius-4),var(--r,var(--su-corner-radius-12)) - var(--su-toast-padding))}
+.su-toast .btn,.su-toast .su-x{position:relative;z-index:1}
+/* Its own colours for each tone. */
+.su-toast[data-tone=brand]{--tone:var(--su-toast-icon-color-brand)}.su-toast[data-tone=info]{--tone:var(--su-toast-icon-color-info)}.su-toast[data-tone=success]{--tone:var(--su-toast-icon-color-success)}.su-toast[data-tone=warning]{--tone:var(--su-toast-icon-color-warning)}.su-toast[data-tone=error]{--tone:var(--su-toast-icon-color-error)}.su-toast[data-tone=neutral]{--tone:var(--su-toast-icon-color-neutral)}

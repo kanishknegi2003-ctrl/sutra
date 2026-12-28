@@ -1,0 +1,122 @@
+/* Component pages: the parts around the component, not the component itself. */
+.hero-btn{display:grid;place-items:center}
+.doc h2{margin-bottom:24px}
+.play{margin:16px 0 24px}
+/* Reset ends where the controls below it end. */
+.try-top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:360px;margin-bottom:24px}.try-top h2{margin:0}
+@media (max-width:980px){.try-top{max-width:none}}
+/* Control panel on the left, preview on the right. */
+.with-panel{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+/* Every control in it is one of our own components: Select, Segmented control, Slider, Switch and Text field. */
+.panel{display:grid;gap:20px;align-content:start;--field-width:100%}.panel .flips{padding:0}
+/* The example text fades out as soon as the box is clicked. */
+.panel .field-input::placeholder{transition:opacity .2s,color .2s}.panel .field-input:focus::placeholder{opacity:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:980px){.with-panel{grid-template-columns:minmax(0,1fr)}.with-panel .stage{order:-1}}
+@media (max-width:480px){.panel .su-segment{padding:0 var(--su-space-4)}}@media (max-width:360px){.panel .su-segments{font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family)}}
+.board .btn{max-width:calc(100% - 32px);transition:padding .35s var(--ease),gap .35s var(--ease),border-radius .35s var(--ease),--btn-low .25s,--btn-mid .25s,--btn-top .25s,color .25s}
+.board .lab{overflow:hidden;text-overflow:ellipsis}
+/* Icons open and close instead of appearing. The negative margin removes the gap with them. */
+.board .btn svg{transition:width .35s var(--ease),margin .35s var(--ease),opacity .25s}
+.board .btn svg.off{width:0;opacity:0;margin-right:calc(var(--btn-gap)*-1)}
+.board .btn .lab~svg.off{margin:0 0 0 calc(var(--btn-gap)*-1)}
+.code{position:relative;display:block;width:100%;margin-top:24px;padding:22px 24px;text-align:left;background:#000;border-radius:var(--r-demo);corner-shape:squircle;box-shadow:inset 0 0 0 1px #2C2F39;transition:box-shadow .2s}
+.code:hover{box-shadow:inset 0 0 0 1px #50606F}
+.doc .code code{display:block;padding-right:110px;font-size:13px;line-height:1.7;color:#ECEDF0;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy-note{position:absolute;right:24px;top:24px;font-size:13px;color:#999;transition:color .2s}.code:hover .copy-note{color:#fff}
+.small a{text-decoration:underline;text-underline-offset:2px}.small{margin-top:12px;font-size:14px;line-height:1.5;color:var(--desc)}
+.matrix{display:grid;grid-template-columns:120px repeat(3,max-content);gap:24px 40px;align-items:center;justify-items:start;color:var(--strong);font-size:14px;overflow-x:auto;padding:4px}
+.matrix>span{color:var(--muted)}
+@media (max-width:980px){.matrix{grid-template-columns:72px repeat(3,max-content);gap:20px 24px}}
+@media (max-width:620px){.play .stage{min-height:220px}.matrix{grid-template-columns:repeat(3,max-content);gap:12px 10px}.matrix>span{grid-column:1/-1;margin-top:12px}.matrix .head{display:none}
+  .doc .code code{padding:0}.copy-note{position:static;display:block;margin-top:12px}}
+@media (max-width:480px){.matrix{grid-template-columns:repeat(2,max-content);padding:4px 2px;gap:12px 6px}}
+@media (max-width:340px){.with-panel .pair{grid-template-columns:1fr}.matrix{grid-template-columns:max-content}}
+/* Colours named in the breakdown. */
+.tint{white-space:nowrap}.tint i{display:inline-block;width:16px;height:16px;margin-right:6px;border-radius:4px;vertical-align:-3px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--strong) 22%,transparent)}
+/* Text field: icons open and close in the preview instead of appearing. */
+.live .field-icon{transition:width .35s var(--ease),margin .35s var(--ease),opacity .25s,color .2s}.live .field-icon.off{width:0;margin-left:0;margin-right:0;opacity:0}
+.live .field-eye{transition:width .35s var(--ease),opacity .25s,visibility .35s,color .2s}.live .field-eye.off{width:0;opacity:0;visibility:hidden}
+/* Phone field and OTP */
+.live{width:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:0 16px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:40px 32px}
+.states>div>span:first-child{display:block;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.keys{display:grid;gap:0;margin:0;font-size:14px;line-height:1.5}
+.keys div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.keys dt{color:var(--strong);font-weight:500}.keys dd{margin:0;color:var(--desc)}
+/* Long colour names fit on the smallest phones. */
+@media (max-width:360px){.keys .tint{font-size:13px;letter-spacing:-.02em}.keys .tint code{font-size:12px}.keys .tint i{margin-right:4px}}
+@media (max-width:620px){.keys div{grid-template-columns:minmax(0,1fr)}.play .stage:has(.live){min-height:260px}.stage .live+.note{position:static;padding:0 16px 24px}.stage:has(.live+.note){padding-top:24px;gap:20px}}
+:root:not([data-theme=light]) [data-ground=page] .field:not([data-disabled],:has(.field-input:disabled)){--field-label:#ECEFF3;--field-help:#B3BFCC;--field-wrong:#EA5F53;--field-icon:#EA5F53;--field-off:#7289A1}
+/* Select: the list may reach past the preview. The two examples keep room for theirs. */
+.stage:has(.field-list,.date-pop){overflow:visible}
+.held{padding-bottom:180px}.held.tall{padding-bottom:360px}
+/* The dot beside each choice. On Button it is a tiny button; on the fields it is a tiny field in that state. */
+.dot,.dot.btn{position:relative;flex:none;display:block;box-sizing:border-box;width:16px;height:16px;min-height:0;padding:0;border-radius:50%;corner-shape:round;pointer-events:none}
+.pick-dots{position:relative;flex:none;width:16px;height:16px;margin:10.5px 0 0 8px;pointer-events:none}
+.pick-dots .dot{position:absolute;inset:0;opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s var(--ease),--btn-low .2s,--btn-mid .2s,--btn-top .2s}
+.pick-dots .dot.on{opacity:1;transform:none}
+.dot.btn:is([data-type=outline],[data-type=ghost]):not([data-state=hover]){--btn-low:transparent;--btn-mid:transparent;--btn-top:transparent}
+.dot.btn[data-type=outline]:not([data-state=focused]){--btn-edge:#7289A1}
+.dot.btn[data-type=ghost]:not([data-state]){--btn-line:1.5px;--btn-edge:#7289A1}.dot.btn[data-type=ghost]:not([data-state])::after{border-style:dashed}
+.dot.btn::after{inset:0} /* The ring sits inside the dot, so it can't land off centre. */
+.dot.btn[data-type=disabled]{--btn-low:#7289A1;--btn-mid:#7289A1;--btn-top:#7289A1}
+li>.dot[data-type=disabled],.pick-dots .dot.on[data-type=disabled],li>.dot[data-dot=disabled],.pick-dots .dot.on[data-dot=disabled]{opacity:.4}
+.dot[data-dot]{box-shadow:inset 0 0 0 1.5px var(--ring,#7289A1)}
+.dot[data-dot=hover]{--ring:var(--strong)}
+.dot:is([data-dot=focused],[data-dot=open]){box-shadow:inset 0 0 0 2.5px #4876EA}
+.dot[data-dot=error]{box-shadow:inset 0 0 0 2.5px #D93526}
+/* The middle is part of the same shape as the ring, so the two always share one centre. */
+.dot:is([data-dot=filled],[data-dot=complete]){background:radial-gradient(circle at center,var(--strong) 3.75px,transparent 4.25px)}
+.dot[data-dot=typing]{background:radial-gradient(circle at 100% 50%,var(--strong) 3.75px,transparent 4.25px) 0 0/50% 100% no-repeat}
+.dot[data-dot=loading]{border:2px solid #7289A1;border-top-color:transparent;box-shadow:none}
+.dot[data-dot=chosen]{background:#F2A541;box-shadow:none}
+/* The radius rule on the rest of the page: 24px for the big boxes, 8px for the side menu, 4px for swatches. */
+.stage,.code,.pager a,.hero-btn{border-radius:24px}.skip{border-radius:12px}
+@supports (corner-shape:superellipse(2)){
+  .stage,.code,.pager a,.hero-btn{border-radius:48px;corner-shape:superellipse(2.13)}
+  .group>a,.side-foot a,.theme{border-radius:16px;corner-shape:superellipse(2.13)}
+  .skip{border-radius:24px;corner-shape:superellipse(2.13)}
+  .tint i{border-radius:8px;corner-shape:superellipse(2.13)}
+}
+.stage:has(.slots,.ticks,.radios,.flips){padding-block:32px}
+/* Dots for the newer components. */
+.dot[data-dot=done],.dot[data-dot=around]{background:#33CC3B;box-shadow:none}.dot[data-dot=live],.dot[data-dot=busy]{background:#EA5F53;box-shadow:none}.dot:is([data-dot=waiting],[data-dot=away]){background:#CDA70E;box-shadow:none}.dot[data-dot=over]{background:#7289A1;box-shadow:none}.dot[data-dot=failed]{box-shadow:inset 0 0 0 2.5px #D93526}.dot[data-dot=none]{opacity:.5}
+/* What sits straight on the page needs darker words in light mode. */
+:root{--su-ground:#0E1319} /* The dotted panel: what a component sits on, for the rings and folds it cuts out. */
+:root[data-theme=light] [data-ground=page]{--su-ink:#1D242B;--su-note:#52667A;--su-ground:#fff;--su-rail:#CED6DE;--su-rail-ink:#52667A;--su-bone:#D8E0E8;--su-shine:#F6F7F9}
+:root:not([data-theme=light]) [data-ground=page]{--su-ground:var(--ground)}
+.live>*{max-width:100%}.live>:is(.su-progress,.su-steps,.su-track,.field[data-slide]){max-width:360px}.live>.su-load{max-width:300px}.live>.su-alert{max-width:420px}
+.in-row{display:flex;flex-wrap:wrap;gap:6px}.live :is(.su-chips,.in-row){justify-content:center}
+.live:has(.su-banner),.states>div:has(.su-banner){container-type:inline-size}.stage:has(.su-banner[data-edge]) .live{padding:0;align-self:start}
+.toast-try{display:grid;justify-items:center;gap:32px;width:100%}.toast-try>div{display:grid;justify-items:center;width:100%}
+.stage:has(.su-track,.su-chips,.in-row,.su-load,.su-thumb,.toast-try){padding-block:32px}
+.hero-btn .su-toast{filter:none}.hero-btn>*{min-width:0}
+.states:has(.su-banner,.su-alert,.su-toast,.su-track){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.pair:has(>:only-child){grid-template-columns:1fr}.hero-btn{--su-ground:#000}
+/* Status colours that sit straight on a light page are a few steps darker, so the pale ones can be seen. */
+:root[data-theme=light] [data-ground=page] .su-status:not([data-boxed]){--tone:#52667A}
+:root[data-theme=light] [data-ground=page] .su-status:not([data-boxed])[data-tone=brand]{--tone:#CB5810}:root[data-theme=light] [data-ground=page] .su-status:not([data-boxed])[data-tone=info]{--tone:#2056DF}:root[data-theme=light] [data-ground=page] .su-status:not([data-boxed])[data-tone=success]{--tone:#25932A}:root[data-theme=light] [data-ground=page] .su-status:not([data-boxed])[data-tone=warning]{--tone:#B38D05}:root[data-theme=light] [data-ground=page] .su-status:not([data-boxed])[data-tone=error]{--tone:#D93526}
+:root[data-theme=light] [data-ground=page]{--su-good:#25932A;--su-brand:#AF4808;--su-bad:#C32B1D;--su-crumb-hover:#D8E0E8;--su-page-hover:#D8E0E8;--su-page-off:#91A3B5}
+.states:has(.su-panel,.su-cart,.su-bill,.su-tabs,.su-appbar,.su-pages,.su-crumbs){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.states .su-appbar{position:static}
+.live>.su-bill{max-width:400px}.stage:has(.phone,.side-try,.su-bill){padding-block:32px}
+/* List item, card, accordion, rating and empty state. */
+.live>:is(.su-list,.su-acc,.su-empty,.su-rating-all){max-width:400px}.live>.su-card{max-width:320px}.live>.su-card[data-way=side]{max-width:400px}
+.stage:has(.su-list,.su-card,.su-acc,.su-empty){padding-block:32px}
+.states:has(.su-list,.su-acc,.su-card,.su-empty){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.states .su-card{max-width:360px}
+.states .su-rate{justify-self:start}.board :is(.su-empty,.su-card) .btn{max-width:100%}
+/* The AI components. */
+.live>:is(.su-ai,.su-queue,.su-answer,.su-reasoning,.su-sources,.su-sure,.su-ideas,.su-picture){max-width:400px}.live>.su-compare{max-width:560px}.stage:has(.su-ai,.su-queue,.su-answer,.su-reasoning,.su-sources,.su-sure,.su-compare,.su-ideas,.su-picture,.su-checkpoint){padding-block:32px}
+.states:has(.su-ai,.su-queue,.su-answer,.su-reasoning,.su-sources,.su-sure,.su-compare,.su-ideas,.su-picture,.su-checkpoint,.su-model-list){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.states :is(.su-source-pop,.su-rewrite,.su-model-list){max-width:100%}
+.live>div:has(>.su-checkpoint){width:100%;max-width:400px}
+/* Chat. */
+.live>.su-chat{--su-chat-height:520px;max-width:400px}.stage:has(.su-chat){padding-block:32px}
+.states:has(.su-chat){grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+/* Order tracker, coupon card, payment method, address picker and bottom action bar. */
+.live>:is(.su-order,.su-coupon,.su-pay,.su-address){max-width:400px}.stage:has(.su-order,.su-coupon,.su-pay,.su-address){padding-block:32px}
+.states:has(.su-order,.su-coupon,.su-pay,.su-address,.su-actions){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.states .su-actions{position:static}
+.phone>.su-actions{position:absolute;left:0;right:0}.board .su-actions .btn{max-width:100%}
+.su-ask{width:100%;max-width:400px}.states .su-ask{min-width:0}
+.board .su-model>.btn{max-width:100%}
+.live>.su-picture{max-width:280px}

@@ -1,0 +1,9 @@
+/* Ghost text. Add it after field.css and ai.css. The AI finishes your sentence in grey. Tab, the right arrow or a press on "Tab" takes it.
+   It builds on the text field, so the label, the help and the error stay the same. */
+.su-ghost .field-box{overflow:hidden}
+.su-ghost-rest{position:absolute;inset:0 var(--su-space-48) 0 var(--su-space-8);display:block;overflow:hidden;line-height:var(--su-ghost-text-height);white-space:pre;text-overflow:ellipsis;color:var(--su-ghost-text-text-color-ghost);pointer-events:none;opacity:0;transition:opacity .25s}
+.su-ghost-rest i{font-style:normal;color:transparent}
+.su-ghost[data-ghost] .su-ghost-rest{opacity:1}
+.su-ghost-key{position:absolute;right:8px;top:8px;height:21px;margin:0;padding:0 var(--su-ghost-text-key-padding-x);border:var(--su-border-size-1) solid var(--su-ghost-text-key-border-default);border-radius:var(--su-ghost-text-key-radius);background:var(--su-ghost-text-key-fill);color:var(--su-ghost-text-key-color-default);font:var(--su-font-component-weight) var(--su-ghost-text-key-font-size)/var(--su-ghost-text-key-line-height) var(--su-font-component-family);cursor:pointer;opacity:0;visibility:hidden;transform:translateX(4px);-webkit-tap-highlight-color:transparent;transition:opacity .2s,visibility .2s,transform .3s var(--su-ease),color .2s,border-color .2s}
+.su-ghost-key::before{content:"";position:absolute;inset:-12px -8px}.su-ghost-key:hover{color:var(--su-ghost-text-key-color-hover);border-color:var(--su-ghost-text-key-border-hover)}
+.su-ghost[data-ghost] .su-ghost-key{opacity:1;visibility:visible;transform:none}

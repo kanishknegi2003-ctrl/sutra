@@ -1,0 +1,13 @@
+/* Queue. Add it after ai.css. What you asked while the AI was still busy. The first one goes next. You can bring one to the front or take it out.
+   It has no fill and no border, so it sits quietly above the prompt input. */
+.su-queue{width:100%;color:var(--su-ink,var(--su-queue-text-color));font:var(--su-font-component-weight) var(--su-queue-text-font-size)/var(--su-queue-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-queue-top{display:flex;align-items:baseline;gap:var(--su-space-6)}.su-queue small{font:var(--su-font-component-weight) var(--su-queue-count-font-size)/var(--su-queue-count-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-queue-count-color))}
+.su-queue ol{display:grid;margin:var(--su-space-4) 0 0;padding:0;list-style:none}
+.su-queue li{display:flex;align-items:center;gap:var(--su-queue-gap);margin:0;padding:var(--su-space-2) 0}
+.su-queue li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-queue li>i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--su-queue-dot-fill-default);transition:background .3s}.su-queue li:first-child>i{background:var(--su-queue-dot-fill-next)}
+.su-queue li .su-x{color:var(--su-note,var(--su-queue-icon-color-default));transition:background .2s,color .2s,opacity .25s,visibility .25s}.su-queue li .su-x:hover{color:var(--su-ink,var(--su-queue-icon-color-hover))}.su-queue li .su-x+.su-x{margin-left:calc(var(--su-space-4)*-1)}
+.su-queue li .su-x svg{width:var(--su-queue-icon-size);height:var(--su-queue-icon-size)}
+/* As tall as the row, so a press never lands on the row above or below. */
+.su-queue li .su-x::before{inset:-2px}
+.su-queue li:first-child [data-first]{opacity:0;visibility:hidden}

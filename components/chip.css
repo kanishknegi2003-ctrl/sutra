@@ -1,0 +1,24 @@
+/* Chip. Add it after shared.css. A choice is a label with a checkbox inside. One that can be removed, or that does something, is a button. */
+.su-chips{display:flex;flex-wrap:wrap;gap:var(--su-chip-gap-between)}
+.su-chip{--chip-edge:var(--su-chip-border-default);--chip-line:var(--su-chip-border-width);--chip-ring:transparent;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--su-chip-gap-inside);height:var(--su-chip-height-md);max-width:100%;margin:0;padding:0 var(--su-chip-padding-x-md);border:0;border-radius:var(--su-chip-radius);background:var(--su-chip-fill-default);color:var(--su-chip-color-default);font:var(--su-font-component-weight) var(--su-chip-text-md-font-size)/var(--su-chip-text-md-line-height) var(--su-font-component-family);white-space:nowrap;-webkit-font-smoothing:antialiased;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-chip::after{content:"";position:absolute;inset:calc(var(--chip-line)/-2);border:var(--chip-line) solid var(--chip-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-1) var(--chip-ring);pointer-events:none;transition:border-color .2s,box-shadow .2s}
+.su-chip[data-size=small]{height:var(--su-chip-height-sm);padding:0 var(--su-chip-padding-x-sm);font:var(--su-font-component-weight) var(--su-chip-text-sm-font-size)/var(--su-chip-text-sm-line-height) var(--su-font-component-family)}
+.su-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.su-chip>span{overflow:hidden;text-overflow:ellipsis}
+.su-chip svg{flex:none;width:var(--su-chip-icon-size-md);height:var(--su-chip-icon-size-md);fill:currentColor}
+.su-chip[data-size=small] svg:not(.su-chip-tick){width:var(--su-chip-icon-size-sm);height:var(--su-chip-icon-size-sm)}
+.su-chip small{font:var(--su-font-component-weight) var(--su-chip-text-sm-font-size)/var(--su-chip-text-sm-line-height) var(--su-font-component-family);color:var(--su-chip-count-color);transition:color .2s}
+/* The tick opens its own space, so the words slide over instead of jumping. */
+.su-chip .su-chip-tick{width:0;margin-right:calc(var(--su-chip-gap-inside)*-1);opacity:0;transition:width .3s var(--su-ease),margin .3s var(--su-ease),opacity .2s}
+.su-chip :checked~.su-chip-tick{width:var(--su-size-20);margin-right:0;opacity:1}
+.su-chip[data-size=small] :checked~.su-chip-tick{width:16px}
+.su-chip:is(:hover,[data-state=hover]){--chip-edge:var(--su-chip-border-hover);background:var(--su-chip-fill-hover);color:var(--su-chip-color-hover)}
+.su-chip:has(:checked){--chip-edge:var(--su-chip-border-chosen);background:var(--su-chip-fill-chosen);color:var(--su-chip-color-chosen)}
+.su-chip:has(:checked) small{color:inherit}
+.su-chip:is(:focus-visible,:has(:focus-visible),[data-state=focused]){--chip-edge:var(--su-chip-border-focus);--chip-ring:var(--su-chip-focus-ring-color);outline:none}
+.su-chip:has(:checked):has(:focus-visible){--chip-edge:var(--su-color-border-extra-dark)}
+.su-chip:is(:disabled,:has(:disabled)){--chip-edge:var(--su-chip-border-disabled);background:var(--su-chip-fill-disabled);color:var(--su-chip-color-disabled);cursor:not-allowed}
+.su-chip:is(:disabled,:has(:disabled)) small{color:inherit}
+.su-chip:has(:disabled:checked){background:var(--su-chip-fill-disabled-chosen);color:var(--su-chip-color-disabled-chosen)}
+@supports (corner-shape:superellipse(2)){.su-chip{border-radius:calc(var(--su-chip-radius)*2);corner-shape:superellipse(2.13)}.su-chip[data-size=small]{border-radius:min(var(--su-chip-radius)*2,14.5px);corner-shape:superellipse(1.975)}}

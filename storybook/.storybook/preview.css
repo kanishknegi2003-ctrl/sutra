@@ -1,0 +1,11 @@
+/* The ground under every story. The components bring their own styles; docs.css places them as the website does. */
+:root{color-scheme:dark;--ease:cubic-bezier(.3,.9,.3,1);--ground:#0E1319;--strong:#fff;--accent-text:#F2A541}
+.story *,.story,.su-over,.su-over *{box-sizing:border-box}
+body.sb-show-main{margin:0;background:var(--su-color-surface-extra-dark)}
+.story{--su-ground:var(--su-color-surface-extra-dark);padding:40px 16px;background:var(--su-color-surface-extra-dark);font-family:'Space Grotesk',system-ui,sans-serif;color:#ECEDF0}
+#storybook-root .story{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh}
+.story>.live{padding:0}
+/* An example gets the width it has on its page. */
+.story>.states{grid-template-columns:minmax(0,400px);justify-content:center}
+.story:has([data-open] .field-list){padding-bottom:240px}.story:has([data-open] .date-pop){padding-bottom:400px}
+.sbdocs .docs-story{background:var(--su-color-surface-extra-dark)}

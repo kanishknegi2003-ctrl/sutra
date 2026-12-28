@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens | Sutra</title>
+<meta name="description" content="The colours, numbers and fonts Sutra is made of, ready to copy into your code.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Tokens | Sutra"><meta property="og:description" content="The colours, numbers and fonts Sutra is made of, ready to copy into your code."><meta property="og:url" content="https://sutra-design-system.vercel.app/tokens.html"><meta property="og:image" content="https://sutra-design-system.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=a4341d94">
+<link rel="stylesheet" href="styles.css?v=7c222d09">
+<link rel="stylesheet" href="foundations.css?v=bf22ac88">
+<link rel="stylesheet" href="tokens/primitive.css?v=a41b1ff2">
+<link rel="stylesheet" href="tokens/semantic.css?v=01849f0d">
+<link rel="stylesheet" href="tokens/component.css?v=dcf6efdd">
+<link rel="stylesheet" href="components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="components/field.css?v=f45f190b">
+<link rel="stylesheet" href="components/button.css?v=981036cb">
+<link rel="stylesheet" href="components/overlay.css?v=d6d0970f">
+<link rel="stylesheet" href="components/shared.css?v=28c81d83">
+<link rel="stylesheet" href="components/segmented.css?v=a800b731">
+<link rel="stylesheet" href="components/accordion.css?v=8c258fef">
+<link rel="stylesheet" href="components/counter.css?v=1a2c656d">
+<link rel="stylesheet" href="tokens/page.css?v=e560cae9">
+<script src="script.js?v=913ac1f5" defer blocking="render"></script>
+<script src="foundations.js?v=66e8e2de" defer></script>
+<script src="components/shared.js?v=967f652f" defer></script>
+<script src="components/overlay.js?v=df7e6d58" defer></script>
+<script src="components/accordion.js?v=244b6ce9" defer></script>
+<script src="tokens/page.js?v=98c00b4e" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow-circle" viewBox="0 0 36 36" fill="none"><rect x="0.5" y="0.5" width="35" height="35" rx="17.5" stroke="currentColor"/><path d="M23.1171 16.3836C23.1171 16.3836 19.086 18.8002 16.5009 20.3591C13.9888 21.8738 10.2867 24.579 10.2867 24.579L8.56993 21.7218C8.56993 21.7218 12.6965 19.723 15.2133 18.2161C17.8033 16.6654 21.8295 14.2407 21.8295 14.2407C21.8295 14.2407 19.0228 13.8483 17.2605 13.4241C15.2566 12.9418 12.2241 11.8458 12.2241 11.8458L12.8496 9.42833C12.8496 9.42833 16.5883 10.9474 19.0815 11.6008C21.9501 12.3525 26.5717 12.8496 26.5717 12.8496C26.5717 12.8496 24.9232 17.2509 24.2319 20.1724C23.6483 22.6388 23.1504 26.5717 23.1504 26.5717L20.7222 25.989C20.7222 25.989 21.1671 23.4115 21.5532 21.7819C22.0593 19.6462 23.1171 16.3836 23.1171 16.3836Z" fill="currentColor"/></symbol><symbol id="external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4M10.5 13.5 20.5 3.5M15 3.5h5.5V9"/></symbol><symbol id="icon-expand_more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"/></symbol><symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z"/><path d="M5.00006 21H19.0001"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
+<header class="top" id="top">
+  <a class="brand" href="index.html"><img src="assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <nav class="parts" aria-label="Main">
+    <a href="getting-started.html" data-part="getting-started">Getting started</a>
+    <a href="foundations.html" data-part="foundations">Foundations</a>
+    <a href="tokens.html" data-part="tokens" aria-current="true">Tokens</a>
+    <a href="components.html" data-part="components">Components</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://sutra-design-system.vercel.app/storybook/" target="_blank" rel="noopener">Storybook <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme" aria-label="Light mode" aria-haspopup="dialog" data-opens="light-mode"><span>Light mode</span><i class="sky" aria-hidden="true"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></svg></i></button>
+  </div>
+  <button class="btn menu" data-type="secondary" data-size="md" type="button" aria-expanded="false" aria-controls="side-panel">Menu</button>
+</header>
+<aside class="side" id="side">
+  <div class="side-panel" id="side-panel">
+    <nav aria-label="Tokens">
+      <div class="group"><div class="sub" id="sub" style="--i:0;--n:3"><i></i><a href="tokens.html" aria-current="page">Primitive</a><a href="tokens/semantic.html">Semantic</a><a href="tokens/component.html">Component</a></div></div>
+    </nav>
+    <div class="side-foot">
+    </div>
+  </div>
+</aside>
+<script>try{const y=+sessionStorage.getItem('sutra-side');document.querySelectorAll('.side nav,.side-panel').forEach(e=>{e.scrollTop=y})}catch(e){}</script>
+
+<main id="main" tabindex="-1">
+  <div class="doc">
+    <header class="doc-head">
+      <h1>Primitive tokens</h1>
+      <p>The raw ingredients: the colours, numbers and fonts Sutra is made of, each with one name. Press a token to copy it.</p>
+    </header>
+
+    <section aria-labelledby="h-master">
+      <h2 id="h-master">Take them all</h2>
+      <p class="token-say">One master file with every token: primitive, semantic and component. The zip also has all the components, the icons and the font.</p>
+      <div class="token-get"><a class="btn" data-type="secondary" data-size="md" href="package/dist/tokens.css" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">All tokens, CSS</span></a><a class="btn" data-type="secondary" data-size="md" href="package/dist/tokens.json" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">All tokens, JSON</span></a><a class="btn" data-type="primary" data-size="md" href="package/sutra.zip" download><svg aria-hidden="true"><use href="#icon-download"/></svg><span class="lab">Tokens and components</span></a></div>
+    </section>
+
+    <section aria-labelledby="h-files">
+      <h2 id="h-files">Only the primitive tokens</h2>
+      <div class="token-files">
+        <div class="su-segments" id="token-files" role="radiogroup" aria-label="File"><label class="su-segment"><input type="radio" name="token-files" value="0" checked><span>CSS</span></label><label class="su-segment"><input type="radio" name="token-files" value="1"><span>JSON</span></label></div>
+        <button type="button" class="btn" data-type="secondary" data-size="md" id="token-copy"><span class="lab">Copy all</span></button>
+      </div>
+      <div class="token-code stack"><pre class="on" tabindex="0" aria-label="CSS"><code><!--css-->/* Sutra primitive tokens.
+   Made by tools/tokens.py, so change the source and run it again. */
+:root {
+  /* Color */
+  --su-color-red-50: #fdf2f1;
+  --su-color-red-100: #fdd9d8;
+  --su-color-red-200: #f8c2bf;
+  --su-color-red-300: #ee928b;
+  --su-color-red-400: #ea5f53;
+  --su-color-red-500: #d93526;
+  --su-color-red-600: #c32b1d;
+  --su-color-red-700: #a12217;
+  --su-color-red-800: #81180e;
+  --su-color-red-900: #620c04;
+  --su-color-orange-50: #fff2eb;
+  --su-color-orange-100: #fee6d7;
+  --su-color-orange-200: #fcd7c0;
+  --su-color-orange-300: #f6bf9c;
+  --su-color-orange-400: #efa476;
+  --su-color-orange-500: #e98649;
+  --su-color-orange-600: #df6920;
+  --su-color-orange-700: #cb5810;
+  --su-color-orange-800: #af4808;
+  --su-color-orange-900: #853300;
+  --su-color-yellow-50: #fffceb;
+  --su-color-yellow-100: #fcf6d9;
+  --su-color-yellow-200: #f9f0c3;
+  --su-color-yellow-300: #f5e79e;
+  --su-color-yellow-400: #efdb76;
+  --su-color-yellow-500: #ead04d;
+  --su-color-yellow-600: #e0c01f;
+  --su-color-yellow-700: #cda70e;
+  --su-color-yellow-800: #b38d05;
+  --su-color-yellow-900: #856800;
+  --su-color-green-50: #edfded;
+  --su-color-green-100: #dafbdc;
+  --su-color-green-200: #c3f8c6;
+  --su-color-green-300: #9ff4a3;
+  --su-color-green-400: #7bea80;
+  --su-color-green-500: #5cd662;
+  --su-color-green-600: #33cc3b;
+  --su-color-green-700: #2caf32;
+  --su-color-green-800: #25932a;
+  --su-color-green-900: #0d7713;
+  --su-color-cyan-50: #ebfeff;
+  --su-color-cyan-100: #d6fdff;
+  --su-color-cyan-200: #c3f6f8;
+  --su-color-cyan-300: #9ff0f4;
+  --su-color-cyan-400: #75eaf0;
+  --su-color-cyan-500: #4ddee5;
+  --su-color-cyan-600: #20d6df;
+  --su-color-cyan-700: #1bb3bb;
+  --su-color-cyan-800: #0c9097;
+  --su-color-cyan-900: #03686d;
+  --su-color-sky-blue-50: #ebf7ff;
+  --su-color-sky-blue-100: #d6efff;
+  --su-color-sky-blue-200: #c3e4f8;
+  --su-color-sky-blue-300: #9fd3f4;
+  --su-color-sky-blue-400: #75c1f0;
+  --su-color-sky-blue-500: #4dabe5;
+  --su-color-sky-blue-600: #2096df;
+  --su-color-sky-blue-700: #1b7ebb;
+  --su-color-sky-blue-800: #0c6297;
+  --su-color-sky-blue-900: #03446d;
+  --su-color-blue-50: #ebf2ff;
+  --su-color-blue-100: #d6e7ff;
+  --su-color-blue-200: #c3d9f8;
+  --su-color-blue-300: #9fc2f4;
+  --su-color-blue-400: #75a0f0;
+  --su-color-blue-500: #4876ea;
+  --su-color-blue-600: #2056df;
+  --su-color-blue-700: #1b4ac0;
+  --su-color-blue-800: #0e3aaa;
+  --su-color-blue-900: #042781;
+  --su-color-violet-50: #f0ebff;
+  --su-color-violet-100: #e1d6ff;
+  --su-color-violet-200: #d1c3f8;
+  --su-color-violet-300: #b49ff4;
+  --su-color-violet-400: #9875f0;
+  --su-color-violet-500: #7a43ef;
+  --su-color-violet-600: #6920df;
+  --su-color-violet-700: #5915c6;
+  --su-color-violet-800: #4b12a5;
+  --su-color-violet-900: #360d77;
+  --su-color-purple-50: #f9ebff;
+  --su-color-purple-100: #f3d7fe;
+  --su-color-purple-200: #ebbefd;
+  --su-color-purple-300: #df97fc;
+  --su-color-purple-400: #cf70f5;
+  --su-color-purple-500: #be43ef;
+  --su-color-purple-600: #ab1ce3;
+  --su-color-purple-700: #9114c2;
+  --su-color-purple-800: #700c97;
+  --su-color-purple-900: #4b0368;
+  --su-color-pink-50: #ffebf9;
+  --su-color-pink-100: #fed7f2;
+  --su-color-pink-200: #f8c3e8;
+  --su-color-pink-300: #f49fdb;
+  --su-color-pink-400: #f075cb;
+  --su-color-pink-500: #eb47ba;
+  --su-color-pink-600: #df20a6;
+  --su-color-pink-700: #c0168d;
+  --su-color-pink-800: #9c0d71;
+  --su-color-pink-900: #6d034d;
+  --su-color-crimson-50: #fff0f4;
+  --su-color-crimson-100: #ffdbe5;
+  --su-color-crimson-200: #f8c3d2;
+  --su-color-crimson-300: #f49fb7;
+  --su-color-crimson-400: #f07598;
+  --su-color-crimson-500: #ed4575;
+  --su-color-crimson-600: #df2056;
+  --su-color-crimson-700: #bb1b48;
+  --su-color-crimson-800: #970c34;
+  --su-color-crimson-900: #6d0321;
+  --su-color-neutral-50: #f6f7f9;
+  --su-color-neutral-100: #eceff3;
+  --su-color-neutral-200: #d8e0e8;
+  --su-color-neutral-300: #ced6de;
+  --su-color-neutral-400: #b3bfcc;
+  --su-color-neutral-500: #91a3b5;
+  --su-color-neutral-600: #7289a1;
+  --su-color-neutral-700: #52667a;
+  --su-color-neutral-800: #313d49;
+  --su-color-neutral-900: #1d242b;
+  --su-color-brand-yellow: #f2a541;
+  --su-color-brand-hover: #f6bf72;
+  --su-color-brand-pale: #f9d29b;
+  --su-color-brand-ink: #0d0e12;
+  --su-color-level-page: #060713;
+  --su-color-level-card: #12161a;
+  --su-color-white: #ffffff;
+  --su-color-black: #000000;
+  --su-color-skeleton-base: #232c35;
+  --su-color-skeleton-shine: #3d4b59;
+  --su-color-alpha-black-18: rgba(0,0,0,.18);
+  --su-color-alpha-black-35: rgba(0,0,0,.35);
+  --su-color-alpha-page-72: rgba(6,7,19,.72);
+  --su-color-alpha-ink-75: rgba(13,14,18,.75);
+  --su-color-alpha-ink-80: rgba(13,14,18,.80);
+  --su-color-alpha-ink-90: rgba(13,14,18,.90);
+
+  /* Number */
+  --su-number-0: 0px;
+  --su-number-1: 1px;
+  --su-number-2: 2px;
+  --su-number-3: 3px;
+  --su-number-4: 4px;
+  --su-number-6: 6px;
+  --su-number-8: 8px;
+  --su-number-10: 10px;
+  --su-number-11: 11px;
+  --su-number-12: 12px;
+  --su-number-13: 13px;
+  --su-number-14: 14px;
+  --su-number-16: 16px;
+  --su-number-17: 17px;
+  --su-number-18: 18px;
+  --su-number-20: 20px;
+  --su-number-21: 21px;
+  --su-number-22: 22px;
+  --su-number-23: 23px;
+  --su-number-24: 24px;
+  --su-number-26: 26px;
+  --su-number-28: 28px;
+  --su-number-29: 29px;
+  --su-number-30: 30px;
+  --su-number-32: 32px;
+  --su-number-36: 36px;
+  --su-number-37: 37px;
+  --su-number-40: 40px;
+  --su-number-44: 44px;
+  --su-number-45: 45px;
+  --su-number-48: 48px;
+  --su-number-53: 53px;
+  --su-number-56: 56px;
+  --su-number-64: 64px;
+  --su-number-80: 80px;
+  --su-number-88: 88px;
+  --su-number-96: 96px;
+  --su-number-112: 112px;
+  --su-number-128: 128px;
+  --su-number-160: 160px;
+  --su-number-256: 256px;
+  --su-number-620: 620px;
+  --su-number-860: 860px;
+  --su-number-1040: 1040px;
+  --su-number-9999: 9999px;
+  --su-number-minus-point-25: -0.25px;
+  --su-number-minus-point-5: -0.5px;
+  --su-number-minus-1: -1px;
+  --su-number-minus-2: -2px;
+  --su-number-minus-5: -5px;
+
+  /* Font */
+  --su-font-family-component: 'Istok Web', system-ui, sans-serif;
+  --su-font-family-display: 'Yatra One', serif;
+  --su-font-family-body: 'Space Grotesk', system-ui, sans-serif;
+  --su-font-family-code: 'Menlo', ui-monospace, Consolas, monospace;
+  --su-font-weight-regular: 400;
+  --su-font-weight-medium: 500;
+  --su-font-weight-bold: 700;
+}
+<!--/css--></code></pre><pre tabindex="0" aria-label="JSON"><code><!--json-->{
+  "color": {
+    "red": {
+      "50": { "$type": "color", "$value": "#fdf2f1" },
+      "100": { "$type": "color", "$value": "#fdd9d8" },
+      "200": { "$type": "color", "$value": "#f8c2bf" },
+      "300": { "$type": "color", "$value": "#ee928b" },
+      "400": { "$type": "color", "$value": "#ea5f53" },
+      "500": { "$type": "color", "$value": "#d93526" },
+      "600": { "$type": "color", "$value": "#c32b1d" },
+      "700": { "$type": "color", "$value": "#a12217" },
+      "800": { "$type": "color", "$value": "#81180e" },
+      "900": { "$type": "color", "$value": "#620c04" }
+    },
+    "orange": {
+      "50": { "$type": "color", "$value": "#fff2eb" },
+      "100": { "$type": "color", "$value": "#fee6d7" },
+      "200": { "$type": "color", "$value": "#fcd7c0" },
+      "300": { "$type": "color", "$value": "#f6bf9c" },
+      "400": { "$type": "color", "$value": "#efa476" },
+      "500": { "$type": "color", "$value": "#e98649" },
+      "600": { "$type": "color", "$value": "#df6920" },
+      "700": { "$type": "color", "$value": "#cb5810" },
+      "800": { "$type": "color", "$value": "#af4808" },
+      "900": { "$type": "color", "$value": "#853300" }
+    },
+    "yellow": {
+      "50": { "$type": "color", "$value": "#fffceb" },
+      "100": { "$type": "color", "$value": "#fcf6d9" },
+      "200": { "$type": "color", "$value": "#f9f0c3" },
+      "300": { "$type": "color", "$value": "#f5e79e" },
+      "400": { "$type": "color", "$value": "#efdb76" },
+      "500": { "$type": "color", "$value": "#ead04d" },
+      "600": { "$type": "color", "$value": "#e0c01f" },
+      "700": { "$type": "color", "$value": "#cda70e" },
+      "800": { "$type": "color", "$value": "#b38d05" },
+      "900": { "$type": "color", "$value": "#856800" }
+    },
+    "green": {
+      "50": { "$type": "color", "$value": "#edfded" },
+      "100": { "$type": "color", "$value": "#dafbdc" },
+      "200": { "$type": "color", "$value": "#c3f8c6" },
+      "300": { "$type": "color", "$value": "#9ff4a3" },
+      "400": { "$type": "color", "$value": "#7bea80" },
+      "500": { "$type": "color", "$value": "#5cd662" },
+      "600": { "$type": "color", "$value": "#33cc3b" },
+      "700": { "$type": "color", "$value": "#2caf32" },
+      "800": { "$type": "color", "$value": "#25932a" },
+      "900": { "$type": "color", "$value": "#0d7713" }
+    },
+    "cyan": {
+      "50": { "$type": "color", "$value": "#ebfeff" },
+      "100": { "$type": "color", "$value": "#d6fdff" },
+      "200": { "$type": "color", "$value": "#c3f6f8" },
+      "300": { "$type": "color", "$value": "#9ff0f4" },
+      "400": { "$type": "color", "$value": "#75eaf0" },
+      "500": { "$type": "color", "$value": "#4ddee5" },
+      "600": { "$type": "color", "$value": "#20d6df" },
+      "700": { "$type": "color", "$value": "#1bb3bb" },
+      "800": { "$type": "color", "$value": "#0c9097" },
+      "900": { "$type": "color", "$value": "#03686d" }
+    },
+    "sky-blue": {
+      "50": { "$type": "color", "$value": "#ebf7ff" },
+      "100": { "$type": "color", "$value": "#d6efff" },
+      "200": { "$type": "color", "$value": "#c3e4f8" },
+      "300": { "$type": "color", "$value": "#9fd3f4" },
+      "400": { "$type": "color", "$value": "#75c1f0" },
+      "500": { "$type": "color", "$value": "#4dabe5" },
+      "600": { "$type": "color", "$value": "#2096df" },
+      "700": { "$type": "color", "$value": "#1b7ebb" },
+      "800": { "$type": "color", "$value": "#0c6297" },
+      "900": { "$type": "color", "$value": "#03446d" }
+    },
+    "blue": {
+      "50": { "$type": "color", "$value": "#ebf2ff" },
+      "100": { "$type": "color", "$value": "#d6e7ff" },
+      "200": { "$type": "color", "$value": "#c3d9f8" },
+      "300": { "$type": "color", "$value": "#9fc2f4" },
+      "400": { "$type": "color", "$value": "#75a0f0" },
+      "500": { "$type": "color", "$value": "#4876ea" },
+      "600": { "$type": "color", "$value": "#2056df" },
+      "700": { "$type": "color", "$value": "#1b4ac0" },
+      "800": { "$type": "color", "$value": "#0e3aaa" },
+      "900": { "$type": "color", "$value": "#042781" }
+    },
+    "violet": {
+      "50": { "$type": "color", "$value": "#f0ebff" },
+      "100": { "$type": "color", "$value": "#e1d6ff" },
+      "200": { "$type": "color", "$value": "#d1c3f8" },
+      "300": { "$type": "color", "$value": "#b49ff4" },
+      "400": { "$type": "color", "$value": "#9875f0" },
+      "500": { "$type": "color", "$value": "#7a43ef" },
+      "600": { "$type": "color", "$value": "#6920df" },
+      "700": { "$type": "color", "$value": "#5915c6" },
+      "800": { "$type": "color", "$value": "#4b12a5" },
+      "900": { "$type": "color", "$value": "#360d77" }
+    },
+    "purple": {
+      "50": { "$type": "color", "$value": "#f9ebff" },
+      "100": { "$type": "color", "$value": "#f3d7fe" },
+      "200": { "$type": "color", "$value": "#ebbefd" },
+      "300": { "$type": "color", "$value": "#df97fc" },
+      "400": { "$type": "color", "$value": "#cf70f5" },
+      "500": { "$type": "color", "$value": "#be43ef" },
+      "600": { "$type": "color", "$value": "#ab1ce3" },
+      "700": { "$type": "color", "$value": "#9114c2" },
+      "800": { "$type": "color", "$value": "#700c97" },
+      "900": { "$type": "color", "$value": "#4b0368" }
+    },
+    "pink": {
+      "50": { "$type": "color", "$value": "#ffebf9" },
+      "100": { "$type": "color", "$value": "#fed7f2" },
+      "200": { "$type": "color", "$value": "#f8c3e8" },
+      "300": { "$type": "color", "$value": "#f49fdb" },
+      "400": { "$type": "color", "$value": "#f075cb" },
+      "500": { "$type": "color", "$value": "#eb47ba" },
+      "600": { "$type": "color", "$value": "#df20a6" },
+      "700": { "$type": "color", "$value": "#c0168d" },
+      "800": { "$type": "color", "$value": "#9c0d71" },
+      "900": { "$type": "color", "$value": "#6d034d" }
+    },
+    "crimson": {
+      "50": { "$type": "color", "$value": "#fff0f4" },
+      "100": { "$type": "color", "$value": "#ffdbe5" },
+      "200": { "$type": "color", "$value": "#f8c3d2" },
+      "300": { "$type": "color", "$value": "#f49fb7" },
+      "400": { "$type": "color", "$value": "#f07598" },
+      "500": { "$type": "color", "$value": "#ed4575" },
+      "600": { "$type": "color", "$value": "#df2056" },
+      "700": { "$type": "color", "$value": "#bb1b48" },
+      "800": { "$type": "color", "$value": "#970c34" },
+      "900": { "$type": "color", "$value": "#6d0321" }
+    },
+    "neutral": {
+      "50": { "$type": "color", "$value": "#f6f7f9" },
+      "100": { "$type": "color", "$value": "#eceff3" },
+      "200": { "$type": "color", "$value": "#d8e0e8" },
+      "300": { "$type": "color", "$value": "#ced6de" },
+      "400": { "$type": "color", "$value": "#b3bfcc" },
+      "500": { "$type": "color", "$value": "#91a3b5" },
+      "600": { "$type": "color", "$value": "#7289a1" },
+      "700": { "$type": "color", "$value": "#52667a" },
+      "800": { "$type": "color", "$value": "#313d49" },
+      "900": { "$type": "color", "$value": "#1d242b" }
+    },
+    "brand": {
+      "yellow": { "$type": "color", "$value": "#f2a541" },
+      "hover": { "$type": "color", "$value": "#f6bf72" },
+      "pale": { "$type": "color", "$value": "#f9d29b" },
+      "ink": { "$type": "color", "$value": "#0d0e12" }
+    },
+    "level": {
+      "page": { "$type": "color", "$value": "#060713" },
+      "card": { "$type": "color", "$value": "#12161a" }
+    },
+    "white": { "$type": "color", "$value": "#ffffff" },
+    "black": { "$type": "color", "$value": "#000000" },
+    "skeleton": {
+      "base": { "$type": "color", "$value": "#232c35" },
+      "shine": { "$type": "color", "$value": "#3d4b59" }
+    },
+    "alpha": {
+      "black-18": { "$type": "color", "$value": "#0000002e" },
+      "black-35": { "$type": "color", "$value": "#00000059" },
+      "page-72": { "$type": "color", "$value": "#060713b8" },
+      "ink-75": { "$type": "color", "$value": "#0d0e12bf" },
+      "ink-80": { "$type": "color", "$value": "#0d0e12cc" },
+      "ink-90": { "$type": "color", "$value": "#0d0e12e6" }
+    }
+  },
+  "number": {
+    "0": { "$type": "dimension", "$value": "0px" },
+    "1": { "$type": "dimension", "$value": "1px" },
+    "2": { "$type": "dimension", "$value": "2px" },
+    "3": { "$type": "dimension", "$value": "3px" },
+    "4": { "$type": "dimension", "$value": "4px" },
+    "6": { "$type": "dimension", "$value": "6px" },
+    "8": { "$type": "dimension", "$value": "8px" },
+    "10": { "$type": "dimension", "$value": "10px" },
+    "11": { "$type": "dimension", "$value": "11px" },
+    "12": { "$type": "dimension", "$value": "12px" },
+    "13": { "$type": "dimension", "$value": "13px" },
+    "14": { "$type": "dimension", "$value": "14px" },
+    "16": { "$type": "dimension", "$value": "16px" },
+    "17": { "$type": "dimension", "$value": "17px" },
+    "18": { "$type": "dimension", "$value": "18px" },
+    "20": { "$type": "dimension", "$value": "20px" },
+    "21": { "$type": "dimension", "$value": "21px" },
+    "22": { "$type": "dimension", "$value": "22px" },
+    "23": { "$type": "dimension", "$value": "23px" },
+    "24": { "$type": "dimension", "$value": "24px" },
+    "26": { "$type": "dimension", "$value": "26px" },
+    "28": { "$type": "dimension", "$value": "28px" },
+    "29": { "$type": "dimension", "$value": "29px" },
+    "30": { "$type": "dimension", "$value": "30px" },
+    "32": { "$type": "dimension", "$value": "32px" },
+    "36": { "$type": "dimension", "$value": "36px" },
+    "37": { "$type": "dimension", "$value": "37px" },
+    "40": { "$type": "dimension", "$value": "40px" },
+    "44": { "$type": "dimension", "$value": "44px" },
+    "45": { "$type": "dimension", "$value": "45px" },
+    "48": { "$type": "dimension", "$value": "48px" },
+    "53": { "$type": "dimension", "$value": "53px" },
+    "56": { "$type": "dimension", "$value": "56px" },
+    "64": { "$type": "dimension", "$value": "64px" },
+    "80": { "$type": "dimension", "$value": "80px" },
+    "88": { "$type": "dimension", "$value": "88px" },
+    "96": { "$type": "dimension", "$value": "96px" },
+    "112": { "$type": "dimension", "$value": "112px" },
+    "128": { "$type": "dimension", "$value": "128px" },
+    "160": { "$type": "dimension", "$value": "160px" },
+    "256": { "$type": "dimension", "$value": "256px" },
+    "620": { "$type": "dimension", "$value": "620px" },
+    "860": { "$type": "dimension", "$value": "860px" },
+    "1040": { "$type": "dimension", "$value": "1040px" },
+    "9999": { "$type": "dimension", "$value": "9999px" },
+    "minus-point-25": { "$type": "dimension", "$value": "-0.25px" },
+    "minus-point-5": { "$type": "dimension", "$value": "-0.5px" },
+    "minus-1": { "$type": "dimension", "$value": "-1px" },
+    "minus-2": { "$type": "dimension", "$value": "-2px" },
+    "minus-5": { "$type": "dimension", "$value": "-5px" }
+  },
+  "font": {
+    "family": {
+      "component": { "$type": "fontFamily", "$value": "Istok Web" },
+      "display": { "$type": "fontFamily", "$value": "Yatra One" },
+      "body": { "$type": "fontFamily", "$value": "Space Grotesk" },
+      "code": { "$type": "fontFamily", "$value": "Menlo" }
+    },
+    "weight": {
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "bold": { "$type": "fontWeight", "$value": 700 }
+    }
+  }
+}
+<!--/json--></code></pre></div>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <h2 id="h-list" class="su-hide">All primitive tokens</h2>
+      <div class="su-acc" id="token-list">
+<!--rows-->
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-color"><span>Color <span class="su-count" data-tone="neutral">136</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-color"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-color-red-50)"><span><code>color.red.50</code></span><span>color</span><span><i style="--c:#fdf2f1"></i><span>#fdf2f1</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-100)"><span><code>color.red.100</code></span><span>color</span><span><i style="--c:#fdd9d8"></i><span>#fdd9d8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-200)"><span><code>color.red.200</code></span><span>color</span><span><i style="--c:#f8c2bf"></i><span>#f8c2bf</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-300)"><span><code>color.red.300</code></span><span>color</span><span><i style="--c:#ee928b"></i><span>#ee928b</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-400)"><span><code>color.red.400</code></span><span>color</span><span><i style="--c:#ea5f53"></i><span>#ea5f53</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-500)"><span><code>color.red.500</code></span><span>color</span><span><i style="--c:#d93526"></i><span>#d93526</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-600)"><span><code>color.red.600</code></span><span>color</span><span><i style="--c:#c32b1d"></i><span>#c32b1d</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-700)"><span><code>color.red.700</code></span><span>color</span><span><i style="--c:#a12217"></i><span>#a12217</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-800)"><span><code>color.red.800</code></span><span>color</span><span><i style="--c:#81180e"></i><span>#81180e</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-red-900)"><span><code>color.red.900</code></span><span>color</span><span><i style="--c:#620c04"></i><span>#620c04</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-50)"><span><code>color.orange.50</code></span><span>color</span><span><i style="--c:#fff2eb"></i><span>#fff2eb</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-100)"><span><code>color.orange.100</code></span><span>color</span><span><i style="--c:#fee6d7"></i><span>#fee6d7</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-200)"><span><code>color.orange.200</code></span><span>color</span><span><i style="--c:#fcd7c0"></i><span>#fcd7c0</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-300)"><span><code>color.orange.300</code></span><span>color</span><span><i style="--c:#f6bf9c"></i><span>#f6bf9c</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-400)"><span><code>color.orange.400</code></span><span>color</span><span><i style="--c:#efa476"></i><span>#efa476</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-500)"><span><code>color.orange.500</code></span><span>color</span><span><i style="--c:#e98649"></i><span>#e98649</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-600)"><span><code>color.orange.600</code></span><span>color</span><span><i style="--c:#df6920"></i><span>#df6920</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-700)"><span><code>color.orange.700</code></span><span>color</span><span><i style="--c:#cb5810"></i><span>#cb5810</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-800)"><span><code>color.orange.800</code></span><span>color</span><span><i style="--c:#af4808"></i><span>#af4808</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-orange-900)"><span><code>color.orange.900</code></span><span>color</span><span><i style="--c:#853300"></i><span>#853300</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-50)"><span><code>color.yellow.50</code></span><span>color</span><span><i style="--c:#fffceb"></i><span>#fffceb</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-100)"><span><code>color.yellow.100</code></span><span>color</span><span><i style="--c:#fcf6d9"></i><span>#fcf6d9</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-200)"><span><code>color.yellow.200</code></span><span>color</span><span><i style="--c:#f9f0c3"></i><span>#f9f0c3</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-300)"><span><code>color.yellow.300</code></span><span>color</span><span><i style="--c:#f5e79e"></i><span>#f5e79e</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-400)"><span><code>color.yellow.400</code></span><span>color</span><span><i style="--c:#efdb76"></i><span>#efdb76</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-500)"><span><code>color.yellow.500</code></span><span>color</span><span><i style="--c:#ead04d"></i><span>#ead04d</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-600)"><span><code>color.yellow.600</code></span><span>color</span><span><i style="--c:#e0c01f"></i><span>#e0c01f</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-700)"><span><code>color.yellow.700</code></span><span>color</span><span><i style="--c:#cda70e"></i><span>#cda70e</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-800)"><span><code>color.yellow.800</code></span><span>color</span><span><i style="--c:#b38d05"></i><span>#b38d05</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-yellow-900)"><span><code>color.yellow.900</code></span><span>color</span><span><i style="--c:#856800"></i><span>#856800</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-50)"><span><code>color.green.50</code></span><span>color</span><span><i style="--c:#edfded"></i><span>#edfded</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-100)"><span><code>color.green.100</code></span><span>color</span><span><i style="--c:#dafbdc"></i><span>#dafbdc</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-200)"><span><code>color.green.200</code></span><span>color</span><span><i style="--c:#c3f8c6"></i><span>#c3f8c6</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-300)"><span><code>color.green.300</code></span><span>color</span><span><i style="--c:#9ff4a3"></i><span>#9ff4a3</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-400)"><span><code>color.green.400</code></span><span>color</span><span><i style="--c:#7bea80"></i><span>#7bea80</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-500)"><span><code>color.green.500</code></span><span>color</span><span><i style="--c:#5cd662"></i><span>#5cd662</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-600)"><span><code>color.green.600</code></span><span>color</span><span><i style="--c:#33cc3b"></i><span>#33cc3b</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-700)"><span><code>color.green.700</code></span><span>color</span><span><i style="--c:#2caf32"></i><span>#2caf32</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-800)"><span><code>color.green.800</code></span><span>color</span><span><i style="--c:#25932a"></i><span>#25932a</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-green-900)"><span><code>color.green.900</code></span><span>color</span><span><i style="--c:#0d7713"></i><span>#0d7713</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-50)"><span><code>color.cyan.50</code></span><span>color</span><span><i style="--c:#ebfeff"></i><span>#ebfeff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-100)"><span><code>color.cyan.100</code></span><span>color</span><span><i style="--c:#d6fdff"></i><span>#d6fdff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-200)"><span><code>color.cyan.200</code></span><span>color</span><span><i style="--c:#c3f6f8"></i><span>#c3f6f8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-300)"><span><code>color.cyan.300</code></span><span>color</span><span><i style="--c:#9ff0f4"></i><span>#9ff0f4</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-400)"><span><code>color.cyan.400</code></span><span>color</span><span><i style="--c:#75eaf0"></i><span>#75eaf0</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-500)"><span><code>color.cyan.500</code></span><span>color</span><span><i style="--c:#4ddee5"></i><span>#4ddee5</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-600)"><span><code>color.cyan.600</code></span><span>color</span><span><i style="--c:#20d6df"></i><span>#20d6df</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-700)"><span><code>color.cyan.700</code></span><span>color</span><span><i style="--c:#1bb3bb"></i><span>#1bb3bb</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-800)"><span><code>color.cyan.800</code></span><span>color</span><span><i style="--c:#0c9097"></i><span>#0c9097</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-cyan-900)"><span><code>color.cyan.900</code></span><span>color</span><span><i style="--c:#03686d"></i><span>#03686d</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-50)"><span><code>color.sky-blue.50</code></span><span>color</span><span><i style="--c:#ebf7ff"></i><span>#ebf7ff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-100)"><span><code>color.sky-blue.100</code></span><span>color</span><span><i style="--c:#d6efff"></i><span>#d6efff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-200)"><span><code>color.sky-blue.200</code></span><span>color</span><span><i style="--c:#c3e4f8"></i><span>#c3e4f8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-300)"><span><code>color.sky-blue.300</code></span><span>color</span><span><i style="--c:#9fd3f4"></i><span>#9fd3f4</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-400)"><span><code>color.sky-blue.400</code></span><span>color</span><span><i style="--c:#75c1f0"></i><span>#75c1f0</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-500)"><span><code>color.sky-blue.500</code></span><span>color</span><span><i style="--c:#4dabe5"></i><span>#4dabe5</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-600)"><span><code>color.sky-blue.600</code></span><span>color</span><span><i style="--c:#2096df"></i><span>#2096df</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-700)"><span><code>color.sky-blue.700</code></span><span>color</span><span><i style="--c:#1b7ebb"></i><span>#1b7ebb</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-800)"><span><code>color.sky-blue.800</code></span><span>color</span><span><i style="--c:#0c6297"></i><span>#0c6297</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-sky-blue-900)"><span><code>color.sky-blue.900</code></span><span>color</span><span><i style="--c:#03446d"></i><span>#03446d</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-50)"><span><code>color.blue.50</code></span><span>color</span><span><i style="--c:#ebf2ff"></i><span>#ebf2ff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-100)"><span><code>color.blue.100</code></span><span>color</span><span><i style="--c:#d6e7ff"></i><span>#d6e7ff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-200)"><span><code>color.blue.200</code></span><span>color</span><span><i style="--c:#c3d9f8"></i><span>#c3d9f8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-300)"><span><code>color.blue.300</code></span><span>color</span><span><i style="--c:#9fc2f4"></i><span>#9fc2f4</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-400)"><span><code>color.blue.400</code></span><span>color</span><span><i style="--c:#75a0f0"></i><span>#75a0f0</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-500)"><span><code>color.blue.500</code></span><span>color</span><span><i style="--c:#4876ea"></i><span>#4876ea</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-600)"><span><code>color.blue.600</code></span><span>color</span><span><i style="--c:#2056df"></i><span>#2056df</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-700)"><span><code>color.blue.700</code></span><span>color</span><span><i style="--c:#1b4ac0"></i><span>#1b4ac0</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-800)"><span><code>color.blue.800</code></span><span>color</span><span><i style="--c:#0e3aaa"></i><span>#0e3aaa</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-blue-900)"><span><code>color.blue.900</code></span><span>color</span><span><i style="--c:#042781"></i><span>#042781</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-50)"><span><code>color.violet.50</code></span><span>color</span><span><i style="--c:#f0ebff"></i><span>#f0ebff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-100)"><span><code>color.violet.100</code></span><span>color</span><span><i style="--c:#e1d6ff"></i><span>#e1d6ff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-200)"><span><code>color.violet.200</code></span><span>color</span><span><i style="--c:#d1c3f8"></i><span>#d1c3f8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-300)"><span><code>color.violet.300</code></span><span>color</span><span><i style="--c:#b49ff4"></i><span>#b49ff4</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-400)"><span><code>color.violet.400</code></span><span>color</span><span><i style="--c:#9875f0"></i><span>#9875f0</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-500)"><span><code>color.violet.500</code></span><span>color</span><span><i style="--c:#7a43ef"></i><span>#7a43ef</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-600)"><span><code>color.violet.600</code></span><span>color</span><span><i style="--c:#6920df"></i><span>#6920df</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-700)"><span><code>color.violet.700</code></span><span>color</span><span><i style="--c:#5915c6"></i><span>#5915c6</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-800)"><span><code>color.violet.800</code></span><span>color</span><span><i style="--c:#4b12a5"></i><span>#4b12a5</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-violet-900)"><span><code>color.violet.900</code></span><span>color</span><span><i style="--c:#360d77"></i><span>#360d77</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-50)"><span><code>color.purple.50</code></span><span>color</span><span><i style="--c:#f9ebff"></i><span>#f9ebff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-100)"><span><code>color.purple.100</code></span><span>color</span><span><i style="--c:#f3d7fe"></i><span>#f3d7fe</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-200)"><span><code>color.purple.200</code></span><span>color</span><span><i style="--c:#ebbefd"></i><span>#ebbefd</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-300)"><span><code>color.purple.300</code></span><span>color</span><span><i style="--c:#df97fc"></i><span>#df97fc</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-400)"><span><code>color.purple.400</code></span><span>color</span><span><i style="--c:#cf70f5"></i><span>#cf70f5</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-500)"><span><code>color.purple.500</code></span><span>color</span><span><i style="--c:#be43ef"></i><span>#be43ef</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-600)"><span><code>color.purple.600</code></span><span>color</span><span><i style="--c:#ab1ce3"></i><span>#ab1ce3</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-700)"><span><code>color.purple.700</code></span><span>color</span><span><i style="--c:#9114c2"></i><span>#9114c2</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-800)"><span><code>color.purple.800</code></span><span>color</span><span><i style="--c:#700c97"></i><span>#700c97</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-purple-900)"><span><code>color.purple.900</code></span><span>color</span><span><i style="--c:#4b0368"></i><span>#4b0368</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-50)"><span><code>color.pink.50</code></span><span>color</span><span><i style="--c:#ffebf9"></i><span>#ffebf9</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-100)"><span><code>color.pink.100</code></span><span>color</span><span><i style="--c:#fed7f2"></i><span>#fed7f2</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-200)"><span><code>color.pink.200</code></span><span>color</span><span><i style="--c:#f8c3e8"></i><span>#f8c3e8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-300)"><span><code>color.pink.300</code></span><span>color</span><span><i style="--c:#f49fdb"></i><span>#f49fdb</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-400)"><span><code>color.pink.400</code></span><span>color</span><span><i style="--c:#f075cb"></i><span>#f075cb</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-500)"><span><code>color.pink.500</code></span><span>color</span><span><i style="--c:#eb47ba"></i><span>#eb47ba</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-600)"><span><code>color.pink.600</code></span><span>color</span><span><i style="--c:#df20a6"></i><span>#df20a6</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-700)"><span><code>color.pink.700</code></span><span>color</span><span><i style="--c:#c0168d"></i><span>#c0168d</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-800)"><span><code>color.pink.800</code></span><span>color</span><span><i style="--c:#9c0d71"></i><span>#9c0d71</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-pink-900)"><span><code>color.pink.900</code></span><span>color</span><span><i style="--c:#6d034d"></i><span>#6d034d</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-50)"><span><code>color.crimson.50</code></span><span>color</span><span><i style="--c:#fff0f4"></i><span>#fff0f4</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-100)"><span><code>color.crimson.100</code></span><span>color</span><span><i style="--c:#ffdbe5"></i><span>#ffdbe5</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-200)"><span><code>color.crimson.200</code></span><span>color</span><span><i style="--c:#f8c3d2"></i><span>#f8c3d2</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-300)"><span><code>color.crimson.300</code></span><span>color</span><span><i style="--c:#f49fb7"></i><span>#f49fb7</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-400)"><span><code>color.crimson.400</code></span><span>color</span><span><i style="--c:#f07598"></i><span>#f07598</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-500)"><span><code>color.crimson.500</code></span><span>color</span><span><i style="--c:#ed4575"></i><span>#ed4575</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-600)"><span><code>color.crimson.600</code></span><span>color</span><span><i style="--c:#df2056"></i><span>#df2056</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-700)"><span><code>color.crimson.700</code></span><span>color</span><span><i style="--c:#bb1b48"></i><span>#bb1b48</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-800)"><span><code>color.crimson.800</code></span><span>color</span><span><i style="--c:#970c34"></i><span>#970c34</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-crimson-900)"><span><code>color.crimson.900</code></span><span>color</span><span><i style="--c:#6d0321"></i><span>#6d0321</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-50)"><span><code>color.neutral.50</code></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>#f6f7f9</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-100)"><span><code>color.neutral.100</code></span><span>color</span><span><i style="--c:#eceff3"></i><span>#eceff3</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-200)"><span><code>color.neutral.200</code></span><span>color</span><span><i style="--c:#d8e0e8"></i><span>#d8e0e8</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-300)"><span><code>color.neutral.300</code></span><span>color</span><span><i style="--c:#ced6de"></i><span>#ced6de</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-400)"><span><code>color.neutral.400</code></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>#b3bfcc</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-500)"><span><code>color.neutral.500</code></span><span>color</span><span><i style="--c:#91a3b5"></i><span>#91a3b5</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-600)"><span><code>color.neutral.600</code></span><span>color</span><span><i style="--c:#7289a1"></i><span>#7289a1</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-700)"><span><code>color.neutral.700</code></span><span>color</span><span><i style="--c:#52667a"></i><span>#52667a</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-800)"><span><code>color.neutral.800</code></span><span>color</span><span><i style="--c:#313d49"></i><span>#313d49</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-neutral-900)"><span><code>color.neutral.900</code></span><span>color</span><span><i style="--c:#1d242b"></i><span>#1d242b</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-brand-yellow)"><span><code>color.brand.yellow</code></span><span>color</span><span><i style="--c:#f2a541"></i><span>#f2a541</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-brand-hover)"><span><code>color.brand.hover</code></span><span>color</span><span><i style="--c:#f6bf72"></i><span>#f6bf72</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-brand-pale)"><span><code>color.brand.pale</code></span><span>color</span><span><i style="--c:#f9d29b"></i><span>#f9d29b</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-brand-ink)"><span><code>color.brand.ink</code></span><span>color</span><span><i style="--c:#0d0e12"></i><span>#0d0e12</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-level-page)"><span><code>color.level.page</code></span><span>color</span><span><i style="--c:#060713"></i><span>#060713</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-level-card)"><span><code>color.level.card</code></span><span>color</span><span><i style="--c:#12161a"></i><span>#12161a</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-white)"><span><code>color.white</code></span><span>color</span><span><i style="--c:#ffffff"></i><span>#ffffff</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-black)"><span><code>color.black</code></span><span>color</span><span><i style="--c:#000000"></i><span>#000000</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-skeleton-base)"><span><code>color.skeleton.base</code></span><span>color</span><span><i style="--c:#232c35"></i><span>#232c35</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-skeleton-shine)"><span><code>color.skeleton.shine</code></span><span>color</span><span><i style="--c:#3d4b59"></i><span>#3d4b59</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-alpha-black-18)"><span><code>color.alpha.black-18</code></span><span>color</span><span><i style="--c:rgba(0,0,0,.18)"></i><span>rgba(0,0,0,.18)</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-alpha-black-35)"><span><code>color.alpha.black-35</code></span><span>color</span><span><i style="--c:rgba(0,0,0,.35)"></i><span>rgba(0,0,0,.35)</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-alpha-page-72)"><span><code>color.alpha.page-72</code></span><span>color</span><span><i style="--c:rgba(6,7,19,.72)"></i><span>rgba(6,7,19,.72)</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-alpha-ink-75)"><span><code>color.alpha.ink-75</code></span><span>color</span><span><i style="--c:rgba(13,14,18,.75)"></i><span>rgba(13,14,18,.75)</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-alpha-ink-80)"><span><code>color.alpha.ink-80</code></span><span>color</span><span><i style="--c:rgba(13,14,18,.80)"></i><span>rgba(13,14,18,.80)</span></span></button>
+            <button type="button" class="token" data-token="var(--su-color-alpha-ink-90)"><span><code>color.alpha.ink-90</code></span><span>color</span><span><i style="--c:rgba(13,14,18,.90)"></i><span>rgba(13,14,18,.90)</span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-number"><span>Number <span class="su-count" data-tone="neutral">50</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-number"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-number-0)"><span><code>number.0</code></span><span>dimension</span><span><span>0px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-1)"><span><code>number.1</code></span><span>dimension</span><span><span>1px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-2)"><span><code>number.2</code></span><span>dimension</span><span><span>2px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-3)"><span><code>number.3</code></span><span>dimension</span><span><span>3px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-4)"><span><code>number.4</code></span><span>dimension</span><span><span>4px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-6)"><span><code>number.6</code></span><span>dimension</span><span><span>6px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-8)"><span><code>number.8</code></span><span>dimension</span><span><span>8px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-10)"><span><code>number.10</code></span><span>dimension</span><span><span>10px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-11)"><span><code>number.11</code></span><span>dimension</span><span><span>11px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-12)"><span><code>number.12</code></span><span>dimension</span><span><span>12px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-13)"><span><code>number.13</code></span><span>dimension</span><span><span>13px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-14)"><span><code>number.14</code></span><span>dimension</span><span><span>14px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-16)"><span><code>number.16</code></span><span>dimension</span><span><span>16px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-17)"><span><code>number.17</code></span><span>dimension</span><span><span>17px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-18)"><span><code>number.18</code></span><span>dimension</span><span><span>18px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-20)"><span><code>number.20</code></span><span>dimension</span><span><span>20px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-21)"><span><code>number.21</code></span><span>dimension</span><span><span>21px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-22)"><span><code>number.22</code></span><span>dimension</span><span><span>22px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-23)"><span><code>number.23</code></span><span>dimension</span><span><span>23px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-24)"><span><code>number.24</code></span><span>dimension</span><span><span>24px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-26)"><span><code>number.26</code></span><span>dimension</span><span><span>26px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-28)"><span><code>number.28</code></span><span>dimension</span><span><span>28px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-29)"><span><code>number.29</code></span><span>dimension</span><span><span>29px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-30)"><span><code>number.30</code></span><span>dimension</span><span><span>30px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-32)"><span><code>number.32</code></span><span>dimension</span><span><span>32px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-36)"><span><code>number.36</code></span><span>dimension</span><span><span>36px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-37)"><span><code>number.37</code></span><span>dimension</span><span><span>37px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-40)"><span><code>number.40</code></span><span>dimension</span><span><span>40px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-44)"><span><code>number.44</code></span><span>dimension</span><span><span>44px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-45)"><span><code>number.45</code></span><span>dimension</span><span><span>45px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-48)"><span><code>number.48</code></span><span>dimension</span><span><span>48px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-53)"><span><code>number.53</code></span><span>dimension</span><span><span>53px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-56)"><span><code>number.56</code></span><span>dimension</span><span><span>56px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-64)"><span><code>number.64</code></span><span>dimension</span><span><span>64px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-80)"><span><code>number.80</code></span><span>dimension</span><span><span>80px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-88)"><span><code>number.88</code></span><span>dimension</span><span><span>88px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-96)"><span><code>number.96</code></span><span>dimension</span><span><span>96px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-112)"><span><code>number.112</code></span><span>dimension</span><span><span>112px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-128)"><span><code>number.128</code></span><span>dimension</span><span><span>128px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-160)"><span><code>number.160</code></span><span>dimension</span><span><span>160px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-256)"><span><code>number.256</code></span><span>dimension</span><span><span>256px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-620)"><span><code>number.620</code></span><span>dimension</span><span><span>620px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-860)"><span><code>number.860</code></span><span>dimension</span><span><span>860px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-1040)"><span><code>number.1040</code></span><span>dimension</span><span><span>1040px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-9999)"><span><code>number.9999</code></span><span>dimension</span><span><span>9999px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-minus-point-25)"><span><code>number.minus-point-25</code></span><span>dimension</span><span><span>-0.25px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-minus-point-5)"><span><code>number.minus-point-5</code></span><span>dimension</span><span><span>-0.5px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-minus-1)"><span><code>number.minus-1</code></span><span>dimension</span><span><span>-1px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-minus-2)"><span><code>number.minus-2</code></span><span>dimension</span><span><span>-2px</span></span></button>
+            <button type="button" class="token" data-token="var(--su-number-minus-5)"><span><code>number.minus-5</code></span><span>dimension</span><span><span>-5px</span></span></button>
+          </div></div>
+        </div>
+        <div class="su-acc-part">
+          <h2><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-font"><span>Font <span class="su-count" data-tone="neutral">7</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h2>
+          <div class="su-fold" id="list-font"><div class="su-acc-say">
+            <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
+            <button type="button" class="token" data-token="var(--su-font-family-component)"><span><code>font.family.component</code></span><span>fontFamily</span><span><span>Istok Web</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-family-display)"><span><code>font.family.display</code></span><span>fontFamily</span><span><span>Yatra One</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-family-body)"><span><code>font.family.body</code></span><span>fontFamily</span><span><span>Space Grotesk</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-family-code)"><span><code>font.family.code</code></span><span>fontFamily</span><span><span>Menlo</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-weight-regular)"><span><code>font.weight.regular</code></span><span>fontWeight</span><span><span>400</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-weight-medium)"><span><code>font.weight.medium</code></span><span>fontWeight</span><span><span>500</span></span></button>
+            <button type="button" class="token" data-token="var(--su-font-weight-bold)"><span><code>font.weight.bold</code></span><span>fontWeight</span><span><span>700</span></span></button>
+          </div></div>
+        </div>
+        <!--/rows-->
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More tokens"><a href="tokens/semantic.html" style="grid-column:2;text-align:right"><span>Next</span>Semantic</a></nav>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-brand"><span>Sutra</span><p>Tokens, components and guidelines in one place.</p></div>
+      <div class="foot-cols">
+        <div><span class="label">DOCUMENTATION</span><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="foundations.html">Foundations</a><a href="components.html">Components</a><a href="tokens.html">Tokens</a></div>
+        <div><span class="label">RESOURCES</span><a href="https://www.figma.com/design/51KhovSC8nCTIxJ9eM9JDR/Design-Systems" target="_blank" rel="noopener">Figma library</a><a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://hugeicons.com/icons/stroke-rounded" target="_blank" rel="noopener">Icons by Hugeicons</a></div>
+      </div>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

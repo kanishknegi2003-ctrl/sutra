@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radius | Sutra</title>
+<meta name="description" content="How soft each corner is, from chips to cards.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra"><meta property="og:title" content="Radius | Sutra"><meta property="og:description" content="How soft each corner is, from chips to cards."><meta property="og:url" content="https://sutra-design-system.vercel.app/foundations/radius.html"><meta property="og:image" content="https://sutra-design-system.vercel.app/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/mark-white.png" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=a4341d94">
+<link rel="stylesheet" href="../styles.css?v=7c222d09">
+<link rel="stylesheet" href="../foundations.css?v=bf22ac88">
+<link rel="stylesheet" href="../tokens/primitive.css?v=a41b1ff2">
+<link rel="stylesheet" href="../tokens/semantic.css?v=01849f0d">
+<link rel="stylesheet" href="../tokens/component.css?v=dcf6efdd">
+<link rel="stylesheet" href="../components/tokens.css?v=891e629a">
+<link rel="stylesheet" href="../components/field.css?v=f45f190b">
+<link rel="stylesheet" href="../components/slider.css?v=f2ff7ace">
+<link rel="stylesheet" href="../components/button.css?v=981036cb">
+<link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
+<link rel="stylesheet" href="../components/shared.css?v=28c81d83">
+<link rel="stylesheet" href="../components/cart-bar.css?v=08ad31bd">
+<link rel="stylesheet" href="../components/bill.css?v=2dc8928c">
+<link rel="stylesheet" href="../components/accordion.css?v=8c258fef">
+<link rel="expect" href="#doc-end" blocking="render">
+<script src="../script.js?v=913ac1f5" defer blocking="render"></script>
+<script src="../components/slider.js?v=3521ac1a" defer></script>
+<script src="../components/shared.js?v=967f652f" defer></script>
+<script src="../components/overlay.js?v=df7e6d58" defer></script>
+<script src="../foundations.js?v=66e8e2de" defer></script>
+<script src="../foundations/art.js?v=02ae4c3a" defer blocking="render"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icon-arrow_forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L4.99997 12"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6"/></symbol><symbol id="icon-expand_more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"/></symbol><symbol id="arrow-circle" viewBox="0 0 36 36" fill="none"><rect x="0.5" y="0.5" width="35" height="35" rx="17.5" stroke="currentColor"/><path d="M23.1171 16.3836C23.1171 16.3836 19.086 18.8002 16.5009 20.3591C13.9888 21.8738 10.2867 24.579 10.2867 24.579L8.56993 21.7218C8.56993 21.7218 12.6965 19.723 15.2133 18.2161C17.8033 16.6654 21.8295 14.2407 21.8295 14.2407C21.8295 14.2407 19.0228 13.8483 17.2605 13.4241C15.2566 12.9418 12.2241 11.8458 12.2241 11.8458L12.8496 9.42833C12.8496 9.42833 16.5883 10.9474 19.0815 11.6008C21.9501 12.3525 26.5717 12.8496 26.5717 12.8496C26.5717 12.8496 24.9232 17.2509 24.2319 20.1724C23.6483 22.6388 23.1504 26.5717 23.1504 26.5717L20.7222 25.989C20.7222 25.989 21.1671 23.4115 21.5532 21.7819C22.0593 19.6462 23.1171 16.3836 23.1171 16.3836Z" fill="currentColor"/></symbol><symbol id="external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4M10.5 13.5 20.5 3.5M15 3.5h5.5V9"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Links marked data-soon have no page yet. Set the real href and remove data-soon to switch one on. -->
+<header class="top" id="top">
+  <a class="brand" href="../index.html"><img src="../assets/mark-white.png" width="32" height="32" alt="">Sutra</a>
+  <nav class="parts" aria-label="Main">
+    <a href="../getting-started.html" data-part="getting-started">Getting started</a>
+    <a href="../foundations.html" data-part="foundations" aria-current="true">Foundations</a>
+    <a href="../tokens.html" data-part="tokens">Tokens</a>
+    <a href="../components.html" data-part="components">Components</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://sutra-design-system.vercel.app/storybook/" target="_blank" rel="noopener">Storybook <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme" aria-label="Light mode" aria-haspopup="dialog" data-opens="light-mode"><span>Light mode</span><i class="sky" aria-hidden="true"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></svg></i></button>
+  </div>
+  <button class="btn menu" data-type="secondary" data-size="md" type="button" aria-expanded="false" aria-controls="side-panel">Menu</button>
+</header>
+<aside class="side" id="side">
+  <div class="side-panel" id="side-panel">
+    <nav aria-label="Foundations">
+      <div class="group"><div class="sub" id="sub" style="--i:5;--n:9"><i></i><a href="../foundations.html">Overview</a><a href="colours.html">Colours</a><a href="typography.html">Typography</a><a href="spacing.html">Spacing</a><a href="layout.html">Layout</a><a href="radius.html" aria-current="page">Radius</a><a href="elevation.html">Elevation</a><a href="motion.html">Motion</a><a href="sizing.html">Sizing</a></div></div>
+    </nav>
+    <div class="side-foot">
+    </div>
+  </div>
+</aside>
+<script>try{const y=+sessionStorage.getItem('sutra-side');document.querySelectorAll('.side nav,.side-panel').forEach(e=>{e.scrollTop=y})}catch(e){}</script>
+
+<main id="main" tabindex="-1">
+  <div class="doc">
+    <header class="doc-head with-art">
+      <div><h1>Radius</h1>
+      <p>The corner grows with the element, so a small tag and a large card look equally round. Corner smoothing is 100%, so the curve eases into the edge. Drag to change the size.</p></div>
+      <div class="demo" data-art="radius"></div>
+    </header>
+
+    <section aria-label="Radius">
+      <div class="split"><div class="steps-list" id="radii"></div>
+        <div class="stage tall" data-ground="dark"><div class="shape" id="shape"><span id="shape-n"></span></div>
+          <div class="dials"><p id="side-n"></p>
+            <div class="field" data-slide data-after="px" id="w-range">
+              <div class="su-slide-top"><label class="field-label" for="w-range-in">Width</label><output for="w-range-in"></output></div>
+              <div class="su-slide"><div class="su-slide-track"></div><input type="range" id="w-range-in" min="16" max="240" value="200"><span class="su-slide-knob"></span></div></div>
+            <div class="field" data-slide data-after="px" id="h-range">
+              <div class="su-slide-top"><label class="field-label" for="h-range-in">Height</label><output for="h-range-in"></output></div>
+              <div class="su-slide"><div class="su-slide-track"></div><input type="range" id="h-range-in" min="16" max="120" value="48"><span class="su-slide-knob"></span></div></div></div></div></div>
+    </section>
+
+    <section aria-labelledby="h-side">
+      <h2 id="h-side">Radius by shorter side</h2>
+      <p class="rule">When the width and height fall in different steps, use the smaller number. A box 90px wide and 70px tall follows 70, so it gets 16px.</p>
+      <div class="sides" id="sides"></div>
+    </section>
+
+    <section aria-labelledby="h-nest">
+      <h2 id="h-nest">Nested corner radius</h2>
+      <p class="rule">Inner radius = outer radius − padding. It applies to every interactive element near a corner of its container, so the two curves stay parallel. The Button is the exception: it keeps its own radius wherever it is, so it always looks the same. A static element, one that is only there to read, ignores the outer radius and follows its own shorter side.</p>
+      <div class="sides nests">
+        <figure><div inert><div class="su-cart">
+          <div class="su-cart-more" style="--p:.64"><span>₹180 more and delivery is free</span><i></i></div>
+          <button type="button" class="su-cart-go"><span>2 items</span><span class="su-cart-view">₹320</span><span class="su-cart-view">View cart<svg aria-hidden="true"><use href="#icon-arrow_forward"/></svg></span></button>
+        </div></div><figcaption><b>Interactive: follows the container</b>Outer radius 16 − padding 4 = inner radius 12px</figcaption></figure>
+        <figure><div inert><div class="su-bill" data-corners>
+          <dl><div><dt>Food</dt><dd>₹640</dd></div><div><dt>Delivery</dt><dd><s>₹40</s><em>Free</em></dd></div></dl>
+          <div class="su-bill-pay"><span>To pay</span><span>₹677</span></div>
+          <div class="su-bill-saved">You saved ₹40. Dessert money.</div>
+        </div></div><figcaption><b>Static: follows its own size</b>Green strip is 26px tall, so it gets 8px</figcaption></figure>
+        <figure><div inert><div class="su-panel" data-kind="dialog">
+          <div class="su-panel-top"><h2 class="su-panel-title">Leave your biryani behind?</h2></div>
+          <div class="su-panel-body"><p>It’s still hot.</p></div>
+          <div class="su-panel-foot"><button type="button" class="btn" data-type="primary" data-size="md"><span class="lab">Stay</span></button><button type="button" class="btn" data-type="secondary" data-size="md"><span class="lab">Leave</span></button></div>
+        </div></div><figcaption><b>Button: keeps its own</b>Outer radius 24 − padding 20 would be 4, but a Button is always 8px</figcaption></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-open">
+      <h2 id="h-open">Expandable and resizable components</h2>
+      <p class="rule">The size a component starts with decides its corner. When it opens, grows or gets narrow, the corner stays exactly the same, and so do the corners inside it.</p>
+      <div class="sides nests">
+        <figure><div inert><div class="su-acc" data-apart><div class="su-acc-part"><h3><button type="button" class="su-acc-top" aria-expanded="false"><span>Where is my food?</span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3><div class="su-fold"><div class="su-acc-say"><p>Two streets away. Your rider is arguing with a cow, and the cow is winning.</p></div></div></div></div></div><figcaption><b>Closed: 53px tall</b>So it gets 12px</figcaption></figure>
+        <figure><div inert><div class="su-acc" data-apart><div class="su-acc-part"><h3><button type="button" class="su-acc-top" aria-expanded="true"><span>Where is my food?</span><svg class="su-turn" aria-hidden="true" style="transform:rotate(180deg)"><use href="#icon-expand_more"/></svg></button></h3><div class="su-fold"><div class="su-acc-say"><p>Two streets away. Your rider is arguing with a cow, and the cow is winning.</p></div></div></div></div></div><figcaption><b>Open: over 80px tall</b>It keeps its 12px</figcaption></figure>
+      </div>
+    </section>
+
+    <nav class="pager" id="doc-end" aria-label="More foundations"><a href="layout.html"><span>Previous</span>Layout</a><a href="elevation.html"><span>Next</span>Elevation</a></nav>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-brand"><span>Sutra</span><p>Tokens, components and guidelines in one place.</p></div>
+      <div class="foot-cols">
+        <div><span class="label">DOCUMENTATION</span><a href="../index.html">Overview</a><a href="../getting-started.html">Getting started</a><a href="../foundations.html">Foundations</a><a href="../components.html">Components</a><a href="../tokens.html">Tokens</a></div>
+        <div><span class="label">RESOURCES</span><a href="https://www.figma.com/design/51KhovSC8nCTIxJ9eM9JDR/Design-Systems" target="_blank" rel="noopener">Figma library</a><a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://hugeicons.com/icons/stroke-rounded" target="_blank" rel="noopener">Icons by Hugeicons</a></div>
+      </div>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

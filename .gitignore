@@ -1,0 +1,22 @@
+# The computer's own files
+.DS_Store
+
+# Made again by npm
+node_modules/
+storybook/site/
+
+# Old test pictures
+ov/
+site-build/
+.vercel/
+
+# Drawings made by hand, only on Kanishk's computer
+/Button.*
+/Frame 2.*
+/opt.*
+/*logo*.png
+/sutra
+/A2 */
+/Foundations 1 */
+.vercel
+.env*

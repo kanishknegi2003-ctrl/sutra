@@ -1,0 +1,27 @@
+/* The Components overview: a search, and every component in its group. The pictures are the components themselves. */
+.finder{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.finder .field{--field-width:min(400px,100%)}
+.finder p{font-size:14px;color:var(--desc)}
+.kind{margin-top:56px;scroll-margin-top:calc(var(--top) + 24px)}
+.kind>h2{font-size:28px;line-height:1.3;margin-bottom:20px}
+.kind .grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.kind .card{position:relative}.kind .body{position:static}
+.kind .card h3{margin:0;font:400 23px/1.3 var(--display);transition:color .2s}.kind .card:hover .body h3,.kind .card:focus-within .body h3{color:var(--accent-text)}
+.kind .card h3 a{color:inherit}
+/* What is out of view isn't drawn, so eighty moving pictures cost nothing. */
+.kind .demo{content-visibility:auto;border-radius:var(--r-demo);corner-shape:squircle}
+/* The big ones are shown smaller, so every picture has air around it: at least 20px above and below and 12px at the sides. */
+.kind .demo{container-type:inline-size}
+.kind .demo>*{scale:var(--fit,1)}
+.kind :is([data-card=reasoning],[data-card=ghost-text],[data-card=queue],[data-card=checkpoint],[data-card=chain-of-thought],[data-card=tasks]) .demo>*{zoom:.85}
+.kind :is([data-card=sources],[data-card=empty-state],[data-card=model-selector],[data-card=subagents],[data-card=stack-trace],[data-card=confirmation],[data-card=address]){--fit:.85}
+.kind :is([data-card=test-runner],[data-card=response-comparison],[data-card=terminal],[data-card=memory]){--fit:.75}
+@container (max-width:275px){.kind :is([data-card=search-field],[data-card=time-slot],[data-card=badge],[data-card=thumbnail],[data-card=offer],[data-card=cart-bar],[data-card=app-bar],[data-card=ghost-text],[data-card=selection-toolbar],[data-card=reasoning],[data-card=confidence],[data-card=checkpoint]) .demo>*{scale:.87}}
+/* Every component lies whole and in the middle of its picture, also a sheet that belongs at the edge of a screen. A big one is made smaller. */
+.kind .demo:has(>.mini){grid-template-rows:minmax(0,1fr)}
+.kind [data-card=prompt-input]{--fit:.92}.kind [data-card=prompt-input] .mini{width:380px;margin-inline:-110px}
+.kind [data-card=side-nav]{--fit:.78}
+.kind [data-card=bottom-sheet]{--fit:.65}.kind [data-card=side-sheet]{--fit:.8}.kind [data-card=side-sheet] .su-panel{height:290px}
+.kind[hidden],.kind .card[hidden],#none[hidden]{display:none}
+#none{margin-top:32px}#none .btn::before{content:"";position:absolute;inset:-4px}
+@media (max-width:860px){.kind{margin-top:40px}}

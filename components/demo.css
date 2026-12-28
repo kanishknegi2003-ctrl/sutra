@@ -1,0 +1,18 @@
+/* The pretend phone, dishes and small pictures used on some component pages. Not part of the components. */
+.phone{display:flex;flex-direction:column;position:relative;width:100%;max-width:360px;height:440px;overflow:hidden;border-radius:24px;background:#0E1319;box-shadow:0 0 0 1px #313D49}
+.live>.phone{max-width:360px}
+.states .su-pages{justify-content:flex-start}
+.phone-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;outline-offset:-2px}.phone-in{padding:12px}.phone>.phone-in{flex:1;min-height:0;overflow:hidden}
+.phone-foot{position:absolute;left:8px;right:8px;bottom:8px}
+.phone-hint{display:grid;place-items:center;height:340px;font:400 28px/36px 'Istok Web',system-ui,sans-serif;color:#52667A}
+.dish{display:flex;align-items:center;gap:12px;padding:8px 0;font:var(--su-font-component-weight) var(--su-font-component-c16-size)/var(--su-font-component-c16-line-height) var(--su-font-component-family);color:var(--su-ink,#F6F7F9);text-align:left;-webkit-font-smoothing:antialiased}.dish+.dish{border-top:1px solid var(--su-rail,#313D49)}
+.dish>img{flex:none;width:53px;height:53px;object-fit:cover;border-radius:12px}.dish>div:not([class]){flex:1;min-width:0}.dish small{display:block;font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family);color:var(--su-note,#91A3B5)}.dish-name{display:flex;align-items:center;gap:6px}
+.sheet-part{padding:8px 0}.sheet-part>span{display:block;margin-bottom:8px;font:var(--su-font-component-weight) var(--su-font-component-c14-size)/var(--su-font-component-c14-line-height) var(--su-font-component-family);color:#91A3B5}.sheet-line{padding:8px 0;border-top:1px solid #313D49}
+.sheet-pic{display:block;width:100%;height:160px;margin-bottom:12px;object-fit:cover;border-radius:24px}
+.mini{width:360px;transform:scale(.62);display:grid;justify-items:center;grid-template-columns:100%}.hero-btn:has(.mini){overflow:hidden;grid-template-columns:minmax(0,1fr)}.hero-btn>.mini{justify-self:center;margin-inline:-100px}
+/* The same pictures as on the overview: whole and in the middle, and smaller when the component is big. */
+.hero-btn:has(>.mini>[data-kind=bottom],>.mini>[data-kind=side]){grid-template-rows:minmax(0,1fr)}.hero-btn>.mini:has(>[data-kind=bottom]){scale:.65}.hero-btn>.mini:has(>[data-kind=side]){scale:.8}.hero-btn>.mini>.su-panel[data-kind=side]{height:290px}
+.hero-btn:has(>.mini>.su-side){grid-template-rows:minmax(0,1fr)}.hero-btn>.mini:has(.su-side,.su-compare){scale:.78}.hero-btn>.mini:has(.su-compare){scale:.75}.hero-btn>.mini:has(.su-term,.su-memory){scale:.9}
+.side-try{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;width:100%}.side-try>.su-side{height:400px}
+.states .su-panel[data-kind=side]{max-width:none;height:360px}.states .su-panel{max-height:none}
+@supports (corner-shape:superellipse(2)){.phone,.sheet-pic{border-radius:48px;corner-shape:superellipse(2.13)}.dish>img{border-radius:24px;corner-shape:superellipse(2.13)}}

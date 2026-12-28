@@ -1,0 +1,12 @@
+/* Shake: a small "no", like shaking your head. For something a person got wrong.
+   Add the shake class to play it. Each swing is smaller than the last, so it settles instead of stopping. */
+@keyframes sutra-shake{
+  0%,100%{transform:none}
+  14%{transform:translateX(-6px)}
+  32%{transform:translateX(6px)}
+  50%{transform:translateX(-4px)}
+  68%{transform:translateX(3px)}
+  84%{transform:translateX(-1.5px)}
+}
+.shake{animation:sutra-shake .55s ease-in-out}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}

@@ -1,0 +1,65 @@
+/* Chat. Add it after field.css, shared.css, avatar.css, chip.css and button.css.
+   .su-chat holds the top bar, the messages in .su-chat-list, the quick replies and the box to write in. Every part but the list can be left out.
+   data-is on .su-chat says what the other person does: online, typing or away. data-horn="bottom" moves the horns to the bottom corner.
+   .su-msg is one message and data-mine one of your own, with data-state: sending, sent, delivered, read or failed. */
+.su-chat{--su-ink:initial;--su-note:initial;--su-ground:var(--su-chat-fill);display:flex;flex-direction:column;width:100%;height:var(--su-chat-height,auto);border-radius:var(--su-chat-radius);background:var(--su-chat-fill);box-shadow:inset 0 0 0 var(--su-border-size-1) var(--su-chat-border);color:var(--su-chat-bubble-color-theirs);font:var(--su-font-component-weight) var(--su-chat-text-font-size)/var(--su-chat-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+@supports (corner-shape:superellipse(2)){.su-chat{border-radius:calc(var(--su-chat-radius)*2);corner-shape:superellipse(2.13)}}
+.su-chat-top{display:flex;align-items:center;gap:var(--su-space-12);padding:var(--su-space-16) var(--su-chat-padding-x) var(--su-space-12);border-bottom:var(--su-border-size-1) solid var(--su-chat-divider)}
+.su-chat-who{flex:1;min-width:0}
+.su-chat-who b{display:block;overflow:hidden;font-weight:var(--su-font-component-weight);text-overflow:ellipsis;white-space:nowrap}
+.su-chat .su-avatar-mark{transition:transform .3s var(--su-ease)}.su-chat[data-is=away] .su-avatar-mark{transform:translate(50%,50%) scale(0)}
+/* Online, typing and last seen lie on top of each other, and data-is shows one. */
+.su-chat-is{display:grid;grid-template-columns:minmax(0,1fr);font:var(--su-font-component-weight) var(--su-chat-note-font-size)/var(--su-chat-note-line-height) var(--su-font-component-family);color:var(--su-chat-time-color)}
+.su-chat-is>*{grid-area:1/1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .3s var(--su-ease),visibility .25s}
+.su-chat:not([data-is=typing],[data-is=away]) [data-when=online],.su-chat[data-is=typing] [data-when=typing],.su-chat[data-is=away] [data-when=away]{visibility:visible;opacity:1;transform:none}
+.su-chat-is [data-when=typing]{color:var(--su-chat-typing-color)}
+
+/* The messages */
+.su-chat-list{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:var(--su-space-16);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--su-chat-border) transparent;outline:none}
+.su-chat-list:focus-visible{box-shadow:inset 0 0 0 var(--su-border-size-2) var(--su-chat-focus-ring-color);border-radius:var(--su-corner-radius-8)}
+.su-chat-day{align-self:center;margin:var(--su-space-12) 0;font:var(--su-font-component-weight) var(--su-chat-time-font-size)/var(--su-chat-time-line-height) var(--su-font-component-family);color:var(--su-chat-time-color);text-align:center}.su-chat-day:first-child{margin-top:0}
+.su-msg{--side:-1;--at:0px;--top:1;--bottom:0;flex:none;display:flex;flex-direction:column;align-items:flex-start;margin-top:var(--su-chat-bubble-gap-other-person);transition:margin .3s var(--su-ease)}
+.su-msg[data-mine]{--side:1;--at:100%;align-items:flex-end}
+.su-msg:first-child,.su-chat-day+.su-msg{margin-top:0}
+/* The same person again: closer together and no second horn. */
+.su-msg[data-mine]+.su-msg[data-mine],.su-msg:not([data-mine])+.su-msg:not([data-mine]){--top:0;margin-top:var(--su-chat-bubble-gap-same-person)}
+.su-chat[data-horn=bottom] .su-msg{--top:0;--bottom:1}
+.su-chat[data-horn=bottom] :is(.su-msg[data-mine]:has(+.su-msg[data-mine]),.su-msg:not([data-mine]):has(+.su-msg:not([data-mine],[data-typing]))),.su-chat[data-horn=bottom][data-is=typing] .su-msg:not([data-mine]):has(+[data-typing]){--bottom:0}
+.su-msg-box{position:relative;max-width:84%;padding:var(--su-chat-bubble-padding-y) var(--su-chat-bubble-padding-x);background:var(--su-chat-bubble-fill-theirs);color:var(--su-chat-bubble-color-theirs);font:var(--su-font-component-weight) var(--su-chat-text-font-size)/var(--su-chat-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+.su-msg[data-mine] .su-msg-box{background:var(--su-chat-bubble-fill-yours);color:var(--su-chat-bubble-color-yours)}
+.su-msg[data-mine][data-state=failed] .su-msg-box{background:var(--su-chat-bubble-fill-failed);color:var(--su-chat-bubble-color-theirs)}
+/* The horn: it leans out of the corner, away from the message, and its tip is round. One drawing, turned over for the other side and for the bottom.
+   The bubble's corner is 26px from the left of the drawing and 4px from its top. */
+.su-msg-box::before,.su-msg-box::after{content:"";position:absolute;left:calc(var(--at) - 26px);width:35px;height:26px;background:inherit;-webkit-mask:var(--horn) 0 0/100% 100% no-repeat;mask:var(--horn) 0 0/100% 100% no-repeat;transform-origin:26px 4px;pointer-events:none;transition:scale .3s var(--su-ease);
+  --horn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 26'%3E%3Cpath d='M0 4H12C20 4 25 3 30 .9C33.5-.5 36 2 34.2 4.8C31.5 8.8 26 12 26 20V26H0Z'/%3E%3C/svg%3E")}
+.su-msg-box::before{top:-4px;scale:calc(var(--side)*var(--top)) var(--top)}
+.su-msg-box::after{top:calc(100% - 4px);scale:calc(var(--side)*var(--bottom)) calc(-1*var(--bottom))}
+/* The time sits at the end of the last line, or below it when there is no room. */
+.su-msg-box p{position:relative;z-index:1;display:flow-root;margin:0;font:inherit;color:inherit;overflow-wrap:anywhere;white-space:pre-line}
+.su-msg-meta{float:right;display:flex;align-items:center;gap:var(--su-space-2);height:16px;margin:var(--su-space-4) 0 0 var(--su-space-12);font:var(--su-font-component-weight) var(--su-chat-time-font-size)/var(--su-chat-time-line-height) var(--su-font-component-family);color:var(--su-chat-time-color);white-space:nowrap;transition:color .25s}
+.su-msg[data-mine]:not([data-state=failed]) .su-msg-meta{color:color-mix(in srgb,var(--su-chat-bubble-color-yours) 75%,var(--su-chat-typing-color))}
+.su-msg-meta svg{flex:none;width:var(--su-size-icon-16);height:var(--su-size-icon-16);transition:color .25s}
+.su-msg[data-state=read] .su-msg-meta svg{color:var(--su-chat-read-color)}.su-msg[data-state=failed] .su-msg-meta svg{color:var(--su-chat-error-color)}
+.su-msg-again{position:relative;height:var(--su-size-control-sm);margin:0;padding:0 var(--su-space-4);border:0;border-radius:var(--su-corner-radius-8);background:none;color:var(--su-chat-error-color);font:var(--su-font-component-weight) var(--su-chat-note-font-size)/var(--su-chat-note-line-height) var(--su-font-component-family);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.su-msg-again::before{content:"";position:absolute;inset:-8px 0}.su-msg-again:hover{color:var(--su-color-text-error-light)}
+.su-msg-again:focus-visible{outline:var(--su-chat-focus-ring-width) solid var(--su-chat-focus-ring-color);outline-offset:-2px}
+/* Typing: always the last one in the list. It opens when data-is says so. */
+.su-msg[data-typing]{height:0;margin-top:0!important;visibility:hidden;opacity:0;transform:scale(0);transform-origin:0 0;transition:height .3s var(--su-ease),margin .3s var(--su-ease),transform .3s var(--su-ease),opacity .2s,visibility .2s}
+.su-chat[data-is=typing] .su-msg[data-typing]{height:var(--su-chat-input-height);margin-top:var(--su-chat-bubble-gap-other-person)!important;visibility:visible;opacity:1;transform:none}
+.su-chat[data-is=typing] .su-msg:not([data-mine])+.su-msg[data-typing]{margin-top:var(--su-chat-bubble-gap-same-person)!important}
+.su-msg-dots{position:relative;z-index:1;display:flex;align-items:center;gap:var(--su-space-4);height:21px}
+.su-msg-dots i{width:6px;height:6px;border-radius:50%;background:var(--su-chat-typing-fill);animation:su-typing var(--su-typing) infinite}
+.su-msg-dots i:nth-child(2){animation-delay:.15s}.su-msg-dots i:nth-child(3){animation-delay:.3s}
+@keyframes su-typing{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* Quick replies and the box to write in */
+.su-chat-foot{border-top:var(--su-border-size-1) solid var(--su-chat-divider);padding:var(--su-space-12) 0 var(--su-space-16)}
+.su-chat-quick{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transition:grid-template-rows .35s var(--su-ease),opacity .25s,visibility .35s}
+.su-chat-quick[data-away]{grid-template-rows:0fr;visibility:hidden;opacity:0}
+.su-chat-quick>div{display:flex;gap:var(--su-space-6);min-height:0;padding:0 var(--su-chat-padding-x);overflow:auto hidden;scrollbar-width:none;scroll-padding:0 var(--su-space-16);-webkit-mask:var(--ends);mask:var(--ends);--ends:linear-gradient(to right,transparent 1px,#000 16px calc(100% - 16px),transparent calc(100% - 1px))}
+.su-chat-quick .su-chip{flex:none;margin:var(--su-space-2) 0 var(--su-space-12)}.su-chat-quick:last-child .su-chip{margin-bottom:var(--su-space-2)}
+.su-chat-quick .su-chip::before{content:"";position:absolute;inset:-4px 0}
+.su-chat-write{display:flex;align-items:flex-end;gap:var(--su-space-8);margin:0;padding:0 var(--su-chat-padding-x)}
+.su-chat-write .field{--field-width:100%;flex:1;min-width:0}
+.su-chat-write .btn{width:var(--su-chat-input-height);height:var(--su-chat-input-height);padding:0}.su-chat-write .btn::before{content:"";position:absolute;inset:-4px}
+@media (prefers-reduced-motion:reduce){.su-chat *,.su-chat ::before,.su-chat ::after{transition:none;animation:none}}

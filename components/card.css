@@ -1,0 +1,30 @@
+/* Card. Add it after shared.css. One thing with a picture, words and something to do.
+   .su-card-link is the name and also the whole card. Buttons on the card lie above it. data-way="side" puts the picture next to the words. data-off is for sold out. */
+.su-card{--card-edge:var(--su-card-border-default);--card-ring:transparent;position:relative;display:flex;flex-direction:column;width:100%;min-width:0;border-radius:var(--su-card-radius);background:var(--su-card-fill-default);color:var(--su-card-name-color-default);font:var(--su-font-component-weight) var(--su-card-name-font-size)/var(--su-card-name-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased;transition:background .2s}
+.su-card::after{content:"";position:absolute;inset:0;border:var(--su-card-border-width) solid var(--card-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-2) var(--card-ring);pointer-events:none;transition:border-color .2s,box-shadow .2s}
+.su-card:is(:has(.su-card-link:hover),[data-state=hover]){--card-edge:var(--su-card-border-hover);background:var(--su-card-fill-hover)}
+.su-card:is(:has(.su-card-link:focus-visible),[data-state=focused]){--card-ring:var(--su-card-focus-ring-color)}
+/* A card is always dark, so what is inside it uses its light words, also on a light page. */
+.su-card{--su-ink:initial;--su-note:initial;--su-ground:initial;--su-rail:initial;--su-rail-ink:initial;--su-good:initial;--su-brand:initial;--su-bad:initial}
+/* The picture touches the edge, so it has the corners of the card on that side. */
+.su-card-pic{position:relative;flex:none;height:160px;overflow:hidden;border-radius:var(--su-card-radius) var(--su-card-radius) 0 0;background:var(--su-card-picture-fill)}
+.su-card-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--su-ease),filter .25s,opacity .25s}
+.su-card:is(:has(.su-card-link:hover),[data-state=hover]) .su-card-pic img{transform:scale(1.04)}
+.su-card-tag{position:absolute;z-index:1;left:12px;top:12px;max-width:calc(100% - 64px);pointer-events:none}
+.su-card-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--su-space-4);padding:var(--su-card-padding)}
+.su-card-top{display:flex;align-items:center;gap:var(--su-space-8)}.su-card-top>:last-child:not(.su-card-link){margin-left:auto}
+.su-card-link{min-width:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.su-card-link::before{content:"";position:absolute;inset:0;z-index:1}
+.su-card-in p{margin:0;font:var(--su-font-component-weight) var(--su-card-text-font-size)/var(--su-card-text-line-height) var(--su-font-component-family);color:var(--su-card-text-color-default)}
+.su-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--su-space-8);margin-top:auto;padding-top:var(--su-space-12)}
+.su-card-foot>:is(.btn,.su-stepper){z-index:2}.su-card-foot[data-wide]>.btn{flex:1 1 0}
+/* Save it. 8px from the edge, so its corner is 24 minus 8. */
+.su-card .su-card-save{--su-in:var(--su-card-save-radius);position:absolute;z-index:2;right:var(--su-card-save-inset);top:var(--su-card-save-inset);background:var(--su-color-alpha-ink-75);color:var(--su-color-text-on-surface)}
+.su-card-save:hover{background:var(--su-color-surface-extra-bold)}.su-card-save input{position:absolute;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);margin:0;opacity:0;cursor:pointer}
+.su-card .su-card-save:has(:checked){background:var(--su-card-save-fill-chosen);color:var(--su-card-save-color-chosen)}.su-card-save:has(:focus-visible){outline:var(--su-border-size-2) solid var(--su-color-border-info-light);outline-offset:2px}
+.su-card-save svg{pointer-events:none;transition:transform .35s var(--su-ease)}.su-card-save:active svg{transform:scale(.8)}
+.su-card[data-way=side]{flex-direction:row}.su-card[data-way=side] .su-card-pic{width:112px;height:auto;min-height:112px;border-radius:var(--su-card-radius) 0 0 var(--su-card-radius)}
+.su-card[data-way=side] .su-card-pic img{position:absolute;inset:0}
+.su-card[data-off] .su-card-pic img{filter:grayscale(1);opacity:.45}.su-card[data-off] .su-card-link{color:var(--su-card-name-color-closed)}.su-card[data-off] p{color:var(--su-card-text-color-closed)}
+@supports (corner-shape:superellipse(2)){.su-card{border-radius:calc(var(--su-card-radius)*2);corner-shape:superellipse(2.13)}.su-card-pic{border-radius:calc(var(--su-card-radius)*2) calc(var(--su-card-radius)*2) 0 0;corner-shape:superellipse(2.13)}.su-card[data-way=side] .su-card-pic{border-radius:calc(var(--su-card-radius)*2) 0 0 calc(var(--su-card-radius)*2)}}
+@media (prefers-reduced-motion:reduce){.su-card .su-card-pic img{transform:none!important}}

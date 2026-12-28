@@ -1,0 +1,21 @@
+/* Voice input. Add it after prompt-input.css. Two buttons in the foot of the prompt input: data-write writes down what you say, data-talk starts talking with the AI.
+   While one of them is on, a row takes the place of the foot. data-voice on .su-prompt says what happens:
+   listening, or thinking while the words are written down; talking when it is your turn, or answering when the AI speaks. data-muted turns your own voice off. */
+.su-prompt-foot:has(.su-voice){position:relative}
+.su-prompt-foot :is([data-write],[data-talk])::before{inset:-8px -4px}.su-voice .su-x::before{inset:-8px}
+.su-prompt-foot:has(.su-voice)>:not(.su-voice){transition:opacity .25s,background .2s,color .2s}
+.su-prompt[data-voice] .su-prompt-foot>:not(.su-voice){opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.su-voice{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:var(--su-voice-gap);height:var(--su-voice-height);transition:opacity .25s}
+.su-prompt:not([data-voice=listening],[data-voice=thinking]) .su-voice[data-for=write],.su-prompt:not([data-voice=talking],[data-voice=answering]) .su-voice[data-for=talk]{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+/* The bars run from right to left: the newest sound is next to the time. */
+.su-voice-wave{display:flex;flex:1 1 0;align-items:center;justify-content:flex-end;gap:var(--su-voice-bar-gap);min-width:0;height:24px;overflow:hidden;color:var(--su-voice-bar-fill-listening);transition:color .35s}
+.su-voice-wave i{flex:none;width:3px;height:3px;border-radius:2px;background:currentColor}
+.su-prompt[data-voice=thinking] .su-voice-wave{color:var(--su-voice-bar-fill-writing)}.su-prompt[data-voice=answering] .su-voice-wave{color:var(--su-voice-bar-fill-talking)}.su-prompt[data-voice=talking][data-muted] .su-voice-wave{color:var(--su-voice-bar-fill-muted)}
+.su-voice-time{flex:none;min-width:28px;color:var(--su-voice-text-color);font:var(--su-font-component-weight) var(--su-voice-text-font-size)/var(--su-voice-text-line-height) var(--su-font-component-family);font-variant-numeric:tabular-nums;text-align:right}
+.su-voice [data-done]{width:var(--su-voice-done-size);height:var(--su-voice-done-size);padding:0}.su-voice .btn::before{content:"";position:absolute;inset:-4px}
+.su-voice .btn svg{transition:opacity .2s}.su-prompt[data-voice=thinking] .su-voice .btn{pointer-events:none}.su-prompt[data-voice=thinking] .su-voice .btn svg{opacity:.4}
+/* Whose turn it is. All the words lie in one place, so the row never changes size. */
+.su-voice-turn{flex:none;display:grid;justify-items:end;color:var(--su-voice-text-color);font:var(--su-font-component-weight) var(--su-voice-text-font-size)/var(--su-voice-text-line-height) var(--su-font-component-family)}.su-voice-turn>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.su-prompt:not([data-muted])[data-voice=talking] [data-turn=you],.su-prompt[data-voice=answering] [data-turn=ai],.su-prompt[data-muted][data-voice=talking] [data-turn=muted]{opacity:1;visibility:visible}
+.su-voice [data-mute] svg{grid-area:1/1;transition:opacity .2s,transform .3s var(--su-ease)}.su-prompt:not([data-muted]) [data-mute] svg+svg,.su-prompt[data-muted] [data-mute] svg:first-child{opacity:0;transform:scale(.5)}
+.su-prompt[data-muted] [data-mute]{color:var(--su-voice-mute-color)}

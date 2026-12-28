@@ -1,0 +1,34 @@
+/* Checkbox. Add it after field.css: the label, help, error and disabled colours are the same as the other fields.
+   One checkbox needs only this file. checkbox.js adds "tick all", checking and the error. */
+.ticks{display:grid}
+/* The whole row is the button: 37px tall like an option in Select, with 8px above and below the text. */
+.tick{--tick-edge:var(--su-checkbox-box-border-default);--tick-line:var(--field-line);--tick-ring:transparent;--tick-fill:var(--su-checkbox-box-fill-default);
+  position:relative;display:flex;gap:var(--su-checkbox-gap);width:fit-content;max-width:100%;padding:var(--su-checkbox-padding-y) 0;color:var(--field-label);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.ticks .tick{width:auto}
+.tick input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.tick-text{min-width:0;overflow-wrap:anywhere}
+.tick small{display:block;font-size:var(--su-checkbox-help-font-size);line-height:var(--su-checkbox-help-line-height);color:var(--field-help);transition:color .2s}
+.tick-box{position:relative;flex:none;width:var(--su-checkbox-box-size);height:var(--su-checkbox-box-size);border-radius:var(--su-checkbox-box-radius);background:var(--tick-fill);color:var(--su-checkbox-mark-color-default);transition:background .2s}
+/* The border sits half inside and half outside the edge, so no state changes the size. */
+.tick-box::after{content:"";position:absolute;inset:calc(var(--tick-line)/-2);border:var(--tick-line) solid var(--tick-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-border-size-1) var(--tick-ring);transition:border-color .2s,border-width .2s,inset .2s,box-shadow .2s}
+@supports (corner-shape:superellipse(2)){.tick-box{border-radius:calc(var(--su-checkbox-box-radius)*2);corner-shape:superellipse(2.13)}}
+/* The tick draws itself. "Some" is a short line. */
+.tick-box svg{display:block;width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tick-box path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .25s var(--su-ease),opacity .1s}
+.tick :checked:not(:indeterminate)~.tick-box .yes,.tick :indeterminate~.tick-box .some{stroke-dashoffset:0;opacity:1}
+
+.tick:is(:hover,[data-state=hover]){--tick-edge:var(--su-checkbox-box-border-hover);--tick-fill:var(--su-checkbox-box-fill-hover)}
+.field:has([aria-invalid=true]) .tick{--tick-line:var(--su-checkbox-box-border-width-error);--tick-edge:var(--su-checkbox-box-border-error)}
+.tick:has(:checked,:indeterminate){--tick-edge:var(--su-checkbox-box-border-ticked);--tick-line:var(--su-checkbox-box-border-width-default);--tick-fill:var(--su-checkbox-box-fill-ticked)}
+.tick:is(:has(:focus-visible),[data-state=focused]){--tick-ring:var(--su-checkbox-focus-ring-color);--tick-line:var(--su-checkbox-box-border-width-default)}
+.tick:is(:has(:focus-visible),[data-state=focused]):not(:has(:checked,:indeterminate)){--tick-edge:var(--su-checkbox-box-border-default)}
+.tick:is(:has(:focus-visible),[data-state=focused]):has(:checked,:indeterminate){--tick-edge:var(--su-checkbox-focus-ring-gap)}
+.field .tick:has(:disabled){--tick-edge:var(--su-checkbox-box-border-disabled);--tick-line:var(--su-checkbox-box-border-width-default);--tick-fill:var(--su-checkbox-box-fill-disabled);color:var(--field-off);cursor:not-allowed}
+.field .tick:has(:disabled) small{color:var(--field-off)}
+.field .tick:has(:disabled):has(:checked,:indeterminate){--tick-fill:var(--su-checkbox-box-fill-disabled-ticked)}
+.tick :disabled~.tick-box{color:var(--su-checkbox-mark-color-disabled)}
+/* Under a "tick all" row, the others start where its words start. */
+.ticks:has([data-all]) .tick:not(:has([data-all])){margin-left:calc(20px + var(--su-checkbox-gap))}
+/* One checkbox on its own: no gap between the row and the help line. */
+.field[data-ticks]{gap:0}
+.field[data-ticks] .field-foot:has(.field-help:empty):not(:has(.field-error)){display:none}

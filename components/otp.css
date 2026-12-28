@@ -1,0 +1,40 @@
+/* OTP. Sizes are from the Sutra Figma file: page "otp". Figma's boxes are white; here they are neutral-900 with a neutral-600 stroke.
+   One real input lies over the drawn boxes, so pasting, message autofill and screen readers work as in any field.
+   Without data-theme="light" on the page, the words around the boxes are light, for a dark page. Figma draws it on white; data-ground="dark" on any parent keeps them light in a light theme too. */
+.otp{
+  --otp-ink:var(--su-color-black);--otp-link:var(--su-color-text-info-extrabold);--otp-quiet:var(--su-color-text-disabled-primary);--otp-wrong:var(--su-color-red-700);--otp-icon:var(--su-color-surface-error-primary);
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;width:341px;max-width:100%;text-align:left;color:var(--otp-ink);
+  font:var(--su-font-component-weight) var(--su-otp-text-font-size)/var(--su-otp-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased;
+}
+[data-ground=dark] .otp,:where(:root:not([data-theme=light])) .otp{--otp-ink:var(--su-otp-text-color);--otp-link:var(--su-otp-link-color-default);--otp-quiet:var(--su-otp-link-color-waiting);--otp-wrong:var(--su-otp-message-color-error);--otp-icon:var(--su-otp-message-color-error)}
+.otp>:is(span,button){margin-left:1px}
+.otp-title{font-weight:var(--su-font-component-weight-strong)}
+.otp-sent{margin-top:var(--su-space-2)}
+/* A wrong code. This state is not in Figma: its reds match the phone field. The message opens its own space under the boxes. */
+.otp-error{display:grid;grid-template-rows:0fr;width:100%;margin-left:1px;font-size:var(--su-otp-message-font-size);line-height:var(--su-otp-message-line-height);color:var(--otp-wrong);opacity:0;visibility:hidden;transition:grid-template-rows .3s var(--su-ease),opacity .25s,visibility .3s}
+.otp-error>span{display:flex;gap:var(--su-space-4);min-height:0;overflow:hidden}
+.otp-error b{font-weight:var(--su-font-component-weight);padding-bottom:var(--su-space-8)}
+.otp-error svg{flex:none;width:var(--su-size-icon-16);height:var(--su-size-icon-16);margin-top:1px;color:var(--otp-icon)}
+.otp.wrong .otp-error{grid-template-rows:1fr;opacity:1;visibility:visible}
+.otp.wrong .otp-box{border-color:var(--su-otp-border-error);box-shadow:inset 0 0 0 calc(var(--su-otp-border-width-error) - var(--su-otp-border-width-default)) var(--su-otp-border-error)}
+.otp button{position:relative;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--su-corner-radius-4);transition:color .2s}
+.otp button:focus-visible{outline:var(--su-otp-focus-ring-width) solid var(--su-otp-focus-ring-color);outline-offset:3px}
+.otp button::before{content:"";position:absolute;inset:-6px -8px} /* A larger area to press. */
+.otp-edit:hover{color:var(--otp-link)}
+.otp-edit svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16);margin-left:var(--su-space-4);vertical-align:-2.5px;color:var(--otp-link)}
+.otp-boxes{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(88px/var(--otp-n,4));width:100%;height:38px;margin:var(--su-otp-gap-above) 0 var(--su-otp-gap-below)}
+.otp-input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;border:0;background:none;opacity:0;font-size:16px;cursor:text;outline:none}
+.otp-box{position:relative;display:grid;place-items:center;border:var(--su-otp-border-width-default) solid var(--su-otp-border-default);border-radius:var(--su-otp-radius);background:var(--su-otp-fill-default);color:var(--su-otp-digit-color);font-size:22px;line-height:1;box-shadow:inset 0 0 0 1px transparent;transition:background .2s,border-color .2s,box-shadow .2s}
+@supports (corner-shape:superellipse(2)){.otp-box{border-radius:calc(var(--su-otp-radius)*2);corner-shape:superellipse(2.13)}}
+.otp-box b{font-weight:var(--su-font-component-weight);opacity:0;transform:scale(.6);transition:opacity .18s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.otp-box.full b{opacity:1;transform:none}
+.otp-box::after{content:"";position:absolute;left:50%;top:50%;width:var(--su-otp-caret-width);height:22px;margin:-11px -1px;background:var(--su-otp-caret-fill);opacity:0;transition:opacity .15s}
+.otp-box.now{background:var(--su-otp-fill-typing)}
+.otp-box.now:not(.full)::after{opacity:1;animation:otp-caret var(--su-blink) infinite}
+@keyframes otp-caret{0%,45%{opacity:1}60%,85%{opacity:0}100%{opacity:1}}
+.otp .otp-resend{font-size:var(--su-otp-message-font-size);line-height:var(--su-otp-message-line-height);font-variant-numeric:tabular-nums}
+.otp .otp-resend{color:var(--otp-link)}
+.otp .otp-resend:disabled{color:var(--otp-quiet);cursor:default}
+.otp .otp-resend:not(:disabled):hover{color:var(--otp-ink)}
+@media (prefers-reduced-motion:reduce){.otp *,.otp ::after{transition:none!important;animation:none!important}}
+@supports (corner-shape:superellipse(2)){.otp button{border-radius:calc(var(--su-corner-radius-4)*2);corner-shape:superellipse(2.13)}}

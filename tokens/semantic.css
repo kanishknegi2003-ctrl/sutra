@@ -1,0 +1,152 @@
+/* Sutra semantic tokens, for dark. They point at the primitive ones, so load primitive.css first.
+   Made by tools/tokens.py, so change the source and run it again. */
+:root {
+  /* Color */
+  --su-color-text-default: var(--su-color-neutral-50);
+  --su-color-text-heading: var(--su-color-neutral-50);
+  --su-color-text-sub-heading: var(--su-color-neutral-100);
+  --su-color-text-body-1: var(--su-color-neutral-300);
+  --su-color-text-body-2: var(--su-color-neutral-400);
+  --su-color-text-muted: var(--su-color-neutral-500);
+  --su-color-text-subtle: var(--su-color-neutral-600);
+  --su-color-text-on-surface: var(--su-color-white);
+  --su-color-text-on-surface-dark: var(--su-color-neutral-900);
+  --su-color-text-on-brand-primary: var(--su-color-brand-ink);
+  --su-color-text-brand-primary: var(--su-color-brand-yellow);
+  --su-color-text-error-light: var(--su-color-red-300);
+  --su-color-text-error-primary: var(--su-color-red-400);
+  --su-color-text-warning-primary: var(--su-color-yellow-700);
+  --su-color-text-info-light: var(--su-color-blue-300);
+  --su-color-text-info-primary: var(--su-color-blue-400);
+  --su-color-text-info-extrabold: var(--su-color-blue-700);
+  --su-color-text-success-light: var(--su-color-green-300);
+  --su-color-text-success-primary: var(--su-color-green-500);
+  --su-color-text-disabled-light: var(--su-color-neutral-600);
+  --su-color-text-disabled-primary: var(--su-color-neutral-700);
+  --su-color-surface-default: var(--su-color-neutral-900);
+  --su-color-surface-subtle: var(--su-color-neutral-50);
+  --su-color-surface-light: var(--su-color-neutral-100);
+  --su-color-surface-muted: var(--su-color-neutral-300);
+  --su-color-surface-medium: var(--su-color-neutral-400);
+  --su-color-surface-semi-bold: var(--su-color-neutral-500);
+  --su-color-surface-bold: var(--su-color-neutral-700);
+  --su-color-surface-extra-bold: var(--su-color-neutral-800);
+  --su-color-surface-dark: var(--su-color-level-card);
+  --su-color-surface-extra-dark: var(--su-color-level-page);
+  --su-color-surface-brand-primary-extralight: var(--su-color-brand-pale);
+  --su-color-surface-brand-primary-light: var(--su-color-brand-hover);
+  --su-color-surface-brand-primary: var(--su-color-brand-yellow);
+  --su-color-surface-brand-primary-extrabold: color-mix(in srgb, var(--su-color-brand-yellow) 15%, var(--su-color-neutral-900));
+  --su-color-surface-error-light: var(--su-color-red-400);
+  --su-color-surface-error-primary: var(--su-color-red-600);
+  --su-color-surface-error-bold: var(--su-color-red-700);
+  --su-color-surface-error-extrabold: color-mix(in srgb, var(--su-color-red-400) 15%, var(--su-color-neutral-900));
+  --su-color-surface-warning-extralight: var(--su-color-yellow-500);
+  --su-color-surface-warning-primary: var(--su-color-yellow-700);
+  --su-color-surface-warning-extrabold: color-mix(in srgb, var(--su-color-yellow-700) 15%, var(--su-color-neutral-900));
+  --su-color-surface-info-light: var(--su-color-blue-400);
+  --su-color-surface-info-primary: var(--su-color-blue-700);
+  --su-color-surface-info-extrabold: color-mix(in srgb, var(--su-color-blue-400) 15%, var(--su-color-neutral-900));
+  --su-color-surface-success-light: var(--su-color-green-500);
+  --su-color-surface-success-primary: var(--su-color-green-600);
+  --su-color-surface-success-bold: var(--su-color-green-700);
+  --su-color-surface-success-extrabold: color-mix(in srgb, var(--su-color-green-500) 15%, var(--su-color-neutral-900));
+  --su-color-surface-disabled-extralight: var(--su-color-neutral-700);
+  --su-color-surface-disabled-light: var(--su-color-neutral-800);
+  --su-color-surface-disabled-primary: var(--su-color-neutral-900);
+  --su-color-border-default: var(--su-color-neutral-700);
+  --su-color-border-medium: var(--su-color-neutral-400);
+  --su-color-border-semi-bold: var(--su-color-neutral-500);
+  --su-color-border-bold: var(--su-color-neutral-600);
+  --su-color-border-dark: var(--su-color-neutral-800);
+  --su-color-border-extra-dark: var(--su-color-neutral-900);
+  --su-color-border-focus-primary: var(--su-color-blue-500);
+  --su-color-border-focus-bold: var(--su-color-blue-700);
+  --su-color-border-brand-primary: var(--su-color-brand-yellow);
+  --su-color-border-brand-primary-bold: color-mix(in srgb, var(--su-color-brand-yellow) 45%, var(--su-color-neutral-900));
+  --su-color-border-error-primary: var(--su-color-red-500);
+  --su-color-border-error-bold: color-mix(in srgb, var(--su-color-red-400) 45%, var(--su-color-neutral-900));
+  --su-color-border-warning-bold: color-mix(in srgb, var(--su-color-yellow-700) 45%, var(--su-color-neutral-900));
+  --su-color-border-info-light: var(--su-color-blue-400);
+  --su-color-border-info-bold: color-mix(in srgb, var(--su-color-blue-400) 45%, var(--su-color-neutral-900));
+  --su-color-border-success-primary: var(--su-color-green-600);
+  --su-color-border-success-bold: color-mix(in srgb, var(--su-color-green-500) 45%, var(--su-color-neutral-900));
+  --su-color-border-disabled-primary: var(--su-color-neutral-800);
+
+  /* Font */
+  --su-font-display-family: var(--su-font-family-display);
+  --su-font-display-weight: var(--su-font-weight-regular);
+  --su-font-display-d48-size: var(--su-number-48);
+  --su-font-display-d48-line-height: var(--su-number-48);
+  --su-font-display-d40-size: var(--su-number-40);
+  --su-font-display-d40-line-height: var(--su-number-40);
+  --su-font-heading-family: var(--su-font-family-display);
+  --su-font-heading-weight: var(--su-font-weight-regular);
+  --su-font-heading-h28-size: var(--su-number-28);
+  --su-font-heading-h28-line-height: var(--su-number-36);
+  --su-font-heading-h23-size: var(--su-number-23);
+  --su-font-heading-h23-line-height: var(--su-number-30);
+  --su-font-body-family: var(--su-font-family-body);
+  --su-font-body-weight: var(--su-font-weight-regular);
+  --su-font-body-weight-strong: var(--su-font-weight-medium);
+  --su-font-body-b16-size: var(--su-number-16);
+  --su-font-body-b16-line-height: var(--su-number-21);
+  --su-font-body-b13-size: var(--su-number-13);
+  --su-font-body-b13-line-height: var(--su-number-17);
+  --su-font-component-family: var(--su-font-family-component);
+  --su-font-component-weight: var(--su-font-weight-regular);
+  --su-font-component-weight-strong: var(--su-font-weight-bold);
+  --su-font-component-c28-size: var(--su-number-28);
+  --su-font-component-c28-line-height: var(--su-number-36);
+  --su-font-component-c20-size: var(--su-number-20);
+  --su-font-component-c20-line-height: var(--su-number-26);
+  --su-font-component-c16-size: var(--su-number-16);
+  --su-font-component-c16-line-height: var(--su-number-21);
+  --su-font-component-c14-size: var(--su-number-14);
+  --su-font-component-c14-line-height: var(--su-number-18);
+  --su-font-component-c12-size: var(--su-number-12);
+  --su-font-component-c12-line-height: var(--su-number-16);
+  --su-font-code-family: var(--su-font-family-code);
+  --su-font-code-weight: var(--su-font-weight-regular);
+  --su-font-code-m13-size: var(--su-number-13);
+  --su-font-code-m13-line-height: var(--su-number-18);
+
+  /* Size */
+  --su-size-20: var(--su-number-20);
+  --su-size-24: var(--su-number-24);
+  --su-size-32: var(--su-number-32);
+  --su-size-40: var(--su-number-40);
+  --su-size-icon-16: var(--su-number-16);
+  --su-size-icon-20: var(--su-number-20);
+  --su-size-icon-24: var(--su-number-24);
+  --su-size-control-sm: var(--su-number-29);
+  --su-size-control-md: var(--su-number-37);
+  --su-size-control-lg: var(--su-number-45);
+  --su-size-touch: var(--su-number-44);
+
+  /* Space */
+  --su-space-2: var(--su-number-2);
+  --su-space-4: var(--su-number-4);
+  --su-space-6: var(--su-number-6);
+  --su-space-8: var(--su-number-8);
+  --su-space-12: var(--su-number-12);
+  --su-space-16: var(--su-number-16);
+  --su-space-20: var(--su-number-20);
+  --su-space-24: var(--su-number-24);
+  --su-space-32: var(--su-number-32);
+  --su-space-40: var(--su-number-40);
+  --su-space-48: var(--su-number-48);
+
+  /* Corner radius */
+  --su-corner-radius-4: var(--su-number-4);
+  --su-corner-radius-8: var(--su-number-8);
+  --su-corner-radius-12: var(--su-number-12);
+  --su-corner-radius-16: var(--su-number-16);
+  --su-corner-radius-24: var(--su-number-24);
+  --su-corner-radius-full: var(--su-number-9999);
+
+  /* Border size */
+  --su-border-size-1: var(--su-number-1);
+  --su-border-size-2: var(--su-number-2);
+  --su-border-size-3: var(--su-number-3);
+}

@@ -1,0 +1,31 @@
+/* What the three token files don't have: page sections, the shadow, layout, movement and the rule for nested corners.
+   Colours, sizes, spacing, corners and text are in tokens/primitive.css, semantic.css and component.css. Load those three first, then this file, then the components.
+   The numbers are the same as on the Foundations pages, whose values are in foundations.js. tools/check-foundations.py checks that. */
+:root{
+  /* Only for page sections, from the Web and Marketing scales */
+  --su-space-64:64px;--su-space-80:80px;--su-space-96:96px;--su-space-128:128px;--su-space-160:160px;--su-space-256:256px;
+  /* Only a pop-up has a shadow. Use it in box-shadow, or in filter:drop-shadow(). */
+  --su-shadow:0 10px 30px rgba(0,0,0,.35);
+  /* Layout. Phone up to 620px, tablet 621 to 860px, desktop wider. 4, 8 and 12 columns. */
+  --su-gutter:24px;--su-margin-small:20px;--su-margin-desktop:48px;--su-content:1040px;
+  /* Movement */
+  --su-quick:.2s ease;--su-ease:cubic-bezier(.3,.9,.3,1);--su-slide:.4s var(--su-ease);--su-wave:1.1s cubic-bezier(.45,.05,.35,1);--su-shake:.55s ease-in-out;
+  --su-fade:.25s ease;--su-expand:.3s var(--su-ease);--su-roll:.28s var(--su-ease);--su-spring:.52s cubic-bezier(.5,1.55,.5,1);--su-enter:.45s cubic-bezier(.2,.9,.25,1);--su-exit:.28s cubic-bezier(.4,0,.7,.3);
+  /* These go round and round, so add infinite. */
+  --su-pulse:1.8s ease-out;--su-blink:1.1s ease-in-out;--su-spin:.8s linear;--su-shimmer:1.8s linear;--su-loading:1.4s cubic-bezier(.5,.1,.4,1);--su-typing:1.2s ease-in-out;
+}
+
+/* Nested corner radius: inner radius = outer radius - padding, for everything interactive inside a container, but never for the Button (.btn): it keeps its own radius everywhere.
+   The component sets --su-in, that radius, and --su-half, half its own height. The curve is as smooth as the height allows, up to 100%. */
+:where(.su-x,.su-item,.su-acc-top,.su-menu-item,.su-side-item,.su-bill-top,.su-tab,.su-act button,.field-list li,.date-pop button),.su-tabs::before{border-radius:var(--su-in)}
+@supports (corner-shape:superellipse(2)){
+  :where(.su-x,.su-item,.su-acc-top,.su-menu-item,.su-side-item,.su-bill-top,.su-tab,.su-act button,.field-list li,.date-pop button),.su-tabs::before{border-radius:min(var(--su-in)*2,var(--su-half));corner-shape:superellipse(calc(-1*log(-1*log(1 - .2929*min(var(--su-in),var(--su-half))/min(var(--su-in)*2,var(--su-half)),2),2)))}
+}
+
+/* The start every component counts on, so it looks the same in any project: browsers give buttons, titles and links a look of their own.
+   It only reaches Sutra's components and what is inside them, never the rest of a page. */
+:where([class^="su-"],[class*=" su-"],.btn,.field,.otp),:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) *{box-sizing:border-box}
+:where(:root:not([data-theme=light])) :where([class^="su-"],[class*=" su-"],.btn,.field,.otp){color-scheme:dark}
+:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) button,button:where([class^="su-"],[class*=" su-"],.btn,.field,.otp){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2,p){margin:0}:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) :is(h1,h2){font-weight:400}
+:where([class^="su-"],[class*=" su-"],.btn,.field,.otp) a,a:where([class^="su-"],[class*=" su-"],.btn,.field,.otp){text-decoration:none}

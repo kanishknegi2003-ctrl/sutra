@@ -1,0 +1,11 @@
+/* Confidence score. Add it after ai.css. How sure the AI is about its answer, in three bars and plain words. It opens to say why.
+   data-level: 1 is a guess, 2 is quite sure, 3 is very sure. */
+.su-sure{--bar:var(--su-confidence-bar-fill-low);width:100%;color:var(--su-ink,var(--su-confidence-text-color));font:var(--su-font-component-weight) var(--su-confidence-text-font-size)/var(--su-confidence-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-sure[data-level="2"]{--bar:var(--su-confidence-bar-fill-medium)}.su-sure[data-level="3"]{--bar:var(--su-confidence-bar-fill-high)}
+.su-sure-top{position:relative;display:flex;align-items:center;gap:var(--su-space-8);height:var(--su-confidence-height);margin:0;padding:0 var(--su-confidence-padding-x);border:0;border-radius:var(--su-confidence-radius);background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.su-sure-top::before{content:"";position:absolute;inset:-4px 0}.su-sure-top:is(:hover,[data-state=hover]){background:color-mix(in srgb,currentColor 12%,transparent)}.su-sure-top:is(:focus-visible,[data-state=focused]){outline:var(--su-confidence-focus-ring-width) solid var(--su-confidence-focus-ring-color);outline-offset:-2px}
+.su-sure-bars{display:flex;align-items:flex-end;gap:var(--su-space-2);height:16px}
+.su-sure-bars i{width:4px;height:6px;border-radius:2px;background:var(--su-rail,var(--su-confidence-bar-fill-empty));transition:background .3s}.su-sure-bars i:nth-child(2){height:11px}.su-sure-bars i:nth-child(3){height:16px}
+.su-sure-bars i:first-child,.su-sure:is([data-level="2"],[data-level="3"]) i:nth-child(2),.su-sure[data-level="3"] i:nth-child(3){background:var(--bar)}
+.su-sure-why{padding:var(--su-space-4) var(--su-confidence-padding-x) var(--su-space-8);font:var(--su-font-component-weight) var(--su-confidence-reason-font-size)/var(--su-confidence-reason-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-confidence-reason-color))}
+.su-sure-why ul{display:grid;gap:var(--su-space-4);margin:0;padding:0 0 0 var(--su-space-16)}

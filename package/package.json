@@ -1,0 +1,17 @@
+{
+  "name": "sutra-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Kanishk Negi",
+  "repository": { "type": "git", "url": "git+https://github.com/kanishknegi2003-ctrl/sutra.git", "directory": "package" },
+  "homepage": "https://sutra-design-system.vercel.app",
+  "description": "Sutra: tokens and 81 components in plain HTML, CSS and JavaScript.",
+  "main": "dist/sutra.js",
+  "style": "dist/sutra.css",
+  "unpkg": "dist/sutra.js",
+  "jsdelivr": "dist/sutra.js",
+  "exports": { ".": "./dist/sutra.js", "./sutra.js": "./dist/sutra.js", "./sutra.css": "./dist/sutra.css", "./tokens.css": "./dist/tokens.css", "./tokens.json": "./dist/tokens.json", "./CLAUDE.md": "./CLAUDE.md", "./components.md": "./components.md", "./package.json": "./package.json" },
+  "files": ["dist", "CLAUDE.md", "components.md"],
+  "sideEffects": true
+}

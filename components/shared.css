@@ -1,0 +1,23 @@
+/* Shared by chip, badge, alert and the other small components. Add it after the token files and before their own files.
+   data-tone gives a component its colour: neutral, brand, info, success, warning or error.
+   --tone is for words and icons, --tone-solid for a full background, with --tone-ink on it. */
+[data-tone]{--tone:var(--su-color-text-body-2);--tone-solid:var(--su-color-surface-medium);--tone-ink:var(--su-color-text-on-surface-dark);--tone-soft:var(--su-color-surface-extra-bold);--tone-edge:var(--su-color-border-default)}
+[data-tone=brand]{--tone:var(--su-color-text-brand-primary);--tone-solid:var(--su-color-surface-brand-primary);--tone-ink:var(--su-color-text-on-brand-primary);--tone-soft:var(--su-color-surface-brand-primary-extrabold);--tone-edge:var(--su-color-border-brand-primary-bold)}[data-tone=info]{--tone:var(--su-color-text-info-primary);--tone-solid:var(--su-color-surface-info-primary);--tone-ink:var(--su-color-text-on-surface);--tone-soft:var(--su-color-surface-info-extrabold);--tone-edge:var(--su-color-border-info-bold)}[data-tone=success]{--tone:var(--su-color-text-success-primary);--tone-solid:var(--su-color-surface-success-primary);--tone-ink:var(--su-color-text-on-surface-dark);--tone-soft:var(--su-color-surface-success-extrabold);--tone-edge:var(--su-color-border-success-bold)}[data-tone=warning]{--tone:var(--su-color-text-warning-primary);--tone-solid:var(--su-color-surface-warning-primary);--tone-ink:var(--su-color-text-on-surface-dark);--tone-soft:var(--su-color-surface-warning-extrabold);--tone-edge:var(--su-color-border-warning-bold)}[data-tone=error]{--tone:var(--su-color-text-error-primary);--tone-solid:var(--su-color-surface-error-primary);--tone-ink:var(--su-color-text-on-surface);--tone-soft:var(--su-color-surface-error-extrabold);--tone-edge:var(--su-color-border-error-bold)}
+/* The radius rule for things whose size changes. shared.js sets --r from the shorter side. */
+[data-corners]{border-radius:min(var(--r,var(--su-corner-radius-12)),var(--r-max,var(--su-corner-radius-full)))}
+@supports (corner-shape:superellipse(2)){[data-corners]{border-radius:calc(min(var(--r,var(--su-corner-radius-12)),var(--r-max,var(--su-corner-radius-full)))*2);corner-shape:superellipse(2.13)}}
+/* A plain button with one icon, 29 by 29px, with a larger area to press. */
+.su-x{position:relative;flex:none;display:grid;place-items:center;width:var(--su-size-control-sm);height:var(--su-size-control-sm);margin:0;padding:0;border:0;--su-in:var(--su-corner-radius-8);--su-half:calc(var(--su-size-control-sm)/2);background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-x::before{content:"";position:absolute;inset:-6px}
+.su-x:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+.su-x:focus-visible{outline:var(--su-border-size-2) solid var(--su-color-border-info-light);outline-offset:-2px}
+.su-x svg,.su-icon{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+/* Words only screen readers get. */
+.su-hide{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* A part that opens and closes: a button with data-fold and aria-expanded, then a .su-fold right after it. */
+.su-fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--su-ease),visibility .35s,opacity .25s}
+.su-fold>*{min-height:0;overflow:hidden}
+[aria-expanded=false]+.su-fold{grid-template-rows:0fr;visibility:hidden;opacity:0}
+[data-fold]>.su-turn{transition:transform .35s var(--su-ease)}[data-fold][aria-expanded=true]>.su-turn{transform:rotate(180deg)}
+/* A number that rolls when it changes. Set data-roll and run SutraParts.rolls(). */
+[data-roll]{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums}

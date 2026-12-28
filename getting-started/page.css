@@ -1,0 +1,33 @@
+/* Only for the Getting started pages of the website: the steps, the examples with their code, the ways to install and the icons to copy. */
+.learn>section>p,.learn .way p:not([class],.su-alert p),.learn section>p:not([class]){max-width:68ch;margin:0 0 20px;color:var(--desc);line-height:1.5}
+
+.learn section>p:last-child{margin-bottom:0}
+.learn>section>h2{margin-bottom:12px}
+.learn section>h3,.learn .way h3{margin:40px 0 8px}.learn .way>div>h3:first-child{margin-top:0}
+.learn .code,.learn .small{margin:0}.learn :is(.code,.example,.token-get,.keys)+.small{margin-top:16px}
+.learn :is(p,.keys) a:not(.btn){color:var(--strong);text-decoration:underline;text-decoration-color:var(--line-hover);text-underline-offset:3px;transition:text-decoration-color .2s}.learn :is(p,.keys) a:not(.btn):hover{text-decoration-color:currentColor}
+.learn .keys+.token-get{margin-top:24px}.learn .su-list{max-width:640px}.learn .su-alert{max-width:640px;margin-bottom:32px}
+.learn #guide{height:560px}.learn #guide code{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* What the code becomes, next to the code. It is a small page of its own with sutra.css and sutra.js, just like the one people build. */
+.example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.learn .example .stage{min-height:200px;order:1;overflow:hidden}
+.example iframe{display:block;width:100%;height:160px;border:0;opacity:0;color-scheme:dark;transition:opacity .25s,height .3s var(--ease)}.example iframe[data-ready]{opacity:1}
+.learn .example .code code{padding:0 0 32px}.learn .example .copy-note{top:auto;bottom:20px}
+.su-segments+.example{margin-top:24px}
+
+/* The ways to install fold open and closed. */
+.ways{margin-top:32px}
+.way{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--ease),opacity .25s,visibility .35s}
+/* The room around it is for borders and focus rings, which are drawn outside their box. */
+.way>div{min-height:0;min-width:0;margin:-8px;padding:8px;overflow:hidden}.way[data-away]{grid-template-rows:0fr;opacity:0;visibility:hidden}
+
+.icon-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:8px;margin-top:24px}
+.icon-tiles button{display:grid;justify-items:center;gap:12px;min-width:0;padding:20px 8px 16px;border-radius:24px;color:var(--strong);font-size:13px;line-height:1.3;transition:background .2s}
+.icon-tiles button:hover{background:var(--su-color-surface-extra-bold)}.icon-tiles button:focus-visible{outline:2px solid var(--su-color-border-focus-primary);outline-offset:-2px}
+.icon-tiles svg{width:24px;height:24px}.icon-tiles span{max-width:100%;overflow-wrap:anywhere;color:var(--desc)}
+@supports (corner-shape:superellipse(2)){.icon-tiles button{border-radius:48px;corner-shape:superellipse(2.13)}}
+@media (max-width:980px){.example{grid-template-columns:minmax(0,1fr)}.learn .example .stage{order:-1;min-height:160px}}
+@media (max-width:620px){.learn .example .copy-note{position:static}.learn .example .code code{padding:0}.icon-tiles{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.icon-tiles button{padding-inline:2px;font-size:12px}}
+@media (max-width:400px){.learn .su-segments{width:100%}.learn .su-segment{padding-inline:var(--su-space-4)}}
+@media (prefers-reduced-motion:reduce){.way,.example iframe{transition:none}}

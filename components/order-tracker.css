@@ -1,0 +1,29 @@
+/* Order tracker. Add it after shared.css, avatar.css, badge.css and progress.css. Where the food is, when it comes and who brings it.
+   The steps are .su-order-steps, one below the other with a time, or .su-track from progress.css, all in one row.
+   data-on is a step that has happened and aria-current="step" is where it is now. data-state="done" turns it green and "error" red. */
+.su-order{--fill:var(--su-order-tracker-step-fill-done);--on:var(--su-color-text-on-brand-primary);--su-ink:initial;--su-note:initial;--su-ground:initial;--su-rail:initial;--su-rail-ink:initial;--su-good:initial;--su-brand:initial;--su-bad:initial;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-space-16);width:100%;padding:var(--su-order-tracker-padding);border-radius:var(--su-order-tracker-radius);background:var(--su-order-tracker-fill);box-shadow:inset 0 0 0 var(--su-order-tracker-border-width) var(--su-order-tracker-border);color:var(--su-order-tracker-time-color);font:var(--su-font-component-weight) var(--su-order-tracker-title-font-size)/var(--su-order-tracker-title-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-order[data-state=done]{--fill:var(--su-order-tracker-step-fill-delivered)}.su-order[data-state=error]{--fill:var(--su-order-tracker-step-fill-cancelled)}
+.su-order-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--su-space-12)}
+.su-order-top small,.su-order-steps small,.su-order-who small{display:block;font:var(--su-font-component-weight) var(--su-order-tracker-text-font-size)/var(--su-order-tracker-text-line-height) var(--su-font-component-family);color:var(--su-order-tracker-text-color)}
+.su-order-top b{display:block;font:var(--su-font-component-weight) var(--su-order-tracker-time-font-size)/var(--su-order-tracker-time-line-height) var(--su-font-component-family);font-variant-numeric:tabular-nums}
+/* One step below the other. The line belongs to the step above it and fills when the next one happens. */
+.su-order-steps{display:grid;margin:0;padding:0;list-style:none}
+.su-order-steps li{position:relative;display:grid;grid-template-columns:var(--su-order-tracker-step-size) minmax(0,1fr) auto;gap:0 var(--su-space-12);margin:0;padding:0 0 var(--su-order-tracker-step-gap);color:var(--su-order-tracker-step-color-waiting);transition:color .3s}
+.su-order-steps li:last-child{padding-bottom:0}
+.su-order-steps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:33px;bottom:4px;width:3px;border-radius:2px;background:linear-gradient(var(--fill),var(--fill)) 0 0/100% 0% no-repeat var(--su-order-tracker-step-fill-waiting);transition:background-size .5s var(--su-ease)}
+.su-order-steps li:has(+[data-on])::before{background-size:100% 100%}
+.su-order-mark{position:relative;display:grid;place-items:center;width:var(--su-order-tracker-step-size);height:var(--su-order-tracker-step-size);border-radius:var(--su-order-tracker-step-radius);background:var(--su-order-tracker-step-fill-waiting);color:var(--su-order-tracker-step-color-waiting);transition:background .3s,color .3s,box-shadow .3s}
+.su-order-mark svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}
+.su-order-steps li>:not(.su-order-mark){padding-top:var(--su-space-4)}
+.su-order-steps time{font:var(--su-font-component-weight) var(--su-order-tracker-text-font-size)/var(--su-order-tracker-text-line-height) var(--su-font-component-family);line-height:21px;color:var(--su-order-tracker-step-color-waiting);font-variant-numeric:tabular-nums;white-space:nowrap}
+.su-order-steps small{color:inherit}.su-order-steps li[data-on]{color:var(--su-order-tracker-step-color-default)}.su-order-steps li[data-on] small{color:var(--su-order-tracker-text-color)}
+.su-order-steps li[data-on] .su-order-mark{background:var(--fill);color:var(--on)}
+/* Where it is now: neutral-900, with the border and the icon in brand yellow, and a wave around it. */
+.su-order:not([data-state]) .su-order-steps li[aria-current] .su-order-mark{background:var(--su-order-tracker-step-fill-now);color:var(--su-order-tracker-step-border-now);box-shadow:inset 0 0 0 var(--su-order-tracker-step-border-width-now) var(--su-order-tracker-step-border-now)}
+.su-order:not([data-state]) .su-order-steps li[aria-current] .su-order-mark::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 var(--su-order-tracker-step-border-width-now) var(--fill);animation:su-ping var(--su-pulse) infinite}
+/* Who brings it. */
+.su-order-who{display:flex;align-items:center;gap:var(--su-space-12);padding-top:var(--su-space-16);border-top:var(--su-order-tracker-border-width) solid var(--su-order-tracker-divider)}
+.su-order-who>span:not([class]){flex:1;min-width:0;overflow-wrap:anywhere}.su-order-who .su-avatar{--side:var(--su-order-tracker-rider-picture-size)}.su-order-who .su-x{background:var(--su-order-tracker-rider-button-fill-default)}.su-order-who .su-x:hover{background:var(--su-order-tracker-rider-button-fill-hover)}
+.su-order-who .su-x+.su-x{margin-left:var(--su-space-4)}
+@supports (corner-shape:superellipse(2)){.su-order{border-radius:calc(var(--su-order-tracker-radius)*2);corner-shape:superellipse(2.13)}.su-order-mark{border-radius:min(var(--su-order-tracker-step-radius)*2,14.5px);corner-shape:superellipse(1.975)}}
+@media (prefers-reduced-motion:reduce){.su-order-mark::after{display:none}}

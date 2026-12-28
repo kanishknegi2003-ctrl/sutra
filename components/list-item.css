@@ -1,0 +1,30 @@
+/* List item. Add it after shared.css. A row with something in front, words, and something at the end. It can be a link, a button, or a label around a switch.
+   .su-list is the frame around the rows. data-plain leaves the frame out, data-lines puts a line between the rows, and data-size="large" makes them 45px for thumbs. */
+.su-list{--r-max:var(--su-list-item-list-radius);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-list-item-gap-rows);width:100%;margin:0;padding:var(--su-list-item-padding);list-style:none;background:var(--su-list-item-list-fill);box-shadow:inset 0 0 0 var(--su-border-size-1) var(--su-list-item-list-border);color:var(--su-list-item-text-color-default);font:var(--su-font-component-weight) var(--su-list-item-text-font-size)/var(--su-list-item-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-list>li{position:relative;min-width:0;margin:0}
+.su-list[data-plain]{padding:0;background:none;box-shadow:none;color:var(--su-ink,var(--su-list-item-text-color-default))}
+/* With its frame it is always dark, so what is inside uses its light words, also on a light page. */
+.su-list:not([data-plain]){--su-ink:initial;--su-note:initial;--su-ground:initial;--su-rail:initial;--su-rail-ink:initial;--su-good:initial;--su-brand:initial;--su-bad:initial}
+.su-list[data-lines]{gap:var(--su-list-item-gap-divided)}.su-list[data-lines]>li+li::before{content:"";position:absolute;left:8px;right:8px;top:-4.5px;height:1px;background:var(--su-list-item-list-divider)}.su-list[data-plain][data-lines]>li+li::before{background:var(--su-rail,var(--su-list-item-list-divider))}
+/* The corner follows the frame: its radius minus the 8px between them. */
+.su-item{--su-in:var(--item-r,max(var(--su-corner-radius-4),min(var(--r,var(--su-list-item-list-radius)),var(--su-list-item-list-radius)) - var(--su-list-item-padding)));--su-half:calc(var(--su-list-item-height)/2);position:relative;display:flex;align-items:center;gap:var(--su-list-item-gap-parts);width:100%;min-height:var(--su-list-item-height);margin:0;padding:var(--su-list-item-padding);border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,padding .3s var(--su-ease)}
+.su-item:has(small,img,.su-avatar){--su-half:27.5px}
+[data-size=large]>li>.su-item{--su-half:calc(var(--su-size-control-lg)/2);padding-block:var(--su-space-12)}
+[data-plain]>li>.su-item{--su-in:var(--su-list-item-radius-one-line)}[data-plain]>li>.su-item:has(small,img,.su-avatar){--su-in:var(--su-list-item-radius-two-lines)}
+.su-item:is(:hover,[data-state=hover]){background:var(--item-hover,var(--su-list-item-fill-hover));color:var(--su-list-item-text-color-default)}
+.su-item:is(:focus-visible,:has(:focus-visible),[data-state=focused]){outline:var(--item-ring-width,var(--su-list-item-focus-ring-width)) solid var(--item-ring,var(--su-list-item-focus-ring-color));outline-offset:-2px}
+.su-item-words{flex:1;min-width:0;overflow-wrap:anywhere}
+.su-item small{display:block;font:var(--su-font-component-weight) var(--item-note-size,var(--su-list-item-second-line-font-size))/var(--item-note-lh,var(--su-list-item-second-line-line-height)) var(--su-font-component-family);color:var(--item-note,var(--su-list-item-second-line-color));transition:color .2s}[data-plain]>li>.su-item:not(:hover,[data-state=hover]) small{color:var(--su-note,var(--item-note,var(--su-list-item-second-line-color)))}
+.su-item>svg{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+.su-item>img{flex:none;width:var(--su-list-item-picture-size);height:var(--su-list-item-picture-size);object-fit:cover;border-radius:var(--su-list-item-picture-radius)}
+.su-item-end{flex:none;display:flex;align-items:center;color:var(--su-list-item-end-color);font:var(--su-font-component-weight) var(--su-list-item-second-line-font-size)/var(--su-list-item-second-line-line-height) var(--su-font-component-family);white-space:nowrap;font-variant-numeric:tabular-nums;transition:color .2s}
+.su-item-end>svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor;transition:transform .3s var(--su-ease)}
+.su-item:is(:hover,[data-state=hover]) .su-item-end[data-go]>svg{transform:translateX(2px)}
+/* The chosen row has a yellow tick. */
+.su-item-end[data-tick]>svg{color:var(--item-tick,var(--su-list-item-tick-color));opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s var(--su-ease)}.su-item[aria-pressed=true] .su-item-end[data-tick]>svg{opacity:1;transform:none}
+/* A switch at the end: the whole row turns it on. */
+.su-item .flip{position:static;flex:none;padding:0}
+.su-item[data-danger]{color:var(--su-bad,var(--su-list-item-text-color-danger))}.su-item[data-danger]:is(:hover,[data-state=hover]){background:color-mix(in srgb,var(--su-color-surface-error-light) 18%,var(--su-list-item-list-fill));color:var(--su-list-item-text-color-danger)}
+.su-item:is(:disabled,[aria-disabled=true],:has(:disabled)),.su-item:is(:disabled,[aria-disabled=true],:has(:disabled)) :is(small,.su-item-end){background:none;color:var(--su-list-item-text-color-disabled);cursor:not-allowed}
+.su-item:is(:disabled,[aria-disabled=true],:has(:disabled))>img{opacity:.4}
+@supports (corner-shape:superellipse(2)){.su-item>img{border-radius:calc(var(--su-list-item-picture-radius)*2);corner-shape:superellipse(2.13)}}

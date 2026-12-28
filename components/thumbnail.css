@@ -1,0 +1,39 @@
+/* Thumbnail. Add it after shared.css. A small picture you can pick, play or remove.
+   data-size: small 48, medium 72, large 112px tall. data-ratio: "1/1", "4/3", "16/9" or "3/4". */
+.su-thumbs{display:flex;flex-wrap:wrap;gap:var(--su-space-8)}
+.su-thumb{--tall:72px;--thumb-line:var(--su-thumbnail-border-width-default);--thumb-edge:color-mix(in srgb,var(--su-color-white) 14%,transparent);--thumb-ring:transparent;--thumb-inner:transparent;position:relative;flex:none;height:var(--tall);aspect-ratio:1/1;--thumb-r:var(--su-thumbnail-radius-md);border-radius:var(--thumb-r);background:var(--su-thumbnail-fill);color:var(--su-thumbnail-icon-color-error);transition:height .35s var(--su-ease),aspect-ratio .35s var(--su-ease),border-radius .35s var(--su-ease),opacity .25s}
+.su-thumb[data-size=small]{--tall:48px;--thumb-r:var(--su-thumbnail-radius-sm);border-radius:var(--thumb-r)}.su-thumb[data-size=large]{--tall:112px;--thumb-r:var(--su-thumbnail-radius-lg);border-radius:var(--thumb-r)}
+.su-thumb[data-ratio="4/3"]{aspect-ratio:4/3}.su-thumb[data-ratio="16/9"]{aspect-ratio:16/9}
+/* Standing up, the width is the shorter side (36, 54 and 84px), so it decides the corners. */
+.su-thumb[data-ratio="3/4"]{aspect-ratio:3/4;--thumb-r:var(--su-thumbnail-tall-radius-md);border-radius:var(--thumb-r)}.su-thumb[data-ratio="3/4"][data-size=small]{--thumb-r:var(--su-thumbnail-tall-radius-sm);border-radius:var(--thumb-r)}.su-thumb[data-ratio="3/4"][data-size=large]{--thumb-r:var(--su-thumbnail-tall-radius-lg);border-radius:var(--thumb-r)}
+.su-thumb-pic{position:absolute;inset:0;overflow:hidden;border-radius:inherit;corner-shape:inherit}
+.su-thumb-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--su-ease),opacity .35s,filter .25s}
+.su-thumb::after{content:"";position:absolute;inset:0;border:var(--thumb-line) solid var(--thumb-edge);border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 2px var(--thumb-ring),inset 0 0 0 2px var(--thumb-inner);pointer-events:none;transition:border-color .2s,border-width .2s,box-shadow .2s}
+.su-thumb>input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.su-thumb:is(:has(>input:hover),[data-state=hover]) img{transform:scale(1.07)}
+.su-thumb:is(:has(>input:hover),[data-state=hover]){--thumb-edge:color-mix(in srgb,var(--su-color-white) 45%,transparent)}
+.su-thumb:has(>input:checked){--thumb-line:var(--su-thumbnail-border-width-chosen);--thumb-edge:var(--su-thumbnail-chosen-border);--thumb-inner:var(--su-thumbnail-chosen-line)}
+.su-thumb:is(:has(>input:focus-visible),[data-state=focused]){--thumb-ring:var(--su-thumbnail-focus-ring-color)}
+/* The tick for a chosen one, in a corner. The dark line around it, and inside the yellow edge, keeps both visible on a picture of any colour. */
+.su-thumb-tick{position:absolute;z-index:1;left:8px;top:8px;display:grid;place-items:center;width:var(--su-thumbnail-tick-size);height:var(--su-thumbnail-tick-size);border-radius:var(--su-corner-radius-4);background:var(--su-thumbnail-chosen-border);box-shadow:0 0 0 var(--su-border-size-2) var(--su-thumbnail-chosen-line);opacity:0;transform:scale(.5);pointer-events:none;transition:opacity .2s,transform .3s var(--su-ease)}
+#icon-check{stroke-width:var(--su-line,1.5)}.su-thumb-tick svg{--su-line:2.5;width:var(--su-size-icon-16);height:var(--su-size-icon-16);color:var(--su-thumbnail-chosen-line)}.su-thumb>input:checked~.su-thumb-tick{opacity:1;transform:none}
+[data-size=small]>.su-thumb-tick{left:6px;top:6px}
+/* Make room for the cross and the play button. On a small one the yellow edge alone shows that it is chosen, and the time is left out. */
+.su-thumb[data-ratio="3/4"]:not([data-size])>.su-thumb-tick{left:4px;top:4px}.su-thumb[data-size=small]:has(>:is(.su-x,.su-thumb-play))>.su-thumb-tick,.su-thumb[data-size=small]>.su-thumb-time{opacity:0}
+.su-thumb-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:var(--su-size-control-sm);height:var(--su-size-control-sm);transform:translate(-50%,-50%);border-radius:50%;background:var(--su-color-alpha-ink-75);color:var(--su-thumbnail-icon-color-default);pointer-events:none}.su-thumb-play svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+.su-thumb-time{position:absolute;right:6px;bottom:6px;padding:var(--su-space-2) var(--su-space-4);border-radius:var(--su-corner-radius-4);background:var(--su-color-alpha-ink-80);color:var(--su-thumbnail-icon-color-default);font:var(--su-font-component-weight) var(--su-font-component-c12-size)/var(--su-font-component-c12-line-height) var(--su-font-component-family);font-variant-numeric:tabular-nums;pointer-events:none}
+.su-thumb>.su-x{position:absolute;z-index:2;right:4px;top:4px;width:var(--su-size-24);height:var(--su-size-24);--su-in:calc(var(--thumb-r) - var(--su-space-4));--su-half:calc(var(--su-size-24)/2);background:var(--su-color-alpha-ink-75);color:var(--su-thumbnail-icon-color-default)}
+.su-thumb>.su-x::before{inset:-4px}.su-thumb>.su-x:hover{background:var(--su-color-brand-ink)}.su-thumb>.su-x svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+/* Loading, and a picture that didn't come. */
+.su-thumb-note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:var(--su-space-2);font:var(--su-font-component-weight) var(--su-font-component-c12-size)/var(--su-font-component-c12-line-height) var(--su-font-component-family);opacity:0;transition:opacity .25s}.su-thumb-note svg{width:var(--su-size-icon-24);height:var(--su-size-icon-24);fill:currentColor}
+:is([data-size=small],[data-ratio="3/4"]:not([data-size]))>.su-thumb-pic .su-thumb-note span{display:none}
+.su-thumb:is([data-state=loading],[data-state=failed]) img{opacity:0}
+.su-thumb[data-state=failed]{--thumb-edge:var(--su-thumbnail-border-error)}.su-thumb[data-state=failed] .su-thumb-note{opacity:1}
+.su-thumb:is([data-state=loading],[data-state=failed]) :is(.su-thumb-play,.su-thumb-time){opacity:0}
+.su-thumb[data-state=loading] .su-thumb-pic{background:linear-gradient(100deg,var(--su-color-skeleton-base) 35%,var(--su-color-skeleton-shine) 50%,var(--su-color-skeleton-base) 65%) 0/300% 100%;animation:su-thumb-shine 1.5s linear infinite}
+@keyframes su-thumb-shine{from{background-position:100% 0}to{background-position:0 0}}
+.su-thumb:has(>input:disabled){--thumb-edge:var(--su-thumbnail-border-disabled);--thumb-inner:transparent}.su-thumb:has(>input:disabled) img{filter:grayscale(1) brightness(.45);transform:none}.su-thumb>input:disabled{cursor:not-allowed}
+.su-thumb:has(>input:disabled) :is(.su-thumb-play,.su-thumb-time){color:var(--su-thumbnail-icon-color-disabled)}
+.su-thumb:has(>input:disabled:checked)>.su-thumb-tick{background:var(--su-color-surface-disabled-light)}.su-thumb:has(>input:disabled:checked)>.su-thumb-tick svg{color:var(--su-thumbnail-icon-color-disabled)}
+@supports (corner-shape:superellipse(2)){.su-thumb{border-radius:calc(var(--su-thumbnail-radius-md)*2);corner-shape:superellipse(2.13)}.su-thumb[data-size=small]{border-radius:calc(var(--su-thumbnail-radius-sm)*2)}.su-thumb[data-size=large]{border-radius:calc(var(--su-thumbnail-radius-lg)*2)}.su-thumb[data-ratio="3/4"]{border-radius:calc(var(--su-thumbnail-tall-radius-md)*2)}.su-thumb[data-ratio="3/4"][data-size=small]{border-radius:calc(var(--su-thumbnail-tall-radius-sm)*2)}.su-thumb[data-ratio="3/4"][data-size=large]{border-radius:calc(var(--su-thumbnail-tall-radius-lg)*1.75);corner-shape:superellipse(1.92)}.su-thumb-tick,.su-thumb-time{border-radius:calc(var(--su-corner-radius-4)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-thumb[data-state=loading] .su-thumb-pic{animation:none}.su-thumb img{transition:opacity .35s}}

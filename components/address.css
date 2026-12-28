@@ -1,0 +1,20 @@
+/* Address picker. Add it after shared.css, radio.css and list-item.css. The rows are .su-item, each a label around a radio button.
+   data-short shows only the chosen address, and the rest folds open below it with data-fold. The corner is 24px, or 16px when short, and stays while it opens. */
+.su-address{--r:var(--su-address-radius-default);--su-ink:initial;--su-note:initial;--su-ground:initial;--su-rail:initial;--su-rail-ink:initial;--su-good:initial;--su-brand:initial;--su-bad:initial;width:100%;padding:var(--su-address-padding);border-radius:var(--r);background:var(--su-address-fill);box-shadow:inset 0 0 0 var(--su-address-border-width) var(--su-address-border);color:var(--su-address-name-color-default);font:var(--su-font-component-weight) var(--su-address-name-font-size)/var(--su-address-name-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-address[data-short]{--r:var(--su-address-radius-short)}
+.su-address li{display:flex;align-items:center;gap:var(--su-space-4)}.su-address li>.su-item{flex:1;min-width:0}
+.su-address li>.su-x{color:var(--su-color-text-muted)}.su-address li>.su-x:hover{color:var(--su-address-name-color-default)}.su-address li>.su-x{margin-right:var(--su-space-6)}
+.su-address .su-item:has(:checked) small{color:var(--su-color-text-body-1)}
+.su-address b{font-weight:var(--su-font-component-weight)}.su-address.su-address .su-item:is(:disabled,:has(:disabled)) small{color:var(--su-address-text-color-disabled)}
+/* Where I am, when that is the chosen place. */
+.su-address [data-locate][aria-pressed=true] .su-pick-pic{background:var(--su-address-picture-fill-chosen);color:var(--su-address-icon-color-chosen)}
+.su-address hr{height:1px;margin:var(--su-space-8);border:0;background:var(--su-color-border-dark)}
+.su-address[data-short] .su-fold hr:first-child{margin-top:var(--su-space-8)}
+/* Looking for where you are. */
+.su-address [data-locate][data-busy]{pointer-events:none}.su-address [data-busy] .su-pick-pic svg{animation:su-look 1s ease-in-out infinite alternate}
+@keyframes su-look{from{transform:scale(.8);opacity:.5}to{transform:scale(1.1)}}
+@supports (corner-shape:superellipse(2)){.su-address{border-radius:calc(var(--r)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-address [data-busy] .su-pick-pic svg{animation:none}}
+.su-address .su-item:is(:disabled,:has(:disabled)){color:var(--su-address-name-color-disabled)}
+/* What radio.css and list-item.css take from this component. */
+.su-address{--item-note-size:var(--su-address-text-font-size);--item-note-lh:var(--su-address-text-line-height);--item-note:var(--su-address-text-color-default);--pick-side:var(--su-address-picture-size);--pick-fill:var(--su-address-picture-fill-default);--pick-fill-hover:var(--su-address-picture-fill-hover);--pick-fill-on:var(--su-address-picture-fill-chosen);--pick-ink:var(--su-address-icon-color-default);--pick-ink-on:var(--su-address-icon-color-chosen);--pick-dot:var(--su-address-dot-fill-chosen);--pick-dot-off:var(--su-address-dot-border-disabled);--item-hover:var(--su-address-row-fill-hover);--item-ring:var(--su-address-focus-ring-color);--item-ring-width:var(--su-address-focus-ring-width)}.su-address{--item-r:var(--su-address-row-radius-default)}.su-address[data-short]{--item-r:var(--su-address-row-radius-short)}

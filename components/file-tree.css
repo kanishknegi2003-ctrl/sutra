@@ -1,0 +1,18 @@
+/* File tree. Add it after ai.css. The files the AI works on, in their folders. data-change on a file says what it did: new, changed or gone. */
+.su-tree ul{margin:0;padding:0;list-style:none}
+.su-tree li{margin:0}.su-tree ul ul{position:relative;padding-left:var(--su-file-tree-indent)}
+/* A thin line shows what belongs to a folder. */
+.su-tree ul ul::before{content:"";position:absolute;left:18px;top:0;bottom:4px;width:1px;background:var(--su-file-tree-guide)}
+.su-tree-row{position:relative;display:flex;align-items:center;gap:var(--su-file-tree-row-gap);height:var(--su-file-tree-row-height);padding:0 var(--su-file-tree-row-padding-x);border-radius:var(--su-file-tree-row-radius);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+@supports (corner-shape:superellipse(2)){.su-tree-row{border-radius:calc(var(--su-file-tree-row-radius)*2);corner-shape:superellipse(2.13)}}
+.su-tree-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-tree-row>svg{flex:none;width:var(--su-file-tree-icon-size);height:var(--su-file-tree-icon-size);color:var(--su-file-tree-icon-color);transition:transform .3s var(--su-ease),color .2s}
+.su-tree-row:hover{background:var(--su-file-tree-row-fill-hover)}.su-tree li:focus{outline:none}.su-tree li:focus-visible>.su-tree-row{outline:var(--su-file-tree-focus-ring-width) solid var(--su-file-tree-focus-ring-color);outline-offset:-2px}
+.su-tree li[aria-selected=true]>.su-tree-row{background:var(--su-file-tree-row-fill-chosen);color:var(--su-file-tree-row-color-chosen)}.su-tree li[aria-selected=true]>.su-tree-row :is(svg,b){color:inherit}
+.su-tree li[aria-expanded]>.su-tree-row>svg:first-child{width:var(--su-file-tree-arrow-size);height:var(--su-file-tree-arrow-size);margin:0 calc(var(--su-space-4)*-1) 0 0}.su-tree li[aria-expanded=true]>.su-tree-row>svg:first-child{transform:rotate(90deg)}
+.su-tree-row b{flex:none;font:var(--su-font-component-weight) var(--su-file-tree-mark-font-size)/var(--su-file-tree-mark-line-height) var(--su-font-component-family);font-weight:var(--su-font-component-weight)}.su-tree-in{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s var(--su-ease),opacity .25s}.su-tree-in>ul{min-height:0;overflow:hidden}
+.su-tree li[aria-expanded=false]>.su-tree-in{grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .3s var(--su-ease),visibility .3s,opacity .25s}
+.su-tree [data-change=new]>.su-tree-row b{color:var(--su-file-tree-mark-color-added)}.su-tree [data-change=changed]>.su-tree-row b{color:var(--su-file-tree-mark-color-changed)}.su-tree [data-change=gone]>.su-tree-row b{color:var(--su-file-tree-mark-color-removed)}.su-tree [data-change=gone]>.su-tree-row>span{color:var(--su-file-tree-row-color-removed);text-decoration:line-through}
+.su-tree [data-change=gone][aria-selected=true]>.su-tree-row>span{color:inherit}
+/* What ai.css and list-item.css take from this component. */
+.su-tree{--ai-pad:var(--su-file-tree-padding);--ai-r:var(--su-file-tree-radius);--ai-fill:var(--su-file-tree-fill);--ai-edge:var(--su-file-tree-border);--ai-line:var(--su-file-tree-border-width);--ai-ink:var(--su-file-tree-row-color-default);--ai-size:var(--su-file-tree-text-font-size);--ai-lh:var(--su-file-tree-text-line-height)}

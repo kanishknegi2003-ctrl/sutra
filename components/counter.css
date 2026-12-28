@@ -1,0 +1,22 @@
+/* Counter. Add it after shared.css. A small number on something. It rolls when it changes.
+   To let people choose how many, use stepper.css. */
+.su-count{position:relative;display:inline-grid;place-items:center;min-width:var(--su-counter-height-md);height:var(--su-counter-height-md);padding:0 var(--su-space-4);border-radius:var(--su-counter-radius);overflow:hidden;background:var(--tone-solid,var(--su-counter-fill-brand));color:var(--tone-ink,var(--su-counter-color-brand));font:var(--su-counter-text-md-font-weight) var(--su-counter-text-md-font-size)/var(--su-counter-text-md-line-height) var(--su-font-component-family);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background .2s,transform .3s var(--su-ease),opacity .2s}
+.su-count[data-size=large]{min-width:var(--su-counter-height-lg);height:var(--su-counter-height-lg);font-size:var(--su-counter-text-lg-font-size);line-height:var(--su-counter-text-lg-line-height);font-weight:var(--su-counter-text-lg-font-weight)}
+.su-count[data-value="0"]{transform:scale(.4);opacity:0}
+.su-count[data-dot]{min-width:0;width:10px;height:10px;padding:0;border-radius:50%;color:transparent}
+/* On an icon of 24px, or data-icon=20 or 16. --in is how far in the counter starts, so its middle is halfway between the icon's middle and its right side.
+   --up is how high its lower side is. More digits grow to the right.
+   Here the counter is only as tall as its text, so the icon stays easy to see.
+   The ring is the colour behind it, so the number stays clear of the icon. */
+.su-count-on{--in:17px;--up:24px;--dot:21px;position:relative;display:inline-grid;place-items:center;width:var(--su-size-control-md);height:var(--su-size-control-md);color:var(--su-ink,var(--su-counter-icon-color));transition:width .3s var(--su-ease),height .3s var(--su-ease)}
+.su-count-on[data-icon="20"]{--in:16px;--up:24px;--dot:20px}
+.su-count-on[data-icon="16"]{--in:11px;--up:19px;--dot:16px;width:var(--su-size-control-sm);height:var(--su-size-control-sm)}
+.su-count-on svg{width:var(--su-counter-icon-size-lg);height:var(--su-counter-icon-size-lg);fill:currentColor;transition:width .3s var(--su-ease),height .3s var(--su-ease)}
+.su-count-on[data-icon="20"] svg{width:var(--su-counter-icon-size-md);height:var(--su-counter-icon-size-md)}
+.su-count-on[data-icon="16"] svg{width:var(--su-counter-icon-size-sm);height:var(--su-counter-icon-size-sm)}
+.su-count-on .su-count{position:absolute;left:var(--in);bottom:var(--up);min-width:16px;height:16px;padding:0 var(--su-counter-padding-x-on-icon);box-shadow:0 0 0 var(--su-counter-ring-width) var(--su-ground,var(--su-color-level-card));transition:background .2s,transform .3s var(--su-ease),opacity .2s,left .3s var(--su-ease),bottom .3s var(--su-ease)}
+.su-count-on .su-count[data-size=large]{min-width:var(--su-counter-height-md);height:var(--su-counter-height-md)}
+.su-count-on .su-count[data-dot]{left:var(--dot);bottom:calc(var(--dot) + 1px);min-width:0;width:10px;height:10px;padding:0}
+@supports (corner-shape:superellipse(2)){.su-count:not([data-dot]){border-radius:calc(var(--su-counter-radius)*2);corner-shape:superellipse(2.13)}}
+/* Its own colours for each tone. */
+.su-count[data-tone=brand]{--tone-solid:var(--su-counter-fill-brand);--tone-ink:var(--su-counter-color-brand)}.su-count[data-tone=info]{--tone-solid:var(--su-counter-fill-info);--tone-ink:var(--su-counter-color-info)}.su-count[data-tone=success]{--tone-solid:var(--su-counter-fill-success);--tone-ink:var(--su-counter-color-success)}.su-count[data-tone=warning]{--tone-solid:var(--su-counter-fill-warning);--tone-ink:var(--su-counter-color-warning)}.su-count[data-tone=error]{--tone-solid:var(--su-counter-fill-error);--tone-ink:var(--su-counter-color-error)}.su-count[data-tone=neutral]{--tone-solid:var(--su-counter-fill-neutral);--tone-ink:var(--su-counter-color-neutral)}

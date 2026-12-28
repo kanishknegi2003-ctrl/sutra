@@ -1,0 +1,10 @@
+/* Subagents. Add it after ai.css, avatar.css, progress.css and list-item.css. Several helpers who work at the same time, each on its own part. It needs no JavaScript: change --p, the words and data-state.
+   data-state on a helper: waiting, running, done or failed. */
+.su-crew ul{display:grid;gap:var(--su-subagents-gap);margin:var(--su-subagents-gap) 0 0;padding:0;list-style:none}
+.su-crew li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--su-space-4) var(--su-subagents-gap);margin:0;transition:opacity .3s}
+.su-crew li>span:not([class]){display:flex;align-items:baseline;gap:var(--su-space-6);min-width:0;white-space:nowrap}.su-crew li small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-crew li>.su-progress{grid-column:2/-1}.su-crew li[data-state=waiting]{opacity:.55}
+/* Their pictures are joined to the one who sent them. */
+.su-crew .su-progress{--fill:var(--su-subagents-bar-fill-running);--rail:var(--su-rail,var(--su-subagents-bar-fill-default))}.su-crew .su-progress[data-state=done]{--fill:var(--su-subagents-bar-fill-done)}.su-crew .su-progress[data-state=error]{--fill:var(--su-subagents-bar-fill-failed)}.su-crew .su-avatar{--side:var(--su-subagents-picture-size)}.su-crew li[data-state=failed] small{color:var(--su-bad,var(--su-subagents-text-color-failed))}.su-crew li{position:relative}.su-crew li:not(:last-child)::before{content:"";position:absolute;left:11.5px;top:27px;bottom:-5px;width:1px;background:var(--su-rail,var(--su-subagents-divider))}
+/* What ai.css and list-item.css take from this component. */
+.su-crew{--ai-ink:var(--su-subagents-name-color);--ai-size:var(--su-subagents-name-font-size);--ai-lh:var(--su-subagents-name-line-height);--ai-note:var(--su-subagents-text-color-default);--ai-note-size:var(--su-subagents-text-font-size);--ai-note-lh:var(--su-subagents-text-line-height)}

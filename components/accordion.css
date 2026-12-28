@@ -1,0 +1,21 @@
+/* Accordion. Add it after shared.css. Questions that open to show their answer. The folding is in shared.css.
+   data-apart gives each question its own frame. data-one keeps only one open; that needs accordion.js. */
+.su-acc{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-accordion-gap);width:100%;color:var(--su-accordion-question-color);font:var(--su-font-component-weight) var(--su-accordion-question-font-size)/var(--su-accordion-question-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased}
+.su-acc:not([data-apart]),.su-acc[data-apart]>.su-acc-part{padding:var(--su-accordion-padding);background:var(--su-accordion-fill);box-shadow:inset 0 0 0 var(--su-border-size-1) var(--su-accordion-border)}
+/* The corner comes from the closed size and stays the same while a question opens: 24px for the frame around them all, 12px for one on its own. */
+.su-acc{--r:var(--su-accordion-radius-together);--in:var(--su-accordion-part-radius-together)}.su-acc[data-apart],.su-acc:has(>.su-acc-part:only-child){--r:var(--su-accordion-radius-apart);--in:var(--su-accordion-part-radius-apart)}
+.su-acc:not([data-apart]),.su-acc[data-apart]>.su-acc-part{border-radius:var(--r)}
+.su-acc-part{position:relative;min-width:0}
+.su-acc:not([data-apart])>.su-acc-part+.su-acc-part::before{content:"";position:absolute;left:8px;right:8px;top:-4.5px;height:1px;background:var(--su-accordion-divider)}
+.su-acc{--su-ink:initial;--su-note:initial;--su-ground:initial;--su-rail:initial;--su-rail-ink:initial;--su-good:initial;--su-brand:initial;--su-bad:initial}
+.su-acc h3{margin:0;padding:0;color:inherit;font:inherit;letter-spacing:0}
+/* The corner follows the frame: its radius minus the 8px between them. */
+.su-acc-top{--su-in:var(--in);--su-half:calc(var(--su-accordion-height)/2);display:flex;align-items:center;gap:var(--su-space-12);width:100%;min-height:var(--su-accordion-height);margin:0;padding:var(--su-accordion-padding);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.su-acc-top:is(:hover,[data-state=hover]){background:var(--su-accordion-part-fill-hover)}
+.su-acc-top:is(:focus-visible,[data-state=focused]){outline:var(--su-accordion-focus-ring-width) solid var(--su-accordion-focus-ring-color);outline-offset:-2px}
+.su-acc-top>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.su-acc-top>svg{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);color:var(--su-accordion-arrow-color-default);transition:color .2s,transform .35s var(--su-ease)}.su-acc-top:is(:hover,[aria-expanded=true])>svg{color:var(--su-accordion-arrow-color-hover)}
+h3:has(>[aria-expanded=false])+.su-fold{grid-template-rows:0fr;visibility:hidden;opacity:0}
+.su-acc-say{color:var(--su-accordion-answer-color);font:var(--su-font-component-weight) var(--su-accordion-answer-font-size)/var(--su-accordion-answer-line-height) var(--su-font-component-family)}.su-acc-say p{margin:0;padding:var(--su-space-4) var(--su-accordion-padding) var(--su-accordion-padding)}
+.su-acc[data-icons] .su-acc-say p{padding-left:calc(var(--su-accordion-padding) + var(--su-size-icon-20) + var(--su-space-12))}
+@supports (corner-shape:superellipse(2)){.su-acc:not([data-apart]),.su-acc[data-apart]>.su-acc-part{border-radius:calc(var(--r)*2);corner-shape:superellipse(2.13)}}

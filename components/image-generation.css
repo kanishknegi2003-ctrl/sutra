@@ -1,0 +1,21 @@
+/* Image generation. Add it after ai.css. A picture the AI is painting: it starts as a haze and gets sharper as it goes.
+   The words stand below the picture, and there is no fill behind it. --made is how far it is, from 0 to 1. data-state: waiting, making, done or failed. */
+@property --made{syntax:'<number>';inherits:true;initial-value:0}
+.su-picture{--dark:var(--su-color-alpha-ink-75);display:block;width:100%;margin:0;color:var(--su-ink,var(--su-image-generation-text-color));font:var(--su-font-component-weight) var(--su-image-generation-text-font-size)/var(--su-image-generation-text-line-height) var(--su-font-component-family);text-align:left;-webkit-font-smoothing:antialiased;transition:--made .8s ease-out}
+.su-picture-in{position:relative;aspect-ratio:var(--ratio,4/3);overflow:hidden;border-radius:var(--su-image-generation-radius);transition:aspect-ratio .35s var(--su-ease)}
+@supports (corner-shape:superellipse(2)){.su-picture-in{border-radius:calc(var(--su-image-generation-radius)*2);corner-shape:superellipse(2.13)}}
+.su-picture-in::after{content:"";position:absolute;inset:0;border:var(--su-image-generation-border-width) solid color-mix(in srgb,currentColor 24%,transparent);border-radius:inherit;corner-shape:inherit;pointer-events:none}
+.su-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:calc(var(--made)*3);filter:blur(calc((1 - var(--made))*36px)) saturate(calc(.5 + var(--made)/2));transform:scale(calc(1.25 - var(--made)/4))}
+/* The dots are the paint that isn't there yet. A light passes over them. */
+.su-picture-dots{position:absolute;inset:0;opacity:calc(1 - var(--made)*.9);background:radial-gradient(circle,currentColor 1px,transparent 1.5px) 0 0/12px 12px;-webkit-mask:linear-gradient(110deg,rgba(0,0,0,.18) 35%,#000 50%,rgba(0,0,0,.18) 65%) 100% 0/300% 100%;mask:linear-gradient(110deg,rgba(0,0,0,.18) 35%,#000 50%,rgba(0,0,0,.18) 65%) 100% 0/300% 100%;animation:su-picture 2.2s linear infinite;transition:opacity .4s}
+@keyframes su-picture{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.su-picture:is([data-state=done],[data-state=failed]) .su-picture-dots{opacity:0;animation-play-state:paused}
+.su-picture[data-state=failed] img{opacity:0}
+.su-picture-note>span+span{flex:none}.su-picture-note{display:flex;justify-content:space-between;gap:var(--su-space-12);margin-top:var(--su-space-8);color:var(--su-note,var(--su-image-generation-second-line-color))}
+.su-picture-note>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-picture-note>[data-roll]{transition:opacity .25s}.su-picture:is([data-state=done],[data-state=failed]) [data-roll]{opacity:0}
+.su-picture-acts{position:absolute;right:var(--su-image-generation-button-inset);top:var(--su-image-generation-button-inset);display:flex;gap:var(--su-space-16);transition:opacity .3s,transform .35s var(--su-ease),visibility .3s}.su-picture-acts .su-x{--su-in:calc(var(--su-image-generation-radius) - var(--su-image-generation-button-inset));background:var(--dark);color:var(--su-image-generation-button-color)}.su-picture-acts .su-x:hover{background:var(--su-color-brand-ink)}
+.su-picture:not([data-state=done]) .su-picture-acts{opacity:0;visibility:hidden;transform:translateY(-8px)}
+.su-picture-sad{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:var(--su-image-generation-gap);padding:var(--su-space-20);text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.su-picture[data-state=failed] .su-picture-sad{opacity:1;visibility:visible}
+.su-picture-sad .btn::before{content:"";position:absolute;inset:-8px 0}
+@media (prefers-reduced-motion:reduce){.su-picture-dots{animation:none}}

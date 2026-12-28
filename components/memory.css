@@ -1,0 +1,14 @@
+/* Memory. Add it after ai.css, list-item.css, switch.css and button.css. What the AI remembers about you. Everything can be forgotten, and all of it can be turned off.
+   data-gone on a row says it was just forgotten, and offers Undo for a moment. */
+.su-memory .flip{flex:none;padding:0}.su-memory .flip::before{content:"";position:absolute;inset:-12px}
+.su-memory-list{display:grid;gap:var(--su-space-2);margin:var(--su-space-12) 0 0;padding:0;list-style:none;transition:opacity .3s}
+.su-memory:has(.flip input:not(:checked)) .su-memory-list{opacity:.4}
+.su-memory-list li{display:grid;grid-template-columns:minmax(0,1fr);margin:0;border-top:var(--su-memory-border-width) solid var(--su-memory-divider)}
+.su-memory-list li>div{grid-area:1/1;display:flex;align-items:center;gap:var(--su-memory-row-gap);padding:var(--su-memory-row-padding-y) 0;transition:opacity .25s,visibility .25s,transform .3s var(--su-ease)}
+.su-memory-list li>div>svg{flex:none;width:var(--su-memory-icon-size);height:var(--su-memory-icon-size);color:var(--su-memory-icon-color-default)}.su-memory-list li>div>span:not([class]){flex:1;min-width:0;overflow-wrap:anywhere}
+.su-memory-list li:not([data-gone])>div+div,.su-memory-list li[data-gone]>div:first-child{opacity:0;visibility:hidden;transform:translateY(4px)}
+.su-memory-list li>div+div{color:var(--su-memory-text-color-forgotten)}.su-memory-list .btn::before{content:"";position:absolute;inset:-8px 0}
+.su-memory-list .su-x{color:var(--su-memory-button-color-default)}.su-memory-list .su-x:hover{color:var(--su-memory-button-color-danger)}
+.su-memory-list li[data-new]>div:first-child>svg{color:var(--su-memory-icon-color-new)}
+/* What ai.css and list-item.css take from this component. */
+.su-memory{--ai-pad:var(--su-memory-padding);--ai-r:var(--su-memory-radius);--ai-fill:var(--su-memory-fill);--ai-edge:var(--su-memory-border);--ai-line:var(--su-memory-border-width);--ai-ink:var(--su-memory-text-color-default)}
