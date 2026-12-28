@@ -537,7 +537,7 @@
 
   // What a page's scripts attach outside the content is let go when the page leaves.
   let page = new AbortController(), clocks = [];
-  for (const target of [window, document]) {
+  for (const target of [window, document, MediaQueryList.prototype]) {
     const add = target.addEventListener;
     target.addEventListener = function (type, fn, o) {
       const options = typeof o === 'object' && o ? o : { capture: !!o };
@@ -563,7 +563,7 @@
   function get(url) {
     const key = file(url), had = texts.get(key);
     if (had && performance.now() - had.at < 20000) return had.text;
-    const text = fetch(key).then(a => { if (!a.ok) throw 0; return a.text(); });
+    const text = fetch(key, { signal: AbortSignal.timeout?.(8000) }).then(a => { if (!a.ok) throw 0; return a.text(); });
     text.catch(() => texts.delete(key));
     texts.set(key, { at: performance.now(), text });
     return text;
@@ -615,19 +615,33 @@
     save();
   }
 
+  // What is still coming for a page. Removed when someone changes their mind, so it doesn't hold up the page they do want.
+  const coming = new Set();
+  const drop = () => { coming.forEach(l => l.remove()); coming.clear(); };
   const loaded = el => new Promise(done => { el.onload = el.onerror = done; setTimeout(done, 4000); });
   // Styles that both pages start with stay. The rest load unseen, then all change at once.
   async function styles(doc, url) {
-    const now = sheets(), want = $$('link[rel=stylesheet]', doc.head).map(l => full(l.getAttribute('href'), url).href);
+    const now = sheets().filter(l => l.media !== 'not all'), want = $$('link[rel=stylesheet]', doc.head).map(l => full(l.getAttribute('href'), url).href);
     let same = 0;
     while (now[same] && now[same].href === want[same]) same++;
-    const fresh = want.slice(same).map(href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.media = 'not all'; l.href = href; return l; });
+    const fresh = want.slice(same).map(href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.media = 'not all'; l.href = href; coming.add(l); return l; });
     const ready = Promise.all(fresh.map(loaded)), last = now.at(-1);
     last.after(...fresh);
     await ready;
     return { use() { fresh.forEach(l => { l.media = 'all'; }); now.slice(same).forEach(l => l.remove()); }, drop() { fresh.forEach(l => l.remove()); } };
   }
-  const scripts = (doc, url) => Promise.all($$('script[src]', doc.head).map(s => full(s.getAttribute('src'), url).href).filter(src => !/\/(script|sutra-intro)\.js/.test(src)).map(src => {
+  const scriptsOf = (doc, url) => $$('script[src]', doc.head).map(s => full(s.getAttribute('src'), url).href).filter(src => !/\/(script|sutra-intro)\.js/.test(src));
+  // Fetched while the old page is still there, so the new one never waits for them on an empty screen.
+  const warm = (doc, url) => Promise.all(scriptsOf(doc, url).map(src => {
+    const l = document.createElement('link'), done = loaded(l);
+    l.rel = 'preload';
+    l.as = 'script';
+    l.href = src;
+    coming.add(l);
+    document.head.append(l);
+    return done.then(() => l.remove());
+  }));
+  const scripts = (doc, url) => Promise.all(scriptsOf(doc, url).map(src => {
     const s = document.createElement('script'), done = loaded(s);
     s.async = false; // in the order of the page
     s.src = src;
@@ -635,32 +649,47 @@
     return done.then(() => s.remove());
   }));
 
-  let turn = 0, changing = Promise.resolve(), shown = file(location), entry = history.state?.sutra ?? 0;
+  let turn = 0, changing = Promise.resolve(), shown = file(location), aim = shown, swapping = false, entry = history.state?.sutra ?? 0;
+  let slow;
   const heights = new Map();
+  const settled = () => { clearTimeout(slow); delete root.dataset.busy; };
+  // Pressed the page that is still open while another one is on its way: stay here after all.
+  function stay() { turn++; drop(); aim = shown; settled(); mark(); pick(full(location.href)); }
   history.scrollRestoration = 'manual';
   if (history.state?.y) scrollTo({ top: history.state.y, behavior: 'instant' });
   history.replaceState({ sutra: entry, find: history.state?.find }, '');
-  const note = () => heights.set(entry, scrollY);
+  const note = () => { if (aim === shown) heights.set(entry, scrollY); };
   const jump = (url, y) => { const el = url.hash.length > 1 && document.getElementById(url.hash.slice(1)); y === undefined && el && el !== main ? el.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: y ?? 0, behavior: 'instant' }); };
 
   async function go(url, back) {
     const me = ++turn, inMenu = side.contains(document.activeElement) || bar.contains(document.activeElement);
+    if (!swapping) drop();
+    aim = file(url);
     mark(url);
     pick(url);
+    clearTimeout(slow);
+    slow = setTimeout(() => { if (me === turn && aim !== shown) root.dataset.busy = ''; }, 250); // it takes a while: the page dims, so you see that your press worked
     let doc, css;
     try {
       doc = new DOMParser().parseFromString(await get(url), 'text/html');
       if (me !== turn) return;
       if (!$('#main', doc)) throw 0;
-      css = await styles(doc, url);
+      await changing.catch(() => {}); // the styles are compared with what is really on the page
+      if (me !== turn) return;
+      [css] = await Promise.all([styles(doc, url), warm(doc, url)]);
       await changing;
       if (me !== turn) return css.drop();
-    } catch { if (me === turn) back ? location.reload() : location.assign(url); return; }
+    } catch { css?.drop(); if (me === turn) back ? location.reload() : location.assign(url); return; }
+    swapping = true;
+    coming.clear();
     const from = shown, card = path => { const [, part, id] = path.match(/(foundations|components)\/([\w-]+)\.html/) || [], el = id && $('.overview') && (part === 'components' ? $(`[data-card="${id}"]`) : document.getElementById(id)); return el && [[$('.demo', el), 'panel'], [$('.body h2,.body h3', el), 'title']]; };
     const name = parts => parts?.forEach(([el, n]) => { el.style.viewTransitionName = n; });
     async function change() {
-      if (!back) { entry = Date.now(); history.pushState({ sutra: entry }, '', url); }
+      // Back, pressed just while another page came in: the address has moved on, so it needs its own again.
+      if (!back || file(location) !== file(url)) { entry = Date.now(); history.pushState({ sutra: entry }, '', url); }
       shown = file(url);
+      swapping = false;
+      if (aim === shown) settled();
       leave();
       document.title = doc.title;
       css.use();
@@ -679,23 +708,26 @@
       name(small);
       const vt = document.startViewTransition(async () => { await change(); name(card(from)); });
       changing = vt.updateCallbackDone.catch(() => {});
-      vt.finished.finally(() => card(from)?.forEach(([el]) => { el.style.viewTransitionName = ''; }));
+      vt.ready.catch(() => {});
+      vt.finished.catch(() => {}).finally(() => card(from)?.forEach(([el]) => { el.style.viewTransitionName = ''; }));
       return;
     }
     changing = (async () => {
-      const fade = (to, ms) => still.matches ? null : main.animate({ opacity: [1 - to, to] }, { duration: ms, easing: 'ease-out', fill: 'forwards' });
+      const fade = (to, ms) => still.matches ? null : main.animate({ opacity: [to ? 0 : getComputedStyle(main).opacity, to] }, { duration: ms, easing: 'ease-out', fill: 'forwards' });
       const out = fade(0, 110);
       await out?.finished;
       try { await change(); } finally { fade(1, 220)?.finished.then(a => a.cancel()); out?.cancel(); }
     })();
   }
 
-  const hit = e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.dataset.soon) return null; const url = full(a.href); return mine(url) ? url : null; };
+  // After Back the address changes at once, but the old page is still there. Its links count from its own address.
+  const hit = e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.dataset.soon) return null; const url = full(a.getAttribute('href'), location.origin + shown); return mine(url) ? url : null; };
   const stays = { signal: forever };
   document.addEventListener('click', e => {
     const url = hit(e);
     if (!url || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (file(url) === file(location)) { if (!url.hash) { e.preventDefault(); if (location.hash) history.replaceState(history.state, '', url); mark(); scrollTo({ top: 0 }); } return; }
+    if (file(url) === aim && aim !== shown) return e.preventDefault(); // already on its way
+    if (file(url) === shown && file(location) === shown && !swapping) { if (aim !== shown) stay(); if (!url.hash) { e.preventDefault(); if (location.hash) history.replaceState(history.state, '', url); mark(); scrollTo({ top: 0 }); } return; }
     e.preventDefault();
     go(url);
   }, stays);
@@ -704,7 +736,7 @@
   addEventListener('popstate', e => {
     entry = e.state?.sutra ?? 0;
     const url = full(location.href);
-    if (file(url) === shown) { turn++; mark(); return jump(url, heights.get(entry)); }
+    if (file(url) === shown && !swapping) { stay(); return jump(url, heights.get(entry)); }
     go(url, true);
   }, stays);
   addEventListener('pagehide', () => { try { history.replaceState({ ...history.state, sutra: entry, y: scrollY }, ''); } catch {} }, stays);

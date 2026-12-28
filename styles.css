@@ -304,3 +304,6 @@ footer{border-top:1px solid var(--foot-line);background:var(--foot)}
 @supports (corner-shape:superellipse(2)){.tile,.step{border-radius:12px;corner-shape:superellipse(2.13)}.copy{border-radius:8px;corner-shape:superellipse(2.13)}}
 /* The menu scrolls, so it cuts off what is drawn outside a link: the focus ring goes inside. */
 .side nav a:focus-visible{outline-offset:-2px}
+
+/* A page that takes a while to come: the old one dims until then. script.js sets data-busy. */
+main{transition:opacity .25s ease}[data-busy] main{opacity:.45}[data-busy],[data-busy] a{cursor:progress}
