@@ -20,3 +20,6 @@ site-build/
 /Foundations 1 */
 .vercel
 .env*
+
+# The promo film stays on this computer
+video/
