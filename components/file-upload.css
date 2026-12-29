@@ -1,0 +1,36 @@
+/* File upload. Add it after field.css, shared.css and progress.css. A place to drop files or choose them, and a row for each file.
+   data-look="row" makes it one line. data-over is on it while files hang above it.
+   A row is busy, done or failed (data-state on the .su-upload-file), and --p is how far it is, from 0 to 1. */
+.su-upload{--field-width:360px;--f-gap:var(--su-file-upload-gap);--f-size:var(--su-file-upload-text-font-size);--f-lh:var(--su-file-upload-text-line-height);--f-label:var(--su-file-upload-label-color-default);--f-label-off:var(--su-file-upload-label-color-disabled);--f-help:var(--su-file-upload-help-color-default);--f-wrong:var(--su-file-upload-help-color-error);--f-help-off:var(--su-file-upload-help-color-disabled)}
+.su-upload-drop{--drop-edge:var(--su-file-upload-border-default);--drop-line:var(--su-file-upload-border-width-default);position:relative;display:grid;justify-items:center;gap:var(--su-space-4);padding:var(--su-file-upload-padding-box);border-radius:var(--su-file-upload-radius-box);background:var(--su-file-upload-fill-default);color:var(--su-file-upload-text-color-default);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-upload-drop::after{content:"";position:absolute;inset:0;border:var(--drop-line) dashed var(--drop-edge);border-radius:inherit;corner-shape:inherit;pointer-events:none;transition:border-color .2s}
+.su-upload-drop input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;font-size:0}
+.su-upload-drop>svg{width:var(--su-size-icon-24);height:var(--su-size-icon-24);margin-bottom:var(--su-space-4);color:var(--su-file-upload-icon-color-default);transition:transform .3s var(--su-ease),color .2s}
+.su-upload-drop b{font-weight:var(--su-font-component-weight);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--su-file-upload-border-default)}
+.su-upload-drop small{font:var(--su-font-component-weight) var(--su-file-upload-note-font-size)/var(--su-file-upload-note-line-height) var(--su-font-component-family);color:var(--su-file-upload-note-color)}
+.su-upload:is(:has(.su-upload-drop:hover),[data-state=hover]) .su-upload-drop{--drop-edge:var(--su-file-upload-border-hover);background:var(--su-file-upload-fill-hover)}
+.su-upload:is([data-over],[data-state=over]) .su-upload-drop{--drop-edge:var(--su-file-upload-border-over);--drop-line:var(--su-file-upload-border-width-over);background:var(--su-file-upload-fill-over)}
+.su-upload:is([data-over],[data-state=over]) .su-upload-drop>svg{color:var(--su-file-upload-icon-color-over);transform:translateY(-4px)}
+.su-upload-drop:has(:focus-visible),.su-upload[data-state=focused] .su-upload-drop{outline:var(--su-border-size-2) solid var(--su-file-upload-focus-ring-color);outline-offset:2px}
+.su-upload:has([aria-invalid=true]) .su-upload-drop{--drop-edge:var(--su-file-upload-border-error);--drop-line:var(--su-file-upload-border-width-over)}
+.su-upload[data-disabled] .su-upload-drop{--drop-edge:var(--su-file-upload-border-disabled);background:var(--su-file-upload-fill-disabled)}
+.su-upload[data-disabled] .su-upload-drop,.su-upload[data-disabled] .su-upload-drop :is(small,svg){color:var(--su-file-upload-text-color-disabled);cursor:not-allowed}
+.su-upload[data-look=row] .su-upload-drop{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;column-gap:var(--su-space-8);row-gap:0;padding:var(--su-file-upload-padding-row) var(--su-space-12);border-radius:var(--su-file-upload-radius-row);text-align:left}
+.su-upload[data-look=row] .su-upload-drop>svg{grid-row:1/3;margin:0}.su-upload[data-look=row] .su-upload-drop>small{grid-column:2}
+/* The files. */
+.su-upload-list{display:grid;gap:var(--su-file-upload-gap);margin:0;padding:0;list-style:none}.su-upload-list:empty{display:none}
+.su-upload-file{--p:0;position:relative;display:flex;align-items:center;gap:var(--su-space-8);min-width:0;padding:var(--su-file-upload-padding-row);border-radius:var(--su-file-upload-radius-row);background:var(--su-file-upload-fill-default);box-shadow:inset 0 0 0 1px var(--su-file-upload-file-border-default);color:var(--su-file-upload-text-color-default);transition:box-shadow .2s}
+.su-upload-pic{position:relative;flex:none;display:grid;place-items:center;width:var(--su-size-40);height:var(--su-size-40);border-radius:var(--su-corner-radius-4);overflow:hidden;background:var(--su-file-upload-picture-fill);color:var(--su-file-upload-icon-color-default)}
+.su-upload-pic svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}.su-upload-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.su-upload-words{flex:1;min-width:0;display:grid}.su-upload-words>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-upload-words small{font:var(--su-font-component-weight) var(--su-file-upload-note-font-size)/var(--su-file-upload-note-line-height) var(--su-font-component-family);color:var(--su-file-upload-note-color);font-variant-numeric:tabular-nums;transition:color .2s}
+/* A thin line along the bottom fills up, and goes when the file is there. */
+.su-upload-bar{position:absolute;left:var(--su-space-12);right:var(--su-space-12);bottom:0;height:2px;border-radius:1px;overflow:hidden;opacity:0;transition:opacity .25s .2s}
+.su-upload-bar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--su-file-upload-bar-fill-busy);transform:translateX(calc((var(--p) - 1)*100%));transition:transform .3s var(--su-ease),background .2s}
+.su-upload-file[data-state=busy] .su-upload-bar{opacity:1;transition-delay:0s}
+.su-upload-file[data-state=failed]{box-shadow:inset 0 0 0 1px var(--su-file-upload-file-border-failed)}.su-upload-file[data-state=failed] small{color:var(--su-file-upload-help-color-error)}
+.su-upload-mark{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);margin-right:calc(var(--su-space-4)*-1);color:var(--su-file-upload-mark-color-done);opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s var(--su-ease)}.su-upload-file[data-state=done] .su-upload-mark{opacity:1;transform:none}
+.su-upload-file [data-again]{display:none;margin-right:calc(var(--su-space-4)*-1)}.su-upload-file[data-state=failed] [data-again]{display:grid}.su-upload-file[data-state=failed] .su-upload-mark{display:none}
+.su-upload-file .su-x{--su-in:calc(var(--su-file-upload-radius-row) - var(--su-file-upload-padding-row));color:var(--su-file-upload-icon-color-default)}
+@supports (corner-shape:superellipse(2)){.su-upload-drop{border-radius:calc(var(--su-file-upload-radius-box)*2);corner-shape:superellipse(2.13)}:is(.su-upload[data-look=row] .su-upload-drop,.su-upload-file){border-radius:calc(var(--su-file-upload-radius-row)*2);corner-shape:superellipse(2.13)}.su-upload-pic{border-radius:calc(var(--su-corner-radius-4)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-upload-drop>svg{transition:color .2s}}

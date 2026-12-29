@@ -195,6 +195,12 @@ day.color: default=text-body-2 hover=text-default range=text-default chosen=text
 today.fill=surface-info-light
 focus-ring: color=border-focus-primary width=b1
 day.focus-ring: color=border-info-light width=b2
+range: radius=r12 padding=s4
+half: height=size-touch radius=r8 padding-x=s8 gap=s4
+half.fill: hover=surface-extra-bold current=surface-extra-bold
+half.small=c12
+half.small.color=text-body-2
+arrow: size=size-icon-16 color=text-muted
 
 # time-slot
 height=size-control-md
@@ -748,6 +754,10 @@ text=c16
 title.color=text-heading
 text.color=text-body-1
 overlay.fill=!alpha.page-72
+part: padding-y=s16 gap=s8 border=border-dark
+part.title.color=text-sub-heading
+part.note=c14
+part.note.color=text-body-2
 
 # side-sheet
 padding=s20
@@ -761,6 +771,10 @@ text=c16
 title.color=text-heading
 text.color=text-body-1
 overlay.fill=!alpha.page-72
+part: padding-y=s16 gap=s8 border=border-dark
+part.title.color=text-sub-heading
+part.note=c14
+part.note.color=text-body-2
 
 # action-sheet
 margin=s8
@@ -1160,3 +1174,91 @@ dot.radius=r4
 text=c14
 text.color=text-default
 number.color: default=text-body-2 warning=!yellow.600 full=text-error-primary
+
+# tabs
+height: sm=size-control-sm md=size-control-md
+padding-x: sm=s8 md=s12
+gap: inside=s6 tabs=s4 panel=s12
+radius=r8
+text: sm=c14 md=c16
+text.color: default=text-body-2 hover=text-default chosen=text-default panel=text-body-1 disabled=text-disabled-primary
+fill: hover=surface-extra-bold
+line.fill: default=surface-brand-primary disabled=surface-disabled-light
+rail.fill=surface-extra-bold
+focus-ring: color=border-focus-primary width=b2
+
+# carousel
+radius=r24
+gap: slides=s8 foot=s12
+fill=surface-default
+title=c20
+text=c14
+title.color=text-on-surface
+text.color=text-body-1
+arrow: size=size-control-md color=text-on-surface
+arrow.fill: hover=surface-extra-bold
+focus-ring: color=border-focus-primary width=b2
+
+# image-viewer
+padding=s16
+overlay.fill=surface-extra-dark
+text=c14
+title.color=text-default
+text.color=text-body-2
+icon.color: disabled=text-disabled-primary
+arrow.size=size-touch
+arrow.fill: default=surface-default hover=surface-extra-bold
+focus-ring: color=border-focus-primary width=b2
+
+# chart
+gap=s12
+padding=s16
+radius=r24
+fill=surface-default
+border=border-default
+text=c14
+axis.font-size=f12
+total=c28
+middle=c20
+text.color: default=text-default second=text-body-2
+grid=surface-extra-bold
+series: 1=surface-brand-primary 2=!blue.500 3=!pink.400 4=!violet.400 rest=surface-semi-bold
+tip: radius=r12 fill=surface-default
+focus-ring: color=border-focus-primary width=b2
+
+# file-upload
+padding: box=s24 row=s8
+radius: box=r24 row=r12
+gap=s6
+text=c16
+note=c14
+text.color: default=text-default disabled=text-disabled-primary
+note.color=text-body-2
+fill: default=surface-default hover=surface-extra-bold over=surface-brand-primary-extrabold disabled=surface-disabled-primary
+border: default=border-bold hover=border-medium over=border-brand-primary error=border-error-primary disabled=border-disabled-primary
+border-width: default=b1 over=b2
+icon.color: default=text-body-2 over=text-brand-primary
+label.color: @field-label
+help.color: @field-help
+file.border: default=border-default failed=border-error-bold
+picture.fill=surface-extra-bold
+bar.fill: busy=surface-brand-primary
+mark.color: done=text-success-primary
+focus-ring.color=border-focus-primary
+
+# pull-refresh
+height=size-touch
+gap=s8
+text=c14
+text.color: default=text-default second=text-body-2
+ring: size=size-24 fill=surface-brand-primary rail=surface-extra-bold done=surface-success-light
+
+# swipe
+radius=r16
+button.radius=r16
+gap=s2
+text=c12
+icon.size=size-icon-20
+fill: brand=surface-brand-primary info=surface-info-primary success=surface-success-primary error=surface-error-primary neutral=surface-medium
+color: brand=text-on-brand-primary info=text-on-surface success=text-on-surface-dark error=text-on-surface neutral=text-on-surface-dark
+focus-ring: color=border-extra-dark width=b2

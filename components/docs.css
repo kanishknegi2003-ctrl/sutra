@@ -120,3 +120,11 @@ li>.dot[data-type=disabled],.pick-dots .dot.on[data-type=disabled],li>.dot[data-
 .su-ask{width:100%;max-width:400px}.states .su-ask{min-width:0}
 .board .su-model>.btn{max-width:100%}
 .live>.su-picture{max-width:280px}
+/* Tabs, carousel, image viewer, file upload, chart, swipe actions and pull to refresh. */
+.live>.su-thumbs{justify-content:center}.live>:is(.su-tabset,.su-chart,.field.su-upload),.live>.su-list:has(.su-swipe){max-width:min(100%,400px)}.live>.su-carousel{max-width:min(100%,480px)}
+.stage:has(.su-tabset,.su-carousel,.su-chart,.su-upload,.su-swipe,.su-pull){padding-block:32px}.stage:has(.su-tabset) .live{align-self:center}
+.states:has(.su-tabset,.su-carousel,.su-chart,.su-swipe,.su-upload,.view-box,.pull-short){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.states>div{min-width:0}
+.view-box{position:relative;width:100%;height:380px;overflow:hidden;border-radius:24px;background:#060713}.view-box>.su-panel{height:100%}.hero-btn .view-box{height:290px}.hero-btn:has(>.mini>.view-box){grid-template-rows:minmax(0,1fr)}.hero-btn>.mini:has(>.view-box){scale:.86}
+.pull-short{width:100%;height:230px;overflow:hidden}.pull-short>.su-pull,.phone-in>.su-pull{height:100%}
+.open-now{padding-bottom:360px}
+@supports (corner-shape:superellipse(2)){.view-box{border-radius:48px;corner-shape:superellipse(2.13)}}

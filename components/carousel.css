@@ -1,0 +1,39 @@
+/* Carousel. Add it after shared.css, button.css and progress.css. Things side by side that you swipe through: photos, offers, cards.
+   A slide holds a picture with words on it, or anything else, such as a card.
+   data-show: "one" fills the width, "peek" shows the edge of the next one, "many" puts as many as fit, each --slide wide.
+   data-ratio on the carousel gives the pictures their shape: "16/9", "4/3" or "1/1". data-auto="5" moves on by itself every 5 seconds, and then it needs the pause button. */
+.su-carousel{--wide:100%;--ratio:16/9;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-carousel-gap-foot);width:100%;color:var(--su-carousel-title-color);font:var(--su-font-component-weight) var(--su-carousel-text-font-size)/var(--su-carousel-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-carousel[data-show=peek]{--wide:86%}.su-carousel[data-show=many]{--wide:var(--slide,160px)}
+.su-carousel[data-ratio="4/3"]{--ratio:4/3}.su-carousel[data-ratio="1/1"]{--ratio:1/1}
+.su-carousel-in{position:relative;min-width:0}
+/* Room for the focus ring of what is inside, and taken back outside. */
+.su-carousel-rail{display:flex;gap:var(--su-carousel-gap-slides);margin:calc(var(--su-space-6)*-1);padding:var(--su-space-6);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--su-space-6);scrollbar-width:none;outline:none}
+.su-carousel-rail::-webkit-scrollbar{display:none}
+.su-carousel-rail[data-free]{scroll-snap-type:none}.su-carousel-rail[data-held]{cursor:grabbing;user-select:none}.su-carousel-rail[data-held] *{pointer-events:none}
+.su-carousel-slide{flex:none;width:var(--wide);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.su-carousel[data-show=many] .su-carousel-slide{scroll-snap-stop:normal}
+.su-carousel-pic{position:relative;display:block;width:100%;aspect-ratio:var(--ratio);overflow:hidden;border-radius:var(--su-carousel-radius);background:var(--su-carousel-fill);color:inherit;text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.su-carousel-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--su-ease)}
+.su-carousel-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--su-color-white) 14%,transparent);pointer-events:none;transition:box-shadow .2s}
+:is(a,button).su-carousel-pic{cursor:pointer}:is(a,button).su-carousel-pic:hover img{transform:scale(1.04)}
+.su-carousel-pic:focus-visible{outline:var(--su-carousel-focus-ring-width) solid var(--su-carousel-focus-ring-color);outline-offset:2px}
+/* Words on a picture lie on a dark fade, so they can be read on any picture. */
+.su-carousel-words{position:absolute;inset:auto 0 0;display:grid;padding:var(--su-space-40) var(--su-space-16) var(--su-space-16);background:linear-gradient(to top,var(--su-color-alpha-ink-90),var(--su-color-alpha-ink-75) 45%,transparent)}
+.su-carousel-words strong{font:var(--su-font-component-weight) var(--su-carousel-title-font-size)/var(--su-carousel-title-line-height) var(--su-font-component-family)}
+.su-carousel-words span{color:var(--su-carousel-text-color)}
+/* The arrows wait at the sides. One that has nowhere to go fades away. On a phone people swipe, so they stay out of the way. */
+.su-carousel-go{position:absolute;z-index:1;top:calc(50% - var(--su-carousel-arrow-size)/2);display:grid;place-items:center;width:var(--su-carousel-arrow-size);height:var(--su-carousel-arrow-size);margin:0;padding:0;border:0;border-radius:var(--su-corner-radius-full);background:var(--su-color-alpha-ink-80);color:var(--su-carousel-arrow-color);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,opacity .25s,visibility .25s,transform .3s var(--su-ease)}
+.su-carousel-go::before{content:"";position:absolute;inset:-4px}
+.su-carousel-go[data-go="-1"]{left:var(--su-space-8)}.su-carousel-go[data-go="1"]{right:var(--su-space-8)}
+.su-carousel-go svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}
+.su-carousel-go:is(:hover,[data-state=hover]){background:var(--su-carousel-arrow-fill-hover)}
+.su-carousel-go:is(:focus-visible,[data-state=focused]){outline:var(--su-carousel-focus-ring-width) solid var(--su-carousel-focus-ring-color);outline-offset:2px}
+.su-carousel-go[aria-disabled=true]{opacity:0;visibility:hidden}.su-carousel-go[data-go="-1"][aria-disabled=true]{transform:translateX(8px)}.su-carousel-go[data-go="1"][aria-disabled=true]{transform:translateX(-8px)}
+@media (hover:none){.su-carousel-go:not(:focus-visible){opacity:0;pointer-events:none}}
+.su-carousel-foot{display:flex;align-items:center;justify-content:center;gap:var(--su-space-8);min-height:var(--su-space-8);color:var(--su-note,var(--su-carousel-text-color))}
+.su-carousel-foot .su-dots{min-height:8px}
+/* When it moves by itself, the dot in view fills up while you wait. */
+.su-carousel[data-auto] .su-dots i[data-on]{position:relative;overflow:hidden;background:var(--rail)}
+.su-carousel[data-auto] .su-dots i[data-on]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fill);transform:translateX(calc((var(--wait,1) - 1)*100%))}
+@supports (corner-shape:superellipse(2)){.su-carousel-pic{border-radius:calc(var(--su-carousel-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-carousel-pic img,.su-carousel-go{transition:opacity .2s}}

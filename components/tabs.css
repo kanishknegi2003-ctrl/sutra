@@ -1,0 +1,27 @@
+/* Tabs. Add it after shared.css. Parts of one page that take turns, such as About, Reviews and Photos. To switch between whole screens of an app, use a tab bar.
+   The box holds a list of buttons with role="tab", then a panel for each with role="tabpanel". The panels that wait are hidden.
+   data-size="small" is for tight places. data-wide shares the whole width. More tabs than fit can be scrolled sideways. */
+.su-tabset{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-tabs-gap-panel);width:100%;color:var(--su-note,var(--su-tabs-text-color-panel));font:var(--su-font-component-weight) var(--su-tabs-text-md-font-size)/var(--su-tabs-text-md-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-tabset-list{--x:0px;--w:0px;--from:0px;--to:0px;position:relative;display:flex;gap:var(--su-tabs-gap-tabs);padding-bottom:var(--su-space-6);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:inset 0 -1px var(--su-rail,var(--su-tabs-rail-fill));-webkit-mask:linear-gradient(to right,transparent,#000 var(--from),#000 calc(100% - var(--to)),transparent);mask:linear-gradient(to right,transparent,#000 var(--from),#000 calc(100% - var(--to)),transparent)}
+.su-tabset-list::-webkit-scrollbar{display:none}
+/* The line under the chosen tab travels to the next one. tabs.js sets --x and --w. */
+.su-tabset-list::after{content:"";position:absolute;left:0;bottom:0;width:var(--w);height:3px;border-radius:2px 2px 0 0;background:var(--su-tabs-line-fill-default);transform:translateX(var(--x));transition:transform var(--su-expand),width var(--su-expand),background .2s;pointer-events:none}
+.su-tabset:not([data-ready]) .su-tabset-list::after{transition:none}
+.su-tabset-tab{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:var(--su-tabs-gap-inside);height:var(--su-tabs-height-md);margin:0;padding:0 var(--su-tabs-padding-x-md);border:0;border-radius:var(--su-tabs-radius);background:none;color:var(--su-note,var(--su-tabs-text-color-default));font:inherit;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-tabset-tab::before{content:"";position:absolute;inset:-4px 0 -6px}
+.su-tabset[data-wide] .su-tabset-tab{flex:1 0 auto}
+.su-tabset-tab svg{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+.su-tabset-tab .su-count{transition:background .2s,color .2s}
+.su-tabset-tab:is(:hover,[data-state=hover]):not(:disabled){background:var(--su-tabs-fill-hover);color:var(--su-tabs-text-color-hover)}
+.su-tabset-tab[aria-selected=true]{color:var(--su-ink,var(--su-tabs-text-color-chosen))}
+.su-tabset-tab:is(:focus-visible,[data-state=focused]){outline:var(--su-tabs-focus-ring-width) solid var(--su-tabs-focus-ring-color);outline-offset:-2px}
+.su-tabset-tab:disabled{color:var(--su-tabs-text-color-disabled);cursor:not-allowed}.su-tabset-tab:disabled .su-count{--tone-solid:var(--su-tabs-line-fill-disabled);--tone-ink:var(--su-tabs-text-color-disabled)}
+.su-tabset:has([aria-selected=true]:disabled) .su-tabset-list::after{background:var(--su-tabs-line-fill-disabled)}
+.su-tabset[data-size=small] .su-tabset-list{padding-bottom:var(--su-space-4)}
+.su-tabset[data-size=small] .su-tabset-tab{height:var(--su-tabs-height-sm);padding:0 var(--su-tabs-padding-x-sm);font-size:var(--su-tabs-text-sm-font-size);line-height:var(--su-tabs-text-sm-line-height)}.su-tabset[data-size=small] .su-tabset-tab svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+/* The panels lie in one box, which grows and shrinks with the one in view. */
+.su-tabset-panels{position:relative;min-width:0}.su-tabset-panels[data-moving]{overflow:hidden;overflow:clip}
+.su-tabset-panel{border-radius:var(--su-corner-radius-4)}.su-tabset-panel[hidden]{display:none}
+.su-tabset-panel:focus-visible{outline:var(--su-tabs-focus-ring-width) solid var(--su-tabs-focus-ring-color);outline-offset:3px}
+@supports (corner-shape:superellipse(2)){.su-tabset-tab{border-radius:min(var(--su-tabs-radius)*2,14.5px);corner-shape:superellipse(1.975)}.su-tabset:not([data-size=small]) .su-tabset-tab{border-radius:calc(var(--su-tabs-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-tabset-list::after{transition:none}}

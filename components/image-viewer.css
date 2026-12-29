@@ -1,0 +1,29 @@
+/* Image viewer. Add it after shared.css, overlay.css and thumbnail.css. Opens a picture over the whole screen, with the others one swipe away.
+   It is a <dialog class="su-over" data-kind="viewer"> with one .su-panel: a top row, the pictures and, when there are many, small thumbnails to jump with.
+   A button with data-opens="its id" and data-at="2" opens the third picture. The picture grows out of the button it came from, and goes back there.
+   --i on the .su-viewer-track says which picture is in view, from 0. */
+.su-over[data-kind=viewer]{--panel-dim:var(--su-image-viewer-overlay-fill)}
+.su-panel[data-kind=viewer]{--panel-fill:transparent;--panel-r:0px;--panel-line:0px;--panel-size:var(--su-image-viewer-text-font-size);--panel-lh:var(--su-image-viewer-text-line-height);height:100%;corner-shape:round;color:var(--su-image-viewer-title-color);user-select:none;-webkit-user-select:none}
+.su-over[data-kind=viewer]:not([data-open]) .su-panel{opacity:0}
+.su-viewer-top{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:var(--su-space-4);padding:var(--su-space-12) var(--su-image-viewer-padding);transition:opacity .25s}
+.su-viewer-count{margin-right:auto;font-variant-numeric:tabular-nums}
+.su-viewer-top .su-x{width:var(--su-size-control-md);height:var(--su-size-control-md);--su-half:calc(var(--su-size-control-md)/2)}.su-viewer-top .su-x::before{inset:-4px -2px}.su-viewer-top .su-x[aria-disabled=true]{color:var(--su-image-viewer-icon-color-disabled);cursor:default}.su-viewer-top .su-x[aria-disabled=true]:hover{background:none}
+.su-viewer-stage{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip;touch-action:none;cursor:zoom-in}
+[data-zoomed] .su-viewer-stage{cursor:grab}[data-moving] .su-viewer-stage{cursor:grabbing}
+.su-viewer-track{--i:0;--dx:0px;display:flex;height:100%;transform:translateX(calc(var(--i)*-100% + var(--dx)));transition:transform var(--su-slide)}
+[data-moving] .su-viewer-track,[data-moving] .su-viewer-slide img{transition:none}
+.su-viewer-slide{flex:none;display:flex;flex-direction:column;width:100%;height:100%;margin:0;padding:0 var(--su-image-viewer-padding);gap:var(--su-space-12)}
+.su-viewer-pic{flex:1;min-height:0;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.su-viewer-pic img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;transform:translate(var(--px,0px),var(--py,0px)) scale(var(--zoom,1));transition:transform var(--su-expand)}
+.su-viewer-slide figcaption{flex:none;max-width:560px;margin:0 auto;text-align:center;color:var(--su-image-viewer-text-color);transition:opacity .25s}
+.su-viewer-slide figcaption strong{display:block;font-weight:var(--su-font-component-weight);color:var(--su-image-viewer-title-color)}
+/* Zoomed in, or on its way out: only the picture matters. */
+[data-zoomed] .su-viewer-slide figcaption,[data-pulled] :is(.su-viewer-top,.su-viewer-foot,figcaption){opacity:0}
+.su-viewer-go{position:absolute;z-index:1;top:calc(50% - var(--su-image-viewer-arrow-size)/2);display:grid;place-items:center;width:var(--su-image-viewer-arrow-size);height:var(--su-image-viewer-arrow-size);margin:0;padding:0;border:0;border-radius:var(--su-corner-radius-full);background:var(--su-image-viewer-arrow-fill-default);color:var(--su-image-viewer-title-color);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,opacity .25s,visibility .25s}
+.su-viewer-go[data-go="-1"]{left:var(--su-image-viewer-padding)}.su-viewer-go[data-go="1"]{right:var(--su-image-viewer-padding)}.su-viewer-go svg{width:var(--su-size-icon-24);height:var(--su-size-icon-24)}
+.su-viewer-go:hover{background:var(--su-image-viewer-arrow-fill-hover)}.su-viewer-go:focus-visible{outline:var(--su-image-viewer-focus-ring-width) solid var(--su-image-viewer-focus-ring-color);outline-offset:2px}
+:is(.su-viewer-go[aria-disabled=true],[data-zoomed] .su-viewer-go){opacity:0;visibility:hidden}
+@media (hover:none){.su-viewer-go:not(:focus-visible){opacity:0;pointer-events:none}}
+.su-viewer-foot{position:relative;z-index:1;flex:none;padding:var(--su-space-16) var(--su-image-viewer-padding) max(var(--su-space-16),env(safe-area-inset-bottom));transition:opacity .25s}
+.su-viewer-foot .su-thumbs{flex-wrap:nowrap;justify-content:safe center;margin:calc(var(--su-space-4)*-1);padding:var(--su-space-4);overflow-x:auto;scrollbar-width:none}
+@media (prefers-reduced-motion:reduce){.su-viewer-track,.su-viewer-pic img{transition:none}}

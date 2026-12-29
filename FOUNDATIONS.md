@@ -305,6 +305,7 @@ Names are `text-`, `surface-` or `border-`, then what it is, then how strong: `t
 
 - Chosen or on is always brand yellow with brand ink. Never blue or white.
 - Use `data-tone` for tones: neutral, brand, info, success, warning, error. `shared.css` then gives the words, the full or soft background and its border.
+- **Charts** take their colours always in this order: brand yellow, blue-500, pink-400, violet-400, and `surface-semi-bold` for the rest. Never more than five. Words never wear the colour of a bar, and two or more always have their names under the chart.
 - Colours outside these are only for one thing each: the parts of the context bar (blue-500, violet-400), the wave over a picture the AI is painting (pink-400, violet-400), and the dark see-through layer on pictures.
 
 ## Typography

@@ -19,6 +19,12 @@
   add('.su-count[data-value]', el => { if (!('shown' in el.dataset)) window.SutraCount?.(el); });
   add('.su-pages', el => { if (!el.children.length) window.SutraPages?.(el); });
   add('.su-tasks', el => window.SutraTasks?.(el));
+  add('.su-tabset', el => window.SutraTabs?.(el));
+  add('.su-carousel', el => window.SutraCarousel?.(el));
+  add('.su-chart', el => window.SutraChart?.(el));
+  add('.su-pull', el => window.SutraPull?.(el));
+  add('.su-filter', el => window.SutraFilter?.(el));
+  add('.field[data-upload]', el => window.SutraUpload?.(el));
   add('.su-term-lines', el => { el.scrollTop = el.scrollHeight; });
   add('.su-thumb img', img => { if (!img.complete && !img.closest('[data-hold]')) img.closest('.su-thumb').dataset.state = 'loading'; });
 

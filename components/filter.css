@@ -1,0 +1,18 @@
+/* Filters in a bottom sheet or a side sheet. Add it after shared.css, button.css, chip.css, counter.css and overlay.css. They narrow down a long list: places, clothes, payments.
+   The panel of the sheet is a <form class="su-panel su-filter">: from below on a phone (data-kind="bottom"), from the side on a computer (data-kind="side").
+   Each part is a fieldset with the class su-filter-part, a legend and the choices: chips, checkboxes, radios, switches or a slider. */
+.su-filter .su-panel-body{padding-top:var(--su-space-4)}
+.su-filter-part{min-width:0;margin:0;padding:var(--part-pad) 0;border:0}
+.su-filter-part+.su-filter-part{border-top:1px solid var(--part-line)}
+.su-filter-part>legend{float:left;display:flex;align-items:baseline;justify-content:space-between;gap:var(--su-space-12);width:100%;margin:0;padding:0 0 var(--part-gap);color:var(--part-name)}.su-filter-part>legend+*{clear:both}
+/* How many are chosen, at the end of the name. filter.js writes it. */
+.su-filter-part>legend small{font:var(--su-font-component-weight) var(--part-note-size)/var(--part-note-lh) var(--su-font-component-family);color:var(--part-note);transition:opacity .2s}.su-filter-part>legend small:empty{opacity:0}
+.su-filter .field[data-slide]{--f-label-weight:var(--su-font-component-weight)}
+.su-filter .su-panel-foot>[type=submit]{flex:1 1 auto}.su-filter .su-panel-foot{border-top:1px solid var(--part-line)}
+.su-filter [data-wipe]{transition:opacity .2s,--btn-low .2s,--btn-mid .2s,--btn-top .2s}.su-filter [data-wipe]:disabled{opacity:.4;cursor:not-allowed}
+/* The button that opens it, with how many filters are on. */
+.su-filter-open .su-count{margin-left:var(--su-space-2)}.su-filter-open .su-count[data-value="0"]{min-width:0;width:0;margin:0 0 0 calc(var(--btn-gap)*-1);padding:0}
+.su-filter-open .su-count{transition:background .2s,transform .3s var(--su-ease),opacity .2s,min-width .3s var(--su-ease),margin .3s var(--su-ease),padding .3s var(--su-ease)}
+/* What each sheet gives to the rules above. */
+.su-filter[data-kind=bottom]{--part-pad:var(--su-bottom-sheet-part-padding-y);--part-gap:var(--su-bottom-sheet-part-gap);--part-line:var(--su-bottom-sheet-part-border);--part-name:var(--su-bottom-sheet-part-title-color);--part-note:var(--su-bottom-sheet-part-note-color);--part-note-size:var(--su-bottom-sheet-part-note-font-size);--part-note-lh:var(--su-bottom-sheet-part-note-line-height)}
+.su-filter[data-kind=side]{--part-pad:var(--su-side-sheet-part-padding-y);--part-gap:var(--su-side-sheet-part-gap);--part-line:var(--su-side-sheet-part-border);--part-name:var(--su-side-sheet-part-title-color);--part-note:var(--su-side-sheet-part-note-color);--part-note-size:var(--su-side-sheet-part-note-font-size);--part-note-lh:var(--su-side-sheet-part-note-line-height)}

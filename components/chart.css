@@ -1,0 +1,42 @@
+/* Chart. Add it after shared.css. Numbers as bars, a line or a donut. The numbers are in a table inside, so they can also be read without the drawing: chart.js draws them.
+   data-kind: "bar", "line", "donut", or "spark", a small line without words. With two or more columns, bars stand side by side and lines cross, and a legend appears.
+   data-before and data-after add words around a number, such as ₹ or km. data-goal="800" with data-goal-name="Budget" draws a line to stay under or to reach.
+   Colours always come in the same order: 1 to 4, and grey for the rest. Never more than five. The height of the drawing is --tall. */
+.su-chart{--tall:180px;--chart-1:var(--su-chart-series-1);--chart-2:var(--su-chart-series-2);--chart-3:var(--su-chart-series-3);--chart-4:var(--su-chart-series-4);--chart-5:var(--su-chart-series-rest);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-chart-gap);width:100%;margin:0;color:var(--su-ink,var(--su-chart-text-color-default));font:var(--su-font-component-weight) var(--su-chart-text-font-size)/var(--su-chart-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-chart table{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* On its own card. */
+.su-chart[data-boxed]{padding:var(--su-chart-padding);border-radius:var(--su-chart-radius);background:var(--su-chart-fill);box-shadow:inset 0 0 0 1px var(--su-chart-border);--su-ink:initial;--su-note:initial;--su-rail:initial;--su-ground:var(--su-chart-fill)}
+.su-chart figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--su-space-12);color:var(--su-note,var(--su-chart-text-color-second))}
+.su-chart figcaption strong{grid-column:1;font:var(--su-font-component-weight) var(--su-chart-total-font-size)/var(--su-chart-total-line-height) var(--su-font-component-family);color:var(--su-ink,var(--su-chart-text-color-default));font-variant-numeric:tabular-nums}
+.su-chart figcaption .su-badge{grid-column:2;grid-row:1/3}
+.su-chart-plot{position:relative;height:var(--tall);border-radius:var(--su-corner-radius-4);outline:none;touch-action:pan-y;cursor:default}
+.su-chart-plot:focus-visible{outline:var(--su-chart-focus-ring-width) solid var(--su-chart-focus-ring-color);outline-offset:4px}
+.su-chart-plot svg{display:block;width:100%;height:100%;overflow:visible}
+.su-chart-plot text{fill:var(--su-note,var(--su-chart-text-color-second));font-size:var(--su-chart-axis-font-size);font-variant-numeric:tabular-nums;transition:fill .2s}
+.su-chart-plot text[data-on]{fill:var(--su-ink,var(--su-chart-text-color-default))}
+.su-chart-grid{stroke:var(--su-rail,var(--su-chart-grid));stroke-width:1}
+.su-chart-goal{stroke:var(--su-note,var(--su-chart-text-color-second));stroke-width:1.5;stroke-dasharray:6 4}
+.su-chart-bar,.su-chart-slice{transition:opacity .2s}
+[data-on]>.su-chart-bar:not([data-on]),[data-on]>.su-chart-slice:not([data-on]){opacity:.4}
+.su-chart-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.su-chart-dot{stroke:var(--su-ground,var(--su-chart-fill));stroke-width:2}
+.su-chart-hair{stroke:var(--su-note,var(--su-chart-text-color-second));stroke-width:1;opacity:0;transition:opacity .2s}.su-chart-hair[data-on]{opacity:1}
+/* What a pressed or pointed place says. It floats, so it has the look of a pop-up. */
+.su-chart-tip{position:absolute;z-index:2;left:0;top:0;display:grid;gap:var(--su-space-2);padding:var(--su-space-6) var(--su-space-8);border-radius:var(--su-chart-tip-radius);background:var(--su-chart-tip-fill);box-shadow:inset 0 0 0 1px var(--su-chart-border),var(--su-shadow);color:var(--su-chart-text-color-second);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--su-ease)}
+.su-chart-tip[data-on]{opacity:1}
+.su-chart-tip span{display:flex;align-items:center;gap:var(--su-space-6)}.su-chart-tip b{font-weight:var(--su-font-component-weight);color:var(--su-chart-text-color-default);font-variant-numeric:tabular-nums}
+.su-chart-tip i{width:12px;height:2px;border-radius:1px;background:var(--c)}
+/* The names of the colours. */
+.su-chart-names{display:flex;flex-wrap:wrap;gap:var(--su-space-6) var(--su-space-16);margin:0;padding:0;list-style:none;color:var(--su-note,var(--su-chart-text-color-second))}
+.su-chart-names li{display:flex;align-items:center;gap:var(--su-space-6)}.su-chart-names i{flex:none;width:10px;height:10px;border-radius:var(--su-corner-radius-4);background:var(--c)}
+.su-chart-names b{margin-left:auto;font-weight:var(--su-font-component-weight);color:var(--su-ink,var(--su-chart-text-color-default));font-variant-numeric:tabular-nums}
+/* Donut: the names stand beside it with their numbers, or under it in a narrow place. */
+.su-chart[data-kind=donut]{container-type:inline-size}
+.su-chart-round{display:grid;grid-template-columns:var(--tall) minmax(0,1fr);align-items:center;gap:var(--su-space-24)}
+.su-chart[data-kind=donut] .su-chart-plot{width:var(--tall)}.su-chart[data-kind=donut] .su-chart-names{display:grid;gap:var(--su-space-8)}
+.su-chart-middle{position:absolute;inset:22%;display:grid;align-content:center;justify-items:center;text-align:center;pointer-events:none;color:var(--su-note,var(--su-chart-text-color-second))}
+.su-chart-middle b{font:var(--su-font-component-weight) var(--su-chart-middle-font-size)/var(--su-chart-middle-line-height) var(--su-font-component-family);color:var(--su-ink,var(--su-chart-text-color-default));font-variant-numeric:tabular-nums}
+@container (max-width:320px){.su-chart-round{grid-template-columns:minmax(0,1fr)}.su-chart-round .su-chart-plot{justify-self:center}}
+.su-chart[data-kind=spark]{--tall:40px}
+@supports (corner-shape:superellipse(2)){.su-chart[data-boxed]{border-radius:calc(var(--su-chart-radius)*2);corner-shape:superellipse(2.13)}.su-chart-tip{border-radius:calc(var(--su-chart-tip-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-chart-tip{transition:opacity .2s}}

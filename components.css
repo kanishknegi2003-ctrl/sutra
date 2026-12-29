@@ -8,7 +8,7 @@
 .kind .card{position:relative}.kind .body{position:static}
 .kind .card .body h3{margin:0;font:500 23px/1.3 var(--display);letter-spacing:.01em;transition:color .2s}.kind .card:hover .body h3,.kind .card:focus-within .body h3{color:var(--accent-text)}
 .kind .card h3 a{color:inherit}
-/* What is out of view isn't drawn, so eighty moving pictures cost nothing. */
+/* What is out of view isn't drawn, so ninety moving pictures cost nothing. */
 .kind .demo{content-visibility:auto;border-radius:var(--r-demo);corner-shape:squircle}
 /* The big ones are shown smaller, so every picture has air around it: at least 20px above and below and 12px at the sides. */
 .kind .demo{container-type:inline-size}
@@ -22,6 +22,7 @@
 .kind [data-card=prompt-input]{--fit:.92}.kind [data-card=prompt-input] .mini{width:380px;margin-inline:-110px}
 .kind [data-card=side-nav]{--fit:.78}
 .kind [data-card=bottom-sheet]{--fit:.65}.kind [data-card=side-sheet]{--fit:.8}.kind [data-card=side-sheet] .su-panel{height:290px}
+.kind :is([data-card=tabs],[data-card=chart]){--fit:.88}.kind :is([data-card=carousel],[data-card=file-upload],[data-card=pull-refresh],[data-card=date-picker]){--fit:.84}.kind [data-card=swipe]{--fit:.8}.kind :is([data-card=carousel],[data-card=file-upload],[data-card=pull-refresh],[data-card=date-picker],[data-card=swipe]) .demo>*{margin-inline:-20px}
 .kind[hidden],.kind .card[hidden],#none[hidden]{display:none}
 #none{margin-top:32px}#none .btn::before{content:"";position:absolute;inset:-4px}
 @media (max-width:860px){.kind{margin-top:40px}}

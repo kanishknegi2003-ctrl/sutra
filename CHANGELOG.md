@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+
+Seven new components, for apps of every kind: travel, music, money, shopping and chat. There are 88 now.
+
+- **New:** Tabs, Carousel, Image viewer, File upload, Chart, Swipe actions and Pull to refresh.
+- **Date picker:** a range can have two halves, such as Check in and Check out, each with its own day. It counts the nights, or the days with `data-unit="day"`. New: `data-taken` for days that can't be chosen, `data-least` and `data-most` for how long, and `data-quick` for ready ranges such as Weekend. A range in one box still works. For a range, `date:change` also says the `count`.
+- **Bottom sheet and Side sheet:** filters that work. They count what is on, also on the button that opens them, show how many results are left, can be cleared, and come back when you close the sheet without pressing Show.
+- New component tokens for all of these, such as `date-picker.half.fill.hover` and `bottom-sheet.part.border`.
+- Six new icons: `archive`, `arrow_down`, `image`, `pause`, `pin` and `upload`.
+
 ## 1.2.0
 
 Things move more, and Tasks got a new look.

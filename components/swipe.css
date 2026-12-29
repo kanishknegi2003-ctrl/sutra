@@ -1,0 +1,20 @@
+/* Swipe actions. Add it after shared.css and list-item.css. Swipe a row to the side and what you can do with it appears: archive, pin, delete.
+   The .su-swipe holds the .su-swipe-row, which moves, and after it, so Tab gets there next, a .su-swipe-acts for the left, the right or both, each with one to three buttons and a data-tone on each.
+   data-full on the .su-swipe-acts: swipe all the way to do the outer one at once. */
+.su-swipe{--x:0px;--acts:0px;position:relative;overflow:hidden;overflow:clip;border-radius:var(--swipe-r,var(--su-swipe-radius));list-style:none;touch-action:pan-y;-webkit-font-smoothing:antialiased}
+.su-swipe-row{position:relative;transform:translateX(var(--x));transition:transform var(--su-expand)}
+/* The buttons fill the space the row leaves, so they grow with the swipe. */
+.su-swipe-acts{position:absolute;inset-block:0;display:flex;gap:var(--su-swipe-gap);overflow:hidden;transition:width var(--su-expand)}
+.su-swipe-acts[data-side=right]{right:0;width:max(0px,calc(var(--x)*-1 - var(--su-swipe-gap)))}.su-swipe-acts[data-side=left]{left:0;width:max(0px,calc(var(--x) - var(--su-swipe-gap)))}
+.su-swipe[data-held]{user-select:none;-webkit-user-select:none}.su-swipe[data-held] :is(.su-swipe-row,.su-swipe-acts){transition:none}.su-swipe[data-held] .su-swipe-row *{pointer-events:none}
+.su-swipe-acts button{--tone-solid:var(--su-swipe-fill-neutral);--tone-ink:var(--su-swipe-color-neutral);position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;justify-items:center;gap:var(--su-space-2);margin:0;padding:0;border:0;border-radius:var(--su-swipe-button-radius);overflow:hidden;background:var(--tone-solid);color:var(--tone-ink);font:var(--su-font-component-weight) var(--su-swipe-text-font-size)/var(--su-swipe-text-line-height) var(--su-font-component-family);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:flex-grow var(--su-expand),filter .2s,opacity .2s}
+.su-swipe-acts button[data-tone=brand]{--tone-solid:var(--su-swipe-fill-brand);--tone-ink:var(--su-swipe-color-brand)}.su-swipe-acts button[data-tone=info]{--tone-solid:var(--su-swipe-fill-info);--tone-ink:var(--su-swipe-color-info)}.su-swipe-acts button[data-tone=success]{--tone-solid:var(--su-swipe-fill-success);--tone-ink:var(--su-swipe-color-success)}.su-swipe-acts button[data-tone=error]{--tone-solid:var(--su-swipe-fill-error);--tone-ink:var(--su-swipe-color-error)}
+.su-swipe-acts svg{width:var(--su-swipe-icon-size);height:var(--su-swipe-icon-size)}
+.su-swipe-acts button:hover{filter:brightness(1.12)}
+.su-swipe-acts button:focus-visible{outline:var(--su-swipe-focus-ring-width) solid var(--su-swipe-focus-ring-color);outline-offset:-3px}
+/* Far enough to do the outer one: it takes all the room. */
+.su-swipe[data-far] .su-swipe-acts[data-full][data-side=right] button:not(:last-child),.su-swipe[data-far] .su-swipe-acts[data-full][data-side=left] button:not(:first-child){flex-grow:.0001;opacity:0}
+.su-swipe[data-far] .su-swipe-acts button svg{animation:su-swipe-pop .3s var(--su-ease)}
+@keyframes su-swipe-pop{50%{transform:scale(1.25)}}
+@supports (corner-shape:superellipse(2)){.su-swipe{border-radius:calc(var(--swipe-r,var(--su-swipe-radius))*2);corner-shape:superellipse(2.13)}.su-swipe-acts button{border-radius:calc(var(--su-swipe-button-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-swipe-row,.su-swipe-acts{transition:none}.su-swipe[data-far] .su-swipe-acts button svg{animation:none}}

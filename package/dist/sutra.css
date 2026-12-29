@@ -1,4 +1,4 @@
-/* Sutra 1.2.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
+/* Sutra 1.3.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
 @font-face{font-family:'Istok Web';font-weight:400;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Istok Web';font-weight:400;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-400-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:'Istok Web';font-weight:700;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -513,6 +513,38 @@
   --su-action-bar-text-font-size: var(--su-font-component-c16-size);
   --su-action-bar-text-line-height: var(--su-font-component-c16-line-height);
 
+  /* Swipe actions */
+  --su-swipe-radius: var(--su-corner-radius-16);
+  --su-swipe-button-radius: var(--su-corner-radius-16);
+  --su-swipe-gap: var(--su-space-2);
+  --su-swipe-text-font-size: var(--su-font-component-c12-size);
+  --su-swipe-text-line-height: var(--su-font-component-c12-line-height);
+  --su-swipe-icon-size: var(--su-size-icon-20);
+  --su-swipe-fill-brand: var(--su-color-surface-brand-primary);
+  --su-swipe-fill-info: var(--su-color-surface-info-primary);
+  --su-swipe-fill-success: var(--su-color-surface-success-primary);
+  --su-swipe-fill-error: var(--su-color-surface-error-primary);
+  --su-swipe-fill-neutral: var(--su-color-surface-medium);
+  --su-swipe-color-brand: var(--su-color-text-on-brand-primary);
+  --su-swipe-color-info: var(--su-color-text-on-surface);
+  --su-swipe-color-success: var(--su-color-text-on-surface-dark);
+  --su-swipe-color-error: var(--su-color-text-on-surface);
+  --su-swipe-color-neutral: var(--su-color-text-on-surface-dark);
+  --su-swipe-focus-ring-color: var(--su-color-border-extra-dark);
+  --su-swipe-focus-ring-width: var(--su-border-size-2);
+
+  /* Pull to refresh */
+  --su-pull-refresh-height: var(--su-size-touch);
+  --su-pull-refresh-gap: var(--su-space-8);
+  --su-pull-refresh-text-font-size: var(--su-font-component-c14-size);
+  --su-pull-refresh-text-line-height: var(--su-font-component-c14-line-height);
+  --su-pull-refresh-text-color-default: var(--su-color-text-default);
+  --su-pull-refresh-text-color-second: var(--su-color-text-body-2);
+  --su-pull-refresh-ring-size: var(--su-size-24);
+  --su-pull-refresh-ring-fill: var(--su-color-surface-brand-primary);
+  --su-pull-refresh-ring-rail: var(--su-color-surface-extra-bold);
+  --su-pull-refresh-ring-done: var(--su-color-surface-success-light);
+
   /* Text field */
   --su-text-field-height: var(--su-size-control-md);
   --su-text-field-padding-y: var(--su-space-8);
@@ -623,6 +655,44 @@
   --su-search-field-focus-ring-color: var(--su-color-border-focus-primary);
   --su-search-field-focus-ring-width: var(--su-border-size-1);
 
+  /* File upload */
+  --su-file-upload-padding-box: var(--su-space-24);
+  --su-file-upload-padding-row: var(--su-space-8);
+  --su-file-upload-radius-box: var(--su-corner-radius-24);
+  --su-file-upload-radius-row: var(--su-corner-radius-12);
+  --su-file-upload-gap: var(--su-space-6);
+  --su-file-upload-text-font-size: var(--su-font-component-c16-size);
+  --su-file-upload-text-line-height: var(--su-font-component-c16-line-height);
+  --su-file-upload-note-font-size: var(--su-font-component-c14-size);
+  --su-file-upload-note-line-height: var(--su-font-component-c14-line-height);
+  --su-file-upload-text-color-default: var(--su-color-text-default);
+  --su-file-upload-text-color-disabled: var(--su-color-text-disabled-primary);
+  --su-file-upload-note-color: var(--su-color-text-body-2);
+  --su-file-upload-fill-default: var(--su-color-surface-default);
+  --su-file-upload-fill-hover: var(--su-color-surface-extra-bold);
+  --su-file-upload-fill-over: var(--su-color-surface-brand-primary-extrabold);
+  --su-file-upload-fill-disabled: var(--su-color-surface-disabled-primary);
+  --su-file-upload-border-default: var(--su-color-border-bold);
+  --su-file-upload-border-hover: var(--su-color-border-medium);
+  --su-file-upload-border-over: var(--su-color-border-brand-primary);
+  --su-file-upload-border-error: var(--su-color-border-error-primary);
+  --su-file-upload-border-disabled: var(--su-color-border-disabled-primary);
+  --su-file-upload-border-width-default: var(--su-border-size-1);
+  --su-file-upload-border-width-over: var(--su-border-size-2);
+  --su-file-upload-icon-color-default: var(--su-color-text-body-2);
+  --su-file-upload-icon-color-over: var(--su-color-text-brand-primary);
+  --su-file-upload-label-color-default: var(--su-color-text-sub-heading);
+  --su-file-upload-label-color-disabled: var(--su-color-text-disabled-light);
+  --su-file-upload-help-color-default: var(--su-color-text-body-2);
+  --su-file-upload-help-color-error: var(--su-color-text-error-primary);
+  --su-file-upload-help-color-disabled: var(--su-color-text-disabled-light);
+  --su-file-upload-file-border-default: var(--su-color-border-default);
+  --su-file-upload-file-border-failed: var(--su-color-border-error-bold);
+  --su-file-upload-picture-fill: var(--su-color-surface-extra-bold);
+  --su-file-upload-bar-fill-busy: var(--su-color-surface-brand-primary);
+  --su-file-upload-mark-color-done: var(--su-color-text-success-primary);
+  --su-file-upload-focus-ring-color: var(--su-color-border-focus-primary);
+
   /* Select */
   --su-select-height: var(--su-size-control-md);
   --su-select-gap: var(--su-space-6);
@@ -713,6 +783,19 @@
   --su-date-picker-focus-ring-width: var(--su-border-size-1);
   --su-date-picker-day-focus-ring-color: var(--su-color-border-info-light);
   --su-date-picker-day-focus-ring-width: var(--su-border-size-2);
+  --su-date-picker-range-radius: var(--su-corner-radius-12);
+  --su-date-picker-range-padding: var(--su-space-4);
+  --su-date-picker-half-height: var(--su-size-touch);
+  --su-date-picker-half-radius: var(--su-corner-radius-8);
+  --su-date-picker-half-padding-x: var(--su-space-8);
+  --su-date-picker-half-gap: var(--su-space-4);
+  --su-date-picker-half-fill-hover: var(--su-color-surface-extra-bold);
+  --su-date-picker-half-fill-current: var(--su-color-surface-extra-bold);
+  --su-date-picker-half-small-font-size: var(--su-font-component-c12-size);
+  --su-date-picker-half-small-line-height: var(--su-font-component-c12-line-height);
+  --su-date-picker-half-small-color: var(--su-color-text-body-2);
+  --su-date-picker-arrow-size: var(--su-size-icon-16);
+  --su-date-picker-arrow-color: var(--su-color-text-muted);
 
   /* Time slot */
   --su-time-slot-height: var(--su-size-control-md);
@@ -1227,6 +1310,37 @@
   --su-thumbnail-icon-color-disabled: var(--su-color-text-disabled-light);
   --su-thumbnail-focus-ring-color: var(--su-color-border-focus-primary);
 
+  /* Carousel */
+  --su-carousel-radius: var(--su-corner-radius-24);
+  --su-carousel-gap-slides: var(--su-space-8);
+  --su-carousel-gap-foot: var(--su-space-12);
+  --su-carousel-fill: var(--su-color-surface-default);
+  --su-carousel-title-font-size: var(--su-font-component-c20-size);
+  --su-carousel-title-line-height: var(--su-font-component-c20-line-height);
+  --su-carousel-text-font-size: var(--su-font-component-c14-size);
+  --su-carousel-text-line-height: var(--su-font-component-c14-line-height);
+  --su-carousel-title-color: var(--su-color-text-on-surface);
+  --su-carousel-text-color: var(--su-color-text-body-1);
+  --su-carousel-arrow-size: var(--su-size-control-md);
+  --su-carousel-arrow-color: var(--su-color-text-on-surface);
+  --su-carousel-arrow-fill-hover: var(--su-color-surface-extra-bold);
+  --su-carousel-focus-ring-color: var(--su-color-border-focus-primary);
+  --su-carousel-focus-ring-width: var(--su-border-size-2);
+
+  /* Image viewer */
+  --su-image-viewer-padding: var(--su-space-16);
+  --su-image-viewer-overlay-fill: var(--su-color-surface-extra-dark);
+  --su-image-viewer-text-font-size: var(--su-font-component-c14-size);
+  --su-image-viewer-text-line-height: var(--su-font-component-c14-line-height);
+  --su-image-viewer-title-color: var(--su-color-text-default);
+  --su-image-viewer-text-color: var(--su-color-text-body-2);
+  --su-image-viewer-icon-color-disabled: var(--su-color-text-disabled-primary);
+  --su-image-viewer-arrow-size: var(--su-size-touch);
+  --su-image-viewer-arrow-fill-default: var(--su-color-surface-default);
+  --su-image-viewer-arrow-fill-hover: var(--su-color-surface-extra-bold);
+  --su-image-viewer-focus-ring-color: var(--su-color-border-focus-primary);
+  --su-image-viewer-focus-ring-width: var(--su-border-size-2);
+
   /* Card */
   --su-card-padding: var(--su-space-16);
   --su-card-radius: var(--su-corner-radius-24);
@@ -1328,6 +1442,32 @@
   --su-rating-total-line-height: var(--su-font-component-c28-line-height);
   --su-rating-bar-fill-default: var(--su-color-surface-extra-bold);
   --su-rating-bar-fill-filled: var(--su-color-surface-brand-primary);
+
+  /* Chart */
+  --su-chart-gap: var(--su-space-12);
+  --su-chart-padding: var(--su-space-16);
+  --su-chart-radius: var(--su-corner-radius-24);
+  --su-chart-fill: var(--su-color-surface-default);
+  --su-chart-border: var(--su-color-border-default);
+  --su-chart-text-font-size: var(--su-font-component-c14-size);
+  --su-chart-text-line-height: var(--su-font-component-c14-line-height);
+  --su-chart-axis-font-size: var(--su-font-component-c12-size);
+  --su-chart-total-font-size: var(--su-font-component-c28-size);
+  --su-chart-total-line-height: var(--su-font-component-c28-line-height);
+  --su-chart-middle-font-size: var(--su-font-component-c20-size);
+  --su-chart-middle-line-height: var(--su-font-component-c20-line-height);
+  --su-chart-text-color-default: var(--su-color-text-default);
+  --su-chart-text-color-second: var(--su-color-text-body-2);
+  --su-chart-grid: var(--su-color-surface-extra-bold);
+  --su-chart-series-1: var(--su-color-surface-brand-primary);
+  --su-chart-series-2: var(--su-color-blue-500);
+  --su-chart-series-3: var(--su-color-pink-400);
+  --su-chart-series-4: var(--su-color-violet-400);
+  --su-chart-series-rest: var(--su-color-surface-semi-bold);
+  --su-chart-tip-radius: var(--su-corner-radius-12);
+  --su-chart-tip-fill: var(--su-color-surface-default);
+  --su-chart-focus-ring-color: var(--su-color-border-focus-primary);
+  --su-chart-focus-ring-width: var(--su-border-size-2);
 
   /* Empty state */
   --su-empty-state-padding-y-sm: var(--su-space-20);
@@ -1644,6 +1784,31 @@
   --su-chat-note-font-size: var(--su-font-component-c14-size);
   --su-chat-note-line-height: var(--su-font-component-c14-line-height);
 
+  /* Tabs */
+  --su-tabs-height-sm: var(--su-size-control-sm);
+  --su-tabs-height-md: var(--su-size-control-md);
+  --su-tabs-padding-x-sm: var(--su-space-8);
+  --su-tabs-padding-x-md: var(--su-space-12);
+  --su-tabs-gap-inside: var(--su-space-6);
+  --su-tabs-gap-tabs: var(--su-space-4);
+  --su-tabs-gap-panel: var(--su-space-12);
+  --su-tabs-radius: var(--su-corner-radius-8);
+  --su-tabs-text-sm-font-size: var(--su-font-component-c14-size);
+  --su-tabs-text-sm-line-height: var(--su-font-component-c14-line-height);
+  --su-tabs-text-md-font-size: var(--su-font-component-c16-size);
+  --su-tabs-text-md-line-height: var(--su-font-component-c16-line-height);
+  --su-tabs-text-color-default: var(--su-color-text-body-2);
+  --su-tabs-text-color-hover: var(--su-color-text-default);
+  --su-tabs-text-color-chosen: var(--su-color-text-default);
+  --su-tabs-text-color-panel: var(--su-color-text-body-1);
+  --su-tabs-text-color-disabled: var(--su-color-text-disabled-primary);
+  --su-tabs-fill-hover: var(--su-color-surface-extra-bold);
+  --su-tabs-line-fill-default: var(--su-color-surface-brand-primary);
+  --su-tabs-line-fill-disabled: var(--su-color-surface-disabled-light);
+  --su-tabs-rail-fill: var(--su-color-surface-extra-bold);
+  --su-tabs-focus-ring-color: var(--su-color-border-focus-primary);
+  --su-tabs-focus-ring-width: var(--su-border-size-2);
+
   /* Tab bar */
   --su-tab-bar-padding: var(--su-space-4);
   --su-tab-bar-radius: var(--su-corner-radius-12);
@@ -1789,6 +1954,13 @@
   --su-bottom-sheet-title-color: var(--su-color-text-heading);
   --su-bottom-sheet-text-color: var(--su-color-text-body-1);
   --su-bottom-sheet-overlay-fill: var(--su-color-alpha-page-72);
+  --su-bottom-sheet-part-padding-y: var(--su-space-16);
+  --su-bottom-sheet-part-gap: var(--su-space-8);
+  --su-bottom-sheet-part-border: var(--su-color-border-dark);
+  --su-bottom-sheet-part-title-color: var(--su-color-text-sub-heading);
+  --su-bottom-sheet-part-note-font-size: var(--su-font-component-c14-size);
+  --su-bottom-sheet-part-note-line-height: var(--su-font-component-c14-line-height);
+  --su-bottom-sheet-part-note-color: var(--su-color-text-body-2);
 
   /* Side sheet */
   --su-side-sheet-padding: var(--su-space-20);
@@ -1804,6 +1976,13 @@
   --su-side-sheet-title-color: var(--su-color-text-heading);
   --su-side-sheet-text-color: var(--su-color-text-body-1);
   --su-side-sheet-overlay-fill: var(--su-color-alpha-page-72);
+  --su-side-sheet-part-padding-y: var(--su-space-16);
+  --su-side-sheet-part-gap: var(--su-space-8);
+  --su-side-sheet-part-border: var(--su-color-border-dark);
+  --su-side-sheet-part-title-color: var(--su-color-text-sub-heading);
+  --su-side-sheet-part-note-font-size: var(--su-font-component-c14-size);
+  --su-side-sheet-part-note-line-height: var(--su-font-component-c14-line-height);
+  --su-side-sheet-part-note-color: var(--su-color-text-body-2);
 
   /* Action sheet */
   --su-action-sheet-margin: var(--su-space-8);
@@ -2631,18 +2810,36 @@ textarea.field-input{border-radius:0;height:var(--field-h,79px);padding:var(--f-
 
 /* ===== date-picker.css ===== */
 /* Date picker. Add it after field.css: the box, label, help, error and disabled look are the same as the other fields.
-   data-range on the field lets people choose a first and a last day. */
+   data-range on the field lets people choose a first and a last day. Put two .su-date-half buttons in the box to give each its own place, such as Check in and Check out.
+   For ready ranges (data-quick) add chip.css too. */
 .field[data-date] .field-icon{margin:calc((var(--su-size-control-md) - var(--su-size-icon-20))/2) var(--su-space-8) 0 0}
 .field[data-date][data-open]:not(:has([aria-invalid=true])){--field-edge:var(--su-date-picker-border-default);--field-ring:var(--su-date-picker-focus-ring-color)}
+
+/* A range in two halves, such as Check in and Check out. The half whose day you choose next is lit. */
+.field[data-date]:has(.su-date-half){--f-r:var(--su-date-picker-range-radius)}
+.field[data-date] .field-box:has(.su-date-half){height:auto;align-items:stretch;gap:var(--su-date-picker-half-gap);padding:var(--su-date-picker-range-padding);cursor:default}
+.field-box:has(.su-date-half)>svg{flex:none;align-self:center;width:var(--su-date-picker-arrow-size);height:var(--su-date-picker-arrow-size);color:var(--su-date-picker-arrow-color)}
+.su-date-half{flex:1 1 0;min-width:0;display:grid;align-content:center;height:var(--su-date-picker-half-height);margin:0;padding:0 var(--su-date-picker-half-padding-x);border:0;border-radius:var(--su-date-picker-half-radius);background:none;color:var(--su-date-picker-text-color-placeholder);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-date-half small{font:var(--su-font-component-weight) var(--su-date-picker-half-small-font-size)/var(--su-date-picker-half-small-line-height) var(--su-font-component-family);color:var(--su-date-picker-half-small-color)}
+.su-date-half span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-date-half[data-filled]{color:var(--su-date-picker-text-color-default)}
+.su-date-half:hover,.field[data-state=hover] .su-date-half:first-child{background:var(--su-date-picker-half-fill-hover)}
+[data-open] .su-date-half[data-now]{background:var(--su-date-picker-half-fill-current)}
+.su-date-half:focus-visible{outline:var(--su-border-size-2) solid var(--su-date-picker-focus-ring-color);outline-offset:-2px}
+.field[data-date]:has(.su-date-half:disabled){--field-fill:var(--f-fill-off);--field-edge:var(--f-edge-off);--field-label:var(--f-label-off);--field-help:var(--f-help-off)}
+.field:has(.su-date-half:disabled) :is(.su-date-half,.su-date-half small,.field-box>svg){background:none;color:var(--su-date-picker-text-color-disabled);cursor:not-allowed}
+/* Ready ranges on top of the calendar. */
+.su-date-quick{display:flex;gap:var(--su-space-4);margin-bottom:var(--su-space-4);padding:var(--su-space-4);overflow-x:auto;scrollbar-width:none}.su-date-quick[hidden]{display:none}.su-date-quick::-webkit-scrollbar{display:none}
+.su-date-quick .su-chip{flex:none}.su-date-quick .su-chip[aria-pressed=true]{--chip-edge:var(--su-chip-border-chosen);background:var(--su-chip-fill-chosen);color:var(--su-chip-color-chosen)}
 
 /* The calendar: seven 37px days and 6px of padding, the same width as the field. */
 .date-pop{position:absolute;z-index:10;left:-.5px;right:-.5px;top:calc(100% + var(--su-date-picker-calendar-gap));padding:var(--su-date-picker-calendar-padding);border:var(--su-date-picker-border-width-default) solid var(--su-date-picker-calendar-border);border-radius:var(--su-date-picker-calendar-radius);background:var(--su-date-picker-calendar-fill);color:var(--su-date-picker-day-color-default);cursor:default;box-shadow:var(--su-shadow);
   opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,visibility .2s,transform .3s var(--su-ease)}
 [data-up] .date-pop{top:auto;bottom:calc(100% + var(--su-date-picker-calendar-gap));transform:translateY(8px)}
 [data-open] .date-pop{opacity:1;visibility:visible;transform:none;transition:opacity .2s,visibility 0s,transform .3s var(--su-ease)}
-.date-pop button{position:relative;display:flex;align-items:center;justify-content:center;height:var(--su-date-picker-day-size);margin:0;padding:0;border:0;--su-in:var(--su-date-picker-day-radius);--su-half:calc(var(--su-date-picker-day-size)/2);background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
-.date-pop button:hover{background:var(--su-date-picker-day-fill-hover);color:var(--su-date-picker-day-color-hover)}
-.date-pop button:focus-visible{outline:var(--su-date-picker-day-focus-ring-width) solid var(--su-date-picker-day-focus-ring-color);outline-offset:-2px;z-index:1}
+.date-pop button:where(:not(.su-chip)){position:relative;display:flex;align-items:center;justify-content:center;height:var(--su-date-picker-day-size);margin:0;padding:0;border:0;--su-in:var(--su-date-picker-day-radius);--su-half:calc(var(--su-date-picker-day-size)/2);background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.date-pop button:where(:not(.su-chip)):hover{background:var(--su-date-picker-day-fill-hover);color:var(--su-date-picker-day-color-hover)}
+.date-pop button:where(:not(.su-chip)):focus-visible{outline:var(--su-date-picker-day-focus-ring-width) solid var(--su-date-picker-day-focus-ring-color);outline-offset:-2px;z-index:1}
 .date-pop button[aria-disabled=true]{background:none;color:var(--su-date-picker-day-color-blocked);cursor:not-allowed}
 .date-pop svg{flex:none;width:var(--su-date-picker-icon-size);height:var(--su-date-picker-icon-size);fill:currentColor}
 /* These sit in the corners of the calendar, so they follow its corner. The days are further away and have their own. */
@@ -2667,10 +2864,11 @@ textarea.field-input{border-radius:0;height:var(--field-h,79px);padding:var(--f-
 .date-row>.in:is(.to,:last-child,.tail){border-top-right-radius:var(--su-date-picker-day-radius);border-bottom-right-radius:var(--su-date-picker-day-radius)}
 .date-row>.in button{color:var(--su-date-picker-day-color-range)}
 .date-row>.on button,.date-row>.on.in button:not([aria-disabled=true]):hover{background:var(--su-date-picker-day-fill-chosen);color:var(--su-date-picker-day-color-chosen)}
+.date-row button[data-taken]{text-decoration:line-through}
 /* A small dot marks today. */
 .date-row>.now button::after{content:"";position:absolute;left:calc(50% - 2px);bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--su-date-picker-today-fill);transition:background .2s}
 .date-row>.on.now button::after{background:var(--su-color-text-on-brand-primary)}
-.date-end{justify-content:space-between}
+.date-end{justify-content:space-between;align-items:center}.su-date-count{color:var(--su-date-picker-weekday-color);font-size:var(--su-date-picker-weekday-font-size)}
 .date-end button{padding:0 var(--su-space-8)}
 @supports (corner-shape:superellipse(2)){
   .date-pop{border-radius:calc(var(--su-date-picker-calendar-radius)*2);corner-shape:superellipse(2.13)}
@@ -4458,3 +4656,254 @@ html[data-held]{overflow:hidden;padding-right:var(--su-bar,0)}
 .su-context:has(li:nth-child(1):hover) .su-context-bar i:not(:nth-child(1)),.su-context:has(li:nth-child(2):hover) .su-context-bar i:not(:nth-child(2)),.su-context:has(li:nth-child(3):hover) .su-context-bar i:not(:nth-child(3)),.su-context:has(li:nth-child(4):hover) .su-context-bar i:not(:nth-child(4)){opacity:.3}
 /* What ai.css and list-item.css take from this component. */
 .su-context{--ai-pad:var(--su-context-padding);--ai-r:var(--su-context-radius);--ai-fill:var(--su-context-fill);--ai-edge:var(--su-context-border);--ai-line:var(--su-context-border-width);--ai-ink:var(--su-context-text-color)}
+
+/* ===== tabs.css ===== */
+/* Tabs. Add it after shared.css. Parts of one page that take turns, such as About, Reviews and Photos. To switch between whole screens of an app, use a tab bar.
+   The box holds a list of buttons with role="tab", then a panel for each with role="tabpanel". The panels that wait are hidden.
+   data-size="small" is for tight places. data-wide shares the whole width. More tabs than fit can be scrolled sideways. */
+.su-tabset{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-tabs-gap-panel);width:100%;color:var(--su-note,var(--su-tabs-text-color-panel));font:var(--su-font-component-weight) var(--su-tabs-text-md-font-size)/var(--su-tabs-text-md-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-tabset-list{--x:0px;--w:0px;--from:0px;--to:0px;position:relative;display:flex;gap:var(--su-tabs-gap-tabs);padding-bottom:var(--su-space-6);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:inset 0 -1px var(--su-rail,var(--su-tabs-rail-fill));-webkit-mask:linear-gradient(to right,transparent,#000 var(--from),#000 calc(100% - var(--to)),transparent);mask:linear-gradient(to right,transparent,#000 var(--from),#000 calc(100% - var(--to)),transparent)}
+.su-tabset-list::-webkit-scrollbar{display:none}
+/* The line under the chosen tab travels to the next one. tabs.js sets --x and --w. */
+.su-tabset-list::after{content:"";position:absolute;left:0;bottom:0;width:var(--w);height:3px;border-radius:2px 2px 0 0;background:var(--su-tabs-line-fill-default);transform:translateX(var(--x));transition:transform var(--su-expand),width var(--su-expand),background .2s;pointer-events:none}
+.su-tabset:not([data-ready]) .su-tabset-list::after{transition:none}
+.su-tabset-tab{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:var(--su-tabs-gap-inside);height:var(--su-tabs-height-md);margin:0;padding:0 var(--su-tabs-padding-x-md);border:0;border-radius:var(--su-tabs-radius);background:none;color:var(--su-note,var(--su-tabs-text-color-default));font:inherit;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-tabset-tab::before{content:"";position:absolute;inset:-4px 0 -6px}
+.su-tabset[data-wide] .su-tabset-tab{flex:1 0 auto}
+.su-tabset-tab svg{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);fill:currentColor}
+.su-tabset-tab .su-count{transition:background .2s,color .2s}
+.su-tabset-tab:is(:hover,[data-state=hover]):not(:disabled){background:var(--su-tabs-fill-hover);color:var(--su-tabs-text-color-hover)}
+.su-tabset-tab[aria-selected=true]{color:var(--su-ink,var(--su-tabs-text-color-chosen))}
+.su-tabset-tab:is(:focus-visible,[data-state=focused]){outline:var(--su-tabs-focus-ring-width) solid var(--su-tabs-focus-ring-color);outline-offset:-2px}
+.su-tabset-tab:disabled{color:var(--su-tabs-text-color-disabled);cursor:not-allowed}.su-tabset-tab:disabled .su-count{--tone-solid:var(--su-tabs-line-fill-disabled);--tone-ink:var(--su-tabs-text-color-disabled)}
+.su-tabset:has([aria-selected=true]:disabled) .su-tabset-list::after{background:var(--su-tabs-line-fill-disabled)}
+.su-tabset[data-size=small] .su-tabset-list{padding-bottom:var(--su-space-4)}
+.su-tabset[data-size=small] .su-tabset-tab{height:var(--su-tabs-height-sm);padding:0 var(--su-tabs-padding-x-sm);font-size:var(--su-tabs-text-sm-font-size);line-height:var(--su-tabs-text-sm-line-height)}.su-tabset[data-size=small] .su-tabset-tab svg{width:var(--su-size-icon-16);height:var(--su-size-icon-16)}
+/* The panels lie in one box, which grows and shrinks with the one in view. */
+.su-tabset-panels{position:relative;min-width:0}.su-tabset-panels[data-moving]{overflow:hidden;overflow:clip}
+.su-tabset-panel{border-radius:var(--su-corner-radius-4)}.su-tabset-panel[hidden]{display:none}
+.su-tabset-panel:focus-visible{outline:var(--su-tabs-focus-ring-width) solid var(--su-tabs-focus-ring-color);outline-offset:3px}
+@supports (corner-shape:superellipse(2)){.su-tabset-tab{border-radius:min(var(--su-tabs-radius)*2,14.5px);corner-shape:superellipse(1.975)}.su-tabset:not([data-size=small]) .su-tabset-tab{border-radius:calc(var(--su-tabs-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-tabset-list::after{transition:none}}
+
+/* ===== carousel.css ===== */
+/* Carousel. Add it after shared.css, button.css and progress.css. Things side by side that you swipe through: photos, offers, cards.
+   A slide holds a picture with words on it, or anything else, such as a card.
+   data-show: "one" fills the width, "peek" shows the edge of the next one, "many" puts as many as fit, each --slide wide.
+   data-ratio on the carousel gives the pictures their shape: "16/9", "4/3" or "1/1". data-auto="5" moves on by itself every 5 seconds, and then it needs the pause button. */
+.su-carousel{--wide:100%;--ratio:16/9;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-carousel-gap-foot);width:100%;color:var(--su-carousel-title-color);font:var(--su-font-component-weight) var(--su-carousel-text-font-size)/var(--su-carousel-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-carousel[data-show=peek]{--wide:86%}.su-carousel[data-show=many]{--wide:var(--slide,160px)}
+.su-carousel[data-ratio="4/3"]{--ratio:4/3}.su-carousel[data-ratio="1/1"]{--ratio:1/1}
+.su-carousel-in{position:relative;min-width:0}
+/* Room for the focus ring of what is inside, and taken back outside. */
+.su-carousel-rail{display:flex;gap:var(--su-carousel-gap-slides);margin:calc(var(--su-space-6)*-1);padding:var(--su-space-6);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--su-space-6);scrollbar-width:none;outline:none}
+.su-carousel-rail::-webkit-scrollbar{display:none}
+.su-carousel-rail[data-free]{scroll-snap-type:none}.su-carousel-rail[data-held]{cursor:grabbing;user-select:none}.su-carousel-rail[data-held] *{pointer-events:none}
+.su-carousel-slide{flex:none;width:var(--wide);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.su-carousel[data-show=many] .su-carousel-slide{scroll-snap-stop:normal}
+.su-carousel-pic{position:relative;display:block;width:100%;aspect-ratio:var(--ratio);overflow:hidden;border-radius:var(--su-carousel-radius);background:var(--su-carousel-fill);color:inherit;text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.su-carousel-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--su-ease)}
+.su-carousel-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--su-color-white) 14%,transparent);pointer-events:none;transition:box-shadow .2s}
+:is(a,button).su-carousel-pic{cursor:pointer}:is(a,button).su-carousel-pic:hover img{transform:scale(1.04)}
+.su-carousel-pic:focus-visible{outline:var(--su-carousel-focus-ring-width) solid var(--su-carousel-focus-ring-color);outline-offset:2px}
+/* Words on a picture lie on a dark fade, so they can be read on any picture. */
+.su-carousel-words{position:absolute;inset:auto 0 0;display:grid;padding:var(--su-space-40) var(--su-space-16) var(--su-space-16);background:linear-gradient(to top,var(--su-color-alpha-ink-90),var(--su-color-alpha-ink-75) 45%,transparent)}
+.su-carousel-words strong{font:var(--su-font-component-weight) var(--su-carousel-title-font-size)/var(--su-carousel-title-line-height) var(--su-font-component-family)}
+.su-carousel-words span{color:var(--su-carousel-text-color)}
+/* The arrows wait at the sides. One that has nowhere to go fades away. On a phone people swipe, so they stay out of the way. */
+.su-carousel-go{position:absolute;z-index:1;top:calc(50% - var(--su-carousel-arrow-size)/2);display:grid;place-items:center;width:var(--su-carousel-arrow-size);height:var(--su-carousel-arrow-size);margin:0;padding:0;border:0;border-radius:var(--su-corner-radius-full);background:var(--su-color-alpha-ink-80);color:var(--su-carousel-arrow-color);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,opacity .25s,visibility .25s,transform .3s var(--su-ease)}
+.su-carousel-go::before{content:"";position:absolute;inset:-4px}
+.su-carousel-go[data-go="-1"]{left:var(--su-space-8)}.su-carousel-go[data-go="1"]{right:var(--su-space-8)}
+.su-carousel-go svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}
+.su-carousel-go:is(:hover,[data-state=hover]){background:var(--su-carousel-arrow-fill-hover)}
+.su-carousel-go:is(:focus-visible,[data-state=focused]){outline:var(--su-carousel-focus-ring-width) solid var(--su-carousel-focus-ring-color);outline-offset:2px}
+.su-carousel-go[aria-disabled=true]{opacity:0;visibility:hidden}.su-carousel-go[data-go="-1"][aria-disabled=true]{transform:translateX(8px)}.su-carousel-go[data-go="1"][aria-disabled=true]{transform:translateX(-8px)}
+@media (hover:none){.su-carousel-go:not(:focus-visible){opacity:0;pointer-events:none}}
+.su-carousel-foot{display:flex;align-items:center;justify-content:center;gap:var(--su-space-8);min-height:var(--su-space-8);color:var(--su-note,var(--su-carousel-text-color))}
+.su-carousel-foot .su-dots{min-height:8px}
+/* When it moves by itself, the dot in view fills up while you wait. */
+.su-carousel[data-auto] .su-dots i[data-on]{position:relative;overflow:hidden;background:var(--rail)}
+.su-carousel[data-auto] .su-dots i[data-on]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fill);transform:translateX(calc((var(--wait,1) - 1)*100%))}
+@supports (corner-shape:superellipse(2)){.su-carousel-pic{border-radius:calc(var(--su-carousel-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-carousel-pic img,.su-carousel-go{transition:opacity .2s}}
+
+/* ===== image-viewer.css ===== */
+/* Image viewer. Add it after shared.css, overlay.css and thumbnail.css. Opens a picture over the whole screen, with the others one swipe away.
+   It is a <dialog class="su-over" data-kind="viewer"> with one .su-panel: a top row, the pictures and, when there are many, small thumbnails to jump with.
+   A button with data-opens="its id" and data-at="2" opens the third picture. The picture grows out of the button it came from, and goes back there.
+   --i on the .su-viewer-track says which picture is in view, from 0. */
+.su-over[data-kind=viewer]{--panel-dim:var(--su-image-viewer-overlay-fill)}
+.su-panel[data-kind=viewer]{--panel-fill:transparent;--panel-r:0px;--panel-line:0px;--panel-size:var(--su-image-viewer-text-font-size);--panel-lh:var(--su-image-viewer-text-line-height);height:100%;corner-shape:round;color:var(--su-image-viewer-title-color);user-select:none;-webkit-user-select:none}
+.su-over[data-kind=viewer]:not([data-open]) .su-panel{opacity:0}
+.su-viewer-top{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:var(--su-space-4);padding:var(--su-space-12) var(--su-image-viewer-padding);transition:opacity .25s}
+.su-viewer-count{margin-right:auto;font-variant-numeric:tabular-nums}
+.su-viewer-top .su-x{width:var(--su-size-control-md);height:var(--su-size-control-md);--su-half:calc(var(--su-size-control-md)/2)}.su-viewer-top .su-x::before{inset:-4px -2px}.su-viewer-top .su-x[aria-disabled=true]{color:var(--su-image-viewer-icon-color-disabled);cursor:default}.su-viewer-top .su-x[aria-disabled=true]:hover{background:none}
+.su-viewer-stage{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip;touch-action:none;cursor:zoom-in}
+[data-zoomed] .su-viewer-stage{cursor:grab}[data-moving] .su-viewer-stage{cursor:grabbing}
+.su-viewer-track{--i:0;--dx:0px;display:flex;height:100%;transform:translateX(calc(var(--i)*-100% + var(--dx)));transition:transform var(--su-slide)}
+[data-moving] .su-viewer-track,[data-moving] .su-viewer-slide img{transition:none}
+.su-viewer-slide{flex:none;display:flex;flex-direction:column;width:100%;height:100%;margin:0;padding:0 var(--su-image-viewer-padding);gap:var(--su-space-12)}
+.su-viewer-pic{flex:1;min-height:0;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.su-viewer-pic img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;transform:translate(var(--px,0px),var(--py,0px)) scale(var(--zoom,1));transition:transform var(--su-expand)}
+.su-viewer-slide figcaption{flex:none;max-width:560px;margin:0 auto;text-align:center;color:var(--su-image-viewer-text-color);transition:opacity .25s}
+.su-viewer-slide figcaption strong{display:block;font-weight:var(--su-font-component-weight);color:var(--su-image-viewer-title-color)}
+/* Zoomed in, or on its way out: only the picture matters. */
+[data-zoomed] .su-viewer-slide figcaption,[data-pulled] :is(.su-viewer-top,.su-viewer-foot,figcaption){opacity:0}
+.su-viewer-go{position:absolute;z-index:1;top:calc(50% - var(--su-image-viewer-arrow-size)/2);display:grid;place-items:center;width:var(--su-image-viewer-arrow-size);height:var(--su-image-viewer-arrow-size);margin:0;padding:0;border:0;border-radius:var(--su-corner-radius-full);background:var(--su-image-viewer-arrow-fill-default);color:var(--su-image-viewer-title-color);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,opacity .25s,visibility .25s}
+.su-viewer-go[data-go="-1"]{left:var(--su-image-viewer-padding)}.su-viewer-go[data-go="1"]{right:var(--su-image-viewer-padding)}.su-viewer-go svg{width:var(--su-size-icon-24);height:var(--su-size-icon-24)}
+.su-viewer-go:hover{background:var(--su-image-viewer-arrow-fill-hover)}.su-viewer-go:focus-visible{outline:var(--su-image-viewer-focus-ring-width) solid var(--su-image-viewer-focus-ring-color);outline-offset:2px}
+:is(.su-viewer-go[aria-disabled=true],[data-zoomed] .su-viewer-go){opacity:0;visibility:hidden}
+@media (hover:none){.su-viewer-go:not(:focus-visible){opacity:0;pointer-events:none}}
+.su-viewer-foot{position:relative;z-index:1;flex:none;padding:var(--su-space-16) var(--su-image-viewer-padding) max(var(--su-space-16),env(safe-area-inset-bottom));transition:opacity .25s}
+.su-viewer-foot .su-thumbs{flex-wrap:nowrap;justify-content:safe center;margin:calc(var(--su-space-4)*-1);padding:var(--su-space-4);overflow-x:auto;scrollbar-width:none}
+@media (prefers-reduced-motion:reduce){.su-viewer-track,.su-viewer-pic img{transition:none}}
+
+/* ===== file-upload.css ===== */
+/* File upload. Add it after field.css, shared.css and progress.css. A place to drop files or choose them, and a row for each file.
+   data-look="row" makes it one line. data-over is on it while files hang above it.
+   A row is busy, done or failed (data-state on the .su-upload-file), and --p is how far it is, from 0 to 1. */
+.su-upload{--field-width:360px;--f-gap:var(--su-file-upload-gap);--f-size:var(--su-file-upload-text-font-size);--f-lh:var(--su-file-upload-text-line-height);--f-label:var(--su-file-upload-label-color-default);--f-label-off:var(--su-file-upload-label-color-disabled);--f-help:var(--su-file-upload-help-color-default);--f-wrong:var(--su-file-upload-help-color-error);--f-help-off:var(--su-file-upload-help-color-disabled)}
+.su-upload-drop{--drop-edge:var(--su-file-upload-border-default);--drop-line:var(--su-file-upload-border-width-default);position:relative;display:grid;justify-items:center;gap:var(--su-space-4);padding:var(--su-file-upload-padding-box);border-radius:var(--su-file-upload-radius-box);background:var(--su-file-upload-fill-default);color:var(--su-file-upload-text-color-default);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.su-upload-drop::after{content:"";position:absolute;inset:0;border:var(--drop-line) dashed var(--drop-edge);border-radius:inherit;corner-shape:inherit;pointer-events:none;transition:border-color .2s}
+.su-upload-drop input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;font-size:0}
+.su-upload-drop>svg{width:var(--su-size-icon-24);height:var(--su-size-icon-24);margin-bottom:var(--su-space-4);color:var(--su-file-upload-icon-color-default);transition:transform .3s var(--su-ease),color .2s}
+.su-upload-drop b{font-weight:var(--su-font-component-weight);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--su-file-upload-border-default)}
+.su-upload-drop small{font:var(--su-font-component-weight) var(--su-file-upload-note-font-size)/var(--su-file-upload-note-line-height) var(--su-font-component-family);color:var(--su-file-upload-note-color)}
+.su-upload:is(:has(.su-upload-drop:hover),[data-state=hover]) .su-upload-drop{--drop-edge:var(--su-file-upload-border-hover);background:var(--su-file-upload-fill-hover)}
+.su-upload:is([data-over],[data-state=over]) .su-upload-drop{--drop-edge:var(--su-file-upload-border-over);--drop-line:var(--su-file-upload-border-width-over);background:var(--su-file-upload-fill-over)}
+.su-upload:is([data-over],[data-state=over]) .su-upload-drop>svg{color:var(--su-file-upload-icon-color-over);transform:translateY(-4px)}
+.su-upload-drop:has(:focus-visible),.su-upload[data-state=focused] .su-upload-drop{outline:var(--su-border-size-2) solid var(--su-file-upload-focus-ring-color);outline-offset:2px}
+.su-upload:has([aria-invalid=true]) .su-upload-drop{--drop-edge:var(--su-file-upload-border-error);--drop-line:var(--su-file-upload-border-width-over)}
+.su-upload[data-disabled] .su-upload-drop{--drop-edge:var(--su-file-upload-border-disabled);background:var(--su-file-upload-fill-disabled)}
+.su-upload[data-disabled] .su-upload-drop,.su-upload[data-disabled] .su-upload-drop :is(small,svg){color:var(--su-file-upload-text-color-disabled);cursor:not-allowed}
+.su-upload[data-look=row] .su-upload-drop{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;column-gap:var(--su-space-8);row-gap:0;padding:var(--su-file-upload-padding-row) var(--su-space-12);border-radius:var(--su-file-upload-radius-row);text-align:left}
+.su-upload[data-look=row] .su-upload-drop>svg{grid-row:1/3;margin:0}.su-upload[data-look=row] .su-upload-drop>small{grid-column:2}
+/* The files. */
+.su-upload-list{display:grid;gap:var(--su-file-upload-gap);margin:0;padding:0;list-style:none}.su-upload-list:empty{display:none}
+.su-upload-file{--p:0;position:relative;display:flex;align-items:center;gap:var(--su-space-8);min-width:0;padding:var(--su-file-upload-padding-row);border-radius:var(--su-file-upload-radius-row);background:var(--su-file-upload-fill-default);box-shadow:inset 0 0 0 1px var(--su-file-upload-file-border-default);color:var(--su-file-upload-text-color-default);transition:box-shadow .2s}
+.su-upload-pic{position:relative;flex:none;display:grid;place-items:center;width:var(--su-size-40);height:var(--su-size-40);border-radius:var(--su-corner-radius-4);overflow:hidden;background:var(--su-file-upload-picture-fill);color:var(--su-file-upload-icon-color-default)}
+.su-upload-pic svg{width:var(--su-size-icon-20);height:var(--su-size-icon-20)}.su-upload-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.su-upload-words{flex:1;min-width:0;display:grid}.su-upload-words>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-upload-words small{font:var(--su-font-component-weight) var(--su-file-upload-note-font-size)/var(--su-file-upload-note-line-height) var(--su-font-component-family);color:var(--su-file-upload-note-color);font-variant-numeric:tabular-nums;transition:color .2s}
+/* A thin line along the bottom fills up, and goes when the file is there. */
+.su-upload-bar{position:absolute;left:var(--su-space-12);right:var(--su-space-12);bottom:0;height:2px;border-radius:1px;overflow:hidden;opacity:0;transition:opacity .25s .2s}
+.su-upload-bar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--su-file-upload-bar-fill-busy);transform:translateX(calc((var(--p) - 1)*100%));transition:transform .3s var(--su-ease),background .2s}
+.su-upload-file[data-state=busy] .su-upload-bar{opacity:1;transition-delay:0s}
+.su-upload-file[data-state=failed]{box-shadow:inset 0 0 0 1px var(--su-file-upload-file-border-failed)}.su-upload-file[data-state=failed] small{color:var(--su-file-upload-help-color-error)}
+.su-upload-mark{flex:none;width:var(--su-size-icon-20);height:var(--su-size-icon-20);margin-right:calc(var(--su-space-4)*-1);color:var(--su-file-upload-mark-color-done);opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s var(--su-ease)}.su-upload-file[data-state=done] .su-upload-mark{opacity:1;transform:none}
+.su-upload-file [data-again]{display:none;margin-right:calc(var(--su-space-4)*-1)}.su-upload-file[data-state=failed] [data-again]{display:grid}.su-upload-file[data-state=failed] .su-upload-mark{display:none}
+.su-upload-file .su-x{--su-in:calc(var(--su-file-upload-radius-row) - var(--su-file-upload-padding-row));color:var(--su-file-upload-icon-color-default)}
+@supports (corner-shape:superellipse(2)){.su-upload-drop{border-radius:calc(var(--su-file-upload-radius-box)*2);corner-shape:superellipse(2.13)}:is(.su-upload[data-look=row] .su-upload-drop,.su-upload-file){border-radius:calc(var(--su-file-upload-radius-row)*2);corner-shape:superellipse(2.13)}.su-upload-pic{border-radius:calc(var(--su-corner-radius-4)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-upload-drop>svg{transition:color .2s}}
+
+/* ===== filter.css ===== */
+/* Filters in a bottom sheet or a side sheet. Add it after shared.css, button.css, chip.css, counter.css and overlay.css. They narrow down a long list: places, clothes, payments.
+   The panel of the sheet is a <form class="su-panel su-filter">: from below on a phone (data-kind="bottom"), from the side on a computer (data-kind="side").
+   Each part is a fieldset with the class su-filter-part, a legend and the choices: chips, checkboxes, radios, switches or a slider. */
+.su-filter .su-panel-body{padding-top:var(--su-space-4)}
+.su-filter-part{min-width:0;margin:0;padding:var(--part-pad) 0;border:0}
+.su-filter-part+.su-filter-part{border-top:1px solid var(--part-line)}
+.su-filter-part>legend{float:left;display:flex;align-items:baseline;justify-content:space-between;gap:var(--su-space-12);width:100%;margin:0;padding:0 0 var(--part-gap);color:var(--part-name)}.su-filter-part>legend+*{clear:both}
+/* How many are chosen, at the end of the name. filter.js writes it. */
+.su-filter-part>legend small{font:var(--su-font-component-weight) var(--part-note-size)/var(--part-note-lh) var(--su-font-component-family);color:var(--part-note);transition:opacity .2s}.su-filter-part>legend small:empty{opacity:0}
+.su-filter .field[data-slide]{--f-label-weight:var(--su-font-component-weight)}
+.su-filter .su-panel-foot>[type=submit]{flex:1 1 auto}.su-filter .su-panel-foot{border-top:1px solid var(--part-line)}
+.su-filter [data-wipe]{transition:opacity .2s,--btn-low .2s,--btn-mid .2s,--btn-top .2s}.su-filter [data-wipe]:disabled{opacity:.4;cursor:not-allowed}
+/* The button that opens it, with how many filters are on. */
+.su-filter-open .su-count{margin-left:var(--su-space-2)}.su-filter-open .su-count[data-value="0"]{min-width:0;width:0;margin:0 0 0 calc(var(--btn-gap)*-1);padding:0}
+.su-filter-open .su-count{transition:background .2s,transform .3s var(--su-ease),opacity .2s,min-width .3s var(--su-ease),margin .3s var(--su-ease),padding .3s var(--su-ease)}
+/* What each sheet gives to the rules above. */
+.su-filter[data-kind=bottom]{--part-pad:var(--su-bottom-sheet-part-padding-y);--part-gap:var(--su-bottom-sheet-part-gap);--part-line:var(--su-bottom-sheet-part-border);--part-name:var(--su-bottom-sheet-part-title-color);--part-note:var(--su-bottom-sheet-part-note-color);--part-note-size:var(--su-bottom-sheet-part-note-font-size);--part-note-lh:var(--su-bottom-sheet-part-note-line-height)}
+.su-filter[data-kind=side]{--part-pad:var(--su-side-sheet-part-padding-y);--part-gap:var(--su-side-sheet-part-gap);--part-line:var(--su-side-sheet-part-border);--part-name:var(--su-side-sheet-part-title-color);--part-note:var(--su-side-sheet-part-note-color);--part-note-size:var(--su-side-sheet-part-note-font-size);--part-note-lh:var(--su-side-sheet-part-note-line-height)}
+
+/* ===== chart.css ===== */
+/* Chart. Add it after shared.css. Numbers as bars, a line or a donut. The numbers are in a table inside, so they can also be read without the drawing: chart.js draws them.
+   data-kind: "bar", "line", "donut", or "spark", a small line without words. With two or more columns, bars stand side by side and lines cross, and a legend appears.
+   data-before and data-after add words around a number, such as ₹ or km. data-goal="800" with data-goal-name="Budget" draws a line to stay under or to reach.
+   Colours always come in the same order: 1 to 4, and grey for the rest. Never more than five. The height of the drawing is --tall. */
+.su-chart{--tall:180px;--chart-1:var(--su-chart-series-1);--chart-2:var(--su-chart-series-2);--chart-3:var(--su-chart-series-3);--chart-4:var(--su-chart-series-4);--chart-5:var(--su-chart-series-rest);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--su-chart-gap);width:100%;margin:0;color:var(--su-ink,var(--su-chart-text-color-default));font:var(--su-font-component-weight) var(--su-chart-text-font-size)/var(--su-chart-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased}
+.su-chart table{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* On its own card. */
+.su-chart[data-boxed]{padding:var(--su-chart-padding);border-radius:var(--su-chart-radius);background:var(--su-chart-fill);box-shadow:inset 0 0 0 1px var(--su-chart-border);--su-ink:initial;--su-note:initial;--su-rail:initial;--su-ground:var(--su-chart-fill)}
+.su-chart figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--su-space-12);color:var(--su-note,var(--su-chart-text-color-second))}
+.su-chart figcaption strong{grid-column:1;font:var(--su-font-component-weight) var(--su-chart-total-font-size)/var(--su-chart-total-line-height) var(--su-font-component-family);color:var(--su-ink,var(--su-chart-text-color-default));font-variant-numeric:tabular-nums}
+.su-chart figcaption .su-badge{grid-column:2;grid-row:1/3}
+.su-chart-plot{position:relative;height:var(--tall);border-radius:var(--su-corner-radius-4);outline:none;touch-action:pan-y;cursor:default}
+.su-chart-plot:focus-visible{outline:var(--su-chart-focus-ring-width) solid var(--su-chart-focus-ring-color);outline-offset:4px}
+.su-chart-plot svg{display:block;width:100%;height:100%;overflow:visible}
+.su-chart-plot text{fill:var(--su-note,var(--su-chart-text-color-second));font-size:var(--su-chart-axis-font-size);font-variant-numeric:tabular-nums;transition:fill .2s}
+.su-chart-plot text[data-on]{fill:var(--su-ink,var(--su-chart-text-color-default))}
+.su-chart-grid{stroke:var(--su-rail,var(--su-chart-grid));stroke-width:1}
+.su-chart-goal{stroke:var(--su-note,var(--su-chart-text-color-second));stroke-width:1.5;stroke-dasharray:6 4}
+.su-chart-bar,.su-chart-slice{transition:opacity .2s}
+[data-on]>.su-chart-bar:not([data-on]),[data-on]>.su-chart-slice:not([data-on]){opacity:.4}
+.su-chart-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.su-chart-dot{stroke:var(--su-ground,var(--su-chart-fill));stroke-width:2}
+.su-chart-hair{stroke:var(--su-note,var(--su-chart-text-color-second));stroke-width:1;opacity:0;transition:opacity .2s}.su-chart-hair[data-on]{opacity:1}
+/* What a pressed or pointed place says. It floats, so it has the look of a pop-up. */
+.su-chart-tip{position:absolute;z-index:2;left:0;top:0;display:grid;gap:var(--su-space-2);padding:var(--su-space-6) var(--su-space-8);border-radius:var(--su-chart-tip-radius);background:var(--su-chart-tip-fill);box-shadow:inset 0 0 0 1px var(--su-chart-border),var(--su-shadow);color:var(--su-chart-text-color-second);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--su-ease)}
+.su-chart-tip[data-on]{opacity:1}
+.su-chart-tip span{display:flex;align-items:center;gap:var(--su-space-6)}.su-chart-tip b{font-weight:var(--su-font-component-weight);color:var(--su-chart-text-color-default);font-variant-numeric:tabular-nums}
+.su-chart-tip i{width:12px;height:2px;border-radius:1px;background:var(--c)}
+/* The names of the colours. */
+.su-chart-names{display:flex;flex-wrap:wrap;gap:var(--su-space-6) var(--su-space-16);margin:0;padding:0;list-style:none;color:var(--su-note,var(--su-chart-text-color-second))}
+.su-chart-names li{display:flex;align-items:center;gap:var(--su-space-6)}.su-chart-names i{flex:none;width:10px;height:10px;border-radius:var(--su-corner-radius-4);background:var(--c)}
+.su-chart-names b{margin-left:auto;font-weight:var(--su-font-component-weight);color:var(--su-ink,var(--su-chart-text-color-default));font-variant-numeric:tabular-nums}
+/* Donut: the names stand beside it with their numbers, or under it in a narrow place. */
+.su-chart[data-kind=donut]{container-type:inline-size}
+.su-chart-round{display:grid;grid-template-columns:var(--tall) minmax(0,1fr);align-items:center;gap:var(--su-space-24)}
+.su-chart[data-kind=donut] .su-chart-plot{width:var(--tall)}.su-chart[data-kind=donut] .su-chart-names{display:grid;gap:var(--su-space-8)}
+.su-chart-middle{position:absolute;inset:22%;display:grid;align-content:center;justify-items:center;text-align:center;pointer-events:none;color:var(--su-note,var(--su-chart-text-color-second))}
+.su-chart-middle b{font:var(--su-font-component-weight) var(--su-chart-middle-font-size)/var(--su-chart-middle-line-height) var(--su-font-component-family);color:var(--su-ink,var(--su-chart-text-color-default));font-variant-numeric:tabular-nums}
+@container (max-width:320px){.su-chart-round{grid-template-columns:minmax(0,1fr)}.su-chart-round .su-chart-plot{justify-self:center}}
+.su-chart[data-kind=spark]{--tall:40px}
+@supports (corner-shape:superellipse(2)){.su-chart[data-boxed]{border-radius:calc(var(--su-chart-radius)*2);corner-shape:superellipse(2.13)}.su-chart-tip{border-radius:calc(var(--su-chart-tip-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-chart-tip{transition:opacity .2s}}
+
+/* ===== swipe.css ===== */
+/* Swipe actions. Add it after shared.css and list-item.css. Swipe a row to the side and what you can do with it appears: archive, pin, delete.
+   The .su-swipe holds the .su-swipe-row, which moves, and after it, so Tab gets there next, a .su-swipe-acts for the left, the right or both, each with one to three buttons and a data-tone on each.
+   data-full on the .su-swipe-acts: swipe all the way to do the outer one at once. */
+.su-swipe{--x:0px;--acts:0px;position:relative;overflow:hidden;overflow:clip;border-radius:var(--swipe-r,var(--su-swipe-radius));list-style:none;touch-action:pan-y;-webkit-font-smoothing:antialiased}
+.su-swipe-row{position:relative;transform:translateX(var(--x));transition:transform var(--su-expand)}
+/* The buttons fill the space the row leaves, so they grow with the swipe. */
+.su-swipe-acts{position:absolute;inset-block:0;display:flex;gap:var(--su-swipe-gap);overflow:hidden;transition:width var(--su-expand)}
+.su-swipe-acts[data-side=right]{right:0;width:max(0px,calc(var(--x)*-1 - var(--su-swipe-gap)))}.su-swipe-acts[data-side=left]{left:0;width:max(0px,calc(var(--x) - var(--su-swipe-gap)))}
+.su-swipe[data-held]{user-select:none;-webkit-user-select:none}.su-swipe[data-held] :is(.su-swipe-row,.su-swipe-acts){transition:none}.su-swipe[data-held] .su-swipe-row *{pointer-events:none}
+.su-swipe-acts button{--tone-solid:var(--su-swipe-fill-neutral);--tone-ink:var(--su-swipe-color-neutral);position:relative;flex:1 1 0;min-width:0;display:grid;align-content:center;justify-items:center;gap:var(--su-space-2);margin:0;padding:0;border:0;border-radius:var(--su-swipe-button-radius);overflow:hidden;background:var(--tone-solid);color:var(--tone-ink);font:var(--su-font-component-weight) var(--su-swipe-text-font-size)/var(--su-swipe-text-line-height) var(--su-font-component-family);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:flex-grow var(--su-expand),filter .2s,opacity .2s}
+.su-swipe-acts button[data-tone=brand]{--tone-solid:var(--su-swipe-fill-brand);--tone-ink:var(--su-swipe-color-brand)}.su-swipe-acts button[data-tone=info]{--tone-solid:var(--su-swipe-fill-info);--tone-ink:var(--su-swipe-color-info)}.su-swipe-acts button[data-tone=success]{--tone-solid:var(--su-swipe-fill-success);--tone-ink:var(--su-swipe-color-success)}.su-swipe-acts button[data-tone=error]{--tone-solid:var(--su-swipe-fill-error);--tone-ink:var(--su-swipe-color-error)}
+.su-swipe-acts svg{width:var(--su-swipe-icon-size);height:var(--su-swipe-icon-size)}
+.su-swipe-acts button:hover{filter:brightness(1.12)}
+.su-swipe-acts button:focus-visible{outline:var(--su-swipe-focus-ring-width) solid var(--su-swipe-focus-ring-color);outline-offset:-3px}
+/* Far enough to do the outer one: it takes all the room. */
+.su-swipe[data-far] .su-swipe-acts[data-full][data-side=right] button:not(:last-child),.su-swipe[data-far] .su-swipe-acts[data-full][data-side=left] button:not(:first-child){flex-grow:.0001;opacity:0}
+.su-swipe[data-far] .su-swipe-acts button svg{animation:su-swipe-pop .3s var(--su-ease)}
+@keyframes su-swipe-pop{50%{transform:scale(1.25)}}
+@supports (corner-shape:superellipse(2)){.su-swipe{border-radius:calc(var(--swipe-r,var(--su-swipe-radius))*2);corner-shape:superellipse(2.13)}.su-swipe-acts button{border-radius:calc(var(--su-swipe-button-radius)*2);corner-shape:superellipse(2.13)}}
+@media (prefers-reduced-motion:reduce){.su-swipe-row,.su-swipe-acts{transition:none}.su-swipe[data-far] .su-swipe-acts button svg{animation:none}}
+
+/* ===== pull-refresh.css ===== */
+/* Pull to refresh. Add it after shared.css and progress.css. Pull a list down from its top and it fetches what is new.
+   The .su-pull holds the mark and the .su-pull-list, which scrolls. data-state is pull, ready, busy or done, --y how far it is pulled in px, and --p how close that is to enough, from 0 to 1.
+   There is also a button for people who don't pull. It shows when they reach it with the keyboard. */
+@property --y{syntax:'<length>';inherits:true;initial-value:0px}
+.su-pull{--y:0px;--p:0;position:relative;min-height:0;overflow:hidden;overflow:clip;color:var(--su-ink,var(--su-pull-refresh-text-color-default));font:var(--su-font-component-weight) var(--su-pull-refresh-text-font-size)/var(--su-pull-refresh-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased;transition:--y var(--su-expand)}
+.su-pull[data-held]{transition:none;user-select:none;-webkit-user-select:none;cursor:grabbing}
+.su-pull-list{height:100%;overflow:auto;overscroll-behavior-y:contain;scrollbar-width:none;transform:translateY(var(--y))}.su-pull-list::-webkit-scrollbar{display:none}
+.su-pull-mark{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:center;gap:var(--su-pull-refresh-gap);height:var(--su-pull-refresh-height);transform:translateY(calc((var(--y) - var(--su-pull-refresh-height))/2));opacity:var(--p);color:var(--su-note,var(--su-pull-refresh-text-color-second));pointer-events:none;transition:opacity .2s}
+.su-pull:is([data-state=busy],[data-state=done]) .su-pull-mark{opacity:1}
+/* The ring closes as you pull, then turns while it waits, and becomes a tick. */
+.su-pull-ring{position:relative;flex:none;display:grid;place-items:center;width:var(--su-pull-refresh-ring-size);height:var(--su-pull-refresh-ring-size);color:var(--su-pull-refresh-ring-fill)}
+.su-pull-ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.su-pull-ring .su-pull-way{inset:4px;width:16px;height:16px;transition:transform .3s var(--su-ease),opacity .2s}
+.su-pull-ring circle{fill:none;stroke:var(--su-rail,var(--su-pull-refresh-ring-rail));stroke-width:2.5}
+.su-pull-ring circle+circle{stroke:currentColor;stroke-linecap:round;stroke-dasharray:100 200;stroke-dashoffset:calc(100 - 100*var(--p));transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .3s var(--su-ease),stroke .2s}
+.su-pull[data-held] .su-pull-ring circle+circle{transition:none}
+.su-pull[data-state=ready] .su-pull-way{transform:rotate(180deg)}
+.su-pull[data-state=busy] .su-pull-ring>svg:first-child{animation:su-pull-turn var(--su-spin) infinite}.su-pull[data-state=busy] .su-pull-ring circle+circle{stroke-dashoffset:70}.su-pull[data-state=busy] .su-pull-way{opacity:0;transform:scale(.4)}
+.su-pull-ring .su-pull-tick{inset:3px;width:18px;height:18px;opacity:0;transform:scale(.4);transition:transform .3s var(--su-ease),opacity .2s}
+.su-pull[data-state=done] .su-pull-ring{color:var(--su-pull-refresh-ring-done)}.su-pull[data-state=done] .su-pull-ring circle+circle{stroke-dashoffset:0}.su-pull[data-state=done] .su-pull-way{opacity:0}.su-pull[data-state=done] .su-pull-tick{opacity:1;transform:none}
+@keyframes su-pull-turn{to{transform:rotate(1turn)}}
+.su-pull-words{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-pull>.btn{position:absolute;z-index:2;top:var(--su-space-8);left:50%;transform:translate(-50%,-64px);transition:transform var(--su-expand)}.su-pull>.btn:focus-visible{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.su-pull{transition:none}.su-pull[data-state=busy] .su-pull-ring>svg:first-child{animation-duration:3s}}

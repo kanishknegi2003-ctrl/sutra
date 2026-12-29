@@ -92,6 +92,12 @@ terminal ComputerTerminal01
 thumb_down ThumbsDown
 thumb_up ThumbsUp
 up ArrowUp02
+archive Archive02
+arrow_down ArrowDown02
+image Image02
+pause Pause
+pin Pin
+upload Upload04
 '''.split('\n') if line.strip())
 
 LINES = {'stroke': 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}

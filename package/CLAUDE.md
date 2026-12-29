@@ -19,7 +19,7 @@ The files are together in one folder: `sutra/` when it was downloaded, `node_mod
 ## What Sutra is made of
 
 - Plain HTML, CSS and JavaScript. No framework, no build step, no other packages. It works inside React, Vue, Svelte or anything else that ends up as HTML.
-- `sutra.css` and `sutra.js` hold all 81 components, the tokens, the icons and the font.
+- `sutra.css` and `sutra.js` hold all 88 components, the tokens, the icons and the font.
 - The font in components is **Istok Web**. It is in the package.
 - The icons are **Hugeicons, Stroke rounded**, free and MIT: https://hugeicons.com/icons/stroke-rounded.
 - Dark only for now. Don't build a light version from it yet.
@@ -63,6 +63,8 @@ Do one component at a time, from end to end: read, build, all states, test. Don'
 - Change how a component looks with its options, then with its own tokens.
 - Use brand yellow for what is chosen, on, or the one thing to press. One primary button per screen.
 - Listen to the component's events, such as `text:change`.
+- For filters, use the bottom sheet on a phone and the side sheet on a computer, with their Filters type. For a first and last day, such as check in and check out, use the date picker with `data-range`.
+- Give a chart its numbers in a table and let it choose the colours. No more than five, and always in the same order.
 - Before a form is sent, call `element.field.check()` on fields that must be filled in. It shows the error itself, and gives back `true` when all is well. Put `novalidate` on the `<form>`, or the browser shows its own message first.
 - Make the whole component react to a press, not only its words or icon, on an area of at least 44px.
 - Let everything that changes move there smoothly: colour, size, position, opening and closing.
@@ -268,7 +270,7 @@ They are in `sutra.js`, which puts them on the page. Use one by its name:
 - These are all of them. When one is missing, take it from Hugeicons, Stroke rounded, and nowhere else.
 
 <!--icons-->
-`add`, `arrow_back`, `arrow_forward`, `attach`, `audio_wave`, `bank`, `bolt`, `bookmark`, `brain`, `broken_image`, `calendar`, `call`, `cash`, `chat`, `check_circle`, `check`, `chevron_left`, `chevron_right`, `close`, `cloud_off`, `content_copy`, `credit_card`, `delete`, `done_all`, `down`, `download`, `edit`, `error`, `expand_more`, `eye`, `favorite`, `file`, `flag`, `folder`, `food`, `globe`, `help`, `home`, `info`, `left`, `local_offer`, `local_shipping`, `location_on`, `lock`, `logout`, `menu`, `mic_off`, `mic`, `moon`, `more_horiz`, `my_location`, `notifications`, `person`, `play_arrow`, `receipt_long`, `remove`, `replay`, `restaurant`, `right`, `sad`, `schedule`, `search`, `send`, `settings`, `share`, `shopping_bag`, `smartphone`, `sparkles`, `star`, `stop`, `sun`, `takeout_dining`, `terminal`, `thumb_down`, `thumb_up`, `tune`, `two_wheeler`, `up`, `wallet`, `warning`, `work`
+`add`, `archive`, `arrow_back`, `arrow_down`, `arrow_forward`, `attach`, `audio_wave`, `bank`, `bolt`, `bookmark`, `brain`, `broken_image`, `calendar`, `call`, `cash`, `chat`, `check_circle`, `check`, `chevron_left`, `chevron_right`, `close`, `cloud_off`, `content_copy`, `credit_card`, `delete`, `done_all`, `down`, `download`, `edit`, `error`, `expand_more`, `eye`, `favorite`, `file`, `flag`, `folder`, `food`, `globe`, `help`, `home`, `image`, `info`, `left`, `local_offer`, `local_shipping`, `location_on`, `lock`, `logout`, `menu`, `mic_off`, `mic`, `moon`, `more_horiz`, `my_location`, `notifications`, `pause`, `person`, `pin`, `play_arrow`, `receipt_long`, `remove`, `replay`, `restaurant`, `right`, `sad`, `schedule`, `search`, `send`, `settings`, `share`, `shopping_bag`, `smartphone`, `sparkles`, `star`, `stop`, `sun`, `takeout_dining`, `terminal`, `thumb_down`, `thumb_up`, `tune`, `two_wheeler`, `up`, `upload`, `wallet`, `warning`, `work`
 <!--/icons-->
 
 ## The components
@@ -282,6 +284,8 @@ Read a component's part of `components.md` before you use it.
 - **Chip** `.su-chips`: A small thing to press: a filter to choose, an extra to remove or a shortcut to use.
 - **Quantity stepper** `.su-stepper`: Starts as an Add button. Press it to choose how many.
 - **Bottom action bar** `.su-actions`: What to do next, always in reach of your thumb.
+- **Swipe actions** `.su-list`: Swipe a row to archive, pin or delete it.
+- **Pull to refresh** `.su-pull`: Pull a list down and it fetches what is new.
 
 **Typing**
 
@@ -289,6 +293,7 @@ Read a component's part of `components.md` before you use it.
 - **Phone field** `.field`: Asks for a mobile number. The country code is already there, so people type only their ten digits.
 - **OTP** `.otp`: Asks for the code sent to someone’s phone. Each digit gets its own box, and the next box is always ready.
 - **Search field** `.field`: Finds things. While it waits, it suggests what to look for, one idea at a time.
+- **File upload** `.field`: A place to drop files, with a row for each one.
 
 **Choosing**
 
@@ -320,6 +325,8 @@ Read a component's part of `components.md` before you use it.
 
 - **Avatar** `.su-avatar`: A person, as a picture, their initials or an icon.
 - **Thumbnail** `.su-thumb`: A small picture you can choose, play or remove.
+- **Carousel** `.su-carousel`: Things side by side that you swipe through.
+- **Image viewer** `.su-thumbs`: A picture over the whole screen, with zoom.
 
 **Content**
 
@@ -327,6 +334,7 @@ Read a component's part of `components.md` before you use it.
 - **List item** `.su-list`: A row with something in front, words, and something at the end. For settings, dishes and people.
 - **Accordion** `.su-acc`: Questions that open to show their answer, so a long page stays short.
 - **Rating** `.su-rate`: Give stars, or show how many something has.
+- **Chart** `.su-chart`: Numbers as bars, a line or a donut.
 - **Empty state** `.su-empty`: What people see when there is nothing: why, and what to do next.
 
 **Food**
@@ -347,6 +355,7 @@ Read a component's part of `components.md` before you use it.
 
 **Finding the way**
 
+- **Tabs** `.su-tabset`: Parts of one page that take turns.
 - **Tab bar** `.su-tabs`: The main places in an app, at the bottom of the screen. Three to five of them.
 - **App bar** `.su-appbar`: The top of a screen: where you are, the way back and one or two actions.
 - **Breadcrumbs** `.su-crumbs`: The way back up, one step at a time.

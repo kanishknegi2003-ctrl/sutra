@@ -1,6 +1,6 @@
 # Sutra: every component
 
-The real HTML of all 81 components, their options, events and functions. The rules are in CLAUDE.md, next to this file. Don't read all of this at once: search for `## Name` and read that part.
+The real HTML of all 88 components, their options, events and functions. The rules are in CLAUDE.md, next to this file. Don't read all of this at once: search for `## Name` and read that part.
 
 - Copy the HTML as it is and change the words, ids, names and values. Every `id`, and what points at it (`for`, `aria-*`, `data-opens`, `popovertarget`), must be yours and unique on the page.
 - "Options" says what to add to that HTML. "without" means: leave it out.
@@ -165,6 +165,84 @@ Type: icons:
 
 Tokens: `--su-action-bar-…`
 
+## Swipe actions
+
+Swipe a row to archive, pin or delete it. Also called: swipe row delete archive gesture list mail.
+
+Swipe actions.  Swipe a row to the side and what you can do with it appears: archive, pin, delete. The .su-swipe holds the .su-swipe-row, which moves, and after it, so Tab gets there next, a .su-swipe-acts for the left, the right or both, each with one to three buttons and a data-tone on each.
+data-full on the .su-swipe-acts: swipe all the way to do the outer one at once.
+Swipe actions behaviour.  It works for every .su-swipe on the page, also ones added later. Only one row is open at a time. Swipe with a finger or a mouse. With a keyboard, Tab goes from the row to its buttons and opens it, and Escape closes it. Event: "swipe:action" with { name, full }: the data-do of the button, and whether it was a full swipe. A button with data-gone also takes the row away; preventDefault() keeps it. From code: SutraSwipe(row, 'right') opens a side, SutraSwipe(row) closes it.
+
+Options:
+
+- Left side: off: see below
+- Right side: off: see below
+- Full swipe: off: without `data-full`
+
+```html
+<ul class="su-list" data-corners>
+  <li class="su-swipe">
+    <div class="su-swipe-row"><button type="button" class="su-item"><span class="su-avatar" data-size="40" aria-hidden="true"><img src="../assets/samples/face-2.svg" alt="" draggable="false"></span><span class="su-item-words">Meera<small>Did you eat? Call me</small></span><span class="su-item-end">9:41</span></button></div>
+    <div class="su-swipe-acts" data-side="left" data-full><button type="button" data-do="read" data-tone="info"><svg aria-hidden="true"><use href="#icon-done_all"/></svg><span>Read</span></button><button type="button" data-do="pin" data-tone="brand"><svg aria-hidden="true"><use href="#icon-pin"/></svg><span>Pin</span></button></div>
+    <div class="su-swipe-acts" data-side="right" data-full><button type="button" data-do="archive" data-tone="neutral" data-gone><svg aria-hidden="true"><use href="#icon-archive"/></svg><span>Archive</span></button><button type="button" data-do="delete" data-tone="error" data-gone><svg aria-hidden="true"><use href="#icon-delete"/></svg><span>Delete</span></button></div>
+  </li>
+</ul>
+```
+
+Left side: off:
+
+```html
+<ul class="su-list" data-corners>
+  <li class="su-swipe">
+    <div class="su-swipe-row"><button type="button" class="su-item"><span class="su-avatar" data-size="40" aria-hidden="true"><img src="../assets/samples/face-2.svg" alt="" draggable="false"></span><span class="su-item-words">Meera<small>Did you eat? Call me</small></span><span class="su-item-end">9:41</span></button></div>
+    <div class="su-swipe-acts" data-side="right" data-full><button type="button" data-do="archive" data-tone="neutral" data-gone><svg aria-hidden="true"><use href="#icon-archive"/></svg><span>Archive</span></button><button type="button" data-do="delete" data-tone="error" data-gone><svg aria-hidden="true"><use href="#icon-delete"/></svg><span>Delete</span></button></div>
+  </li>
+</ul>
+```
+
+Right side: off:
+
+```html
+<ul class="su-list" data-corners>
+  <li class="su-swipe">
+    <div class="su-swipe-row"><button type="button" class="su-item"><span class="su-avatar" data-size="40" aria-hidden="true"><img src="../assets/samples/face-2.svg" alt="" draggable="false"></span><span class="su-item-words">Meera<small>Did you eat? Call me</small></span><span class="su-item-end">9:41</span></button></div>
+    <div class="su-swipe-acts" data-side="left" data-full><button type="button" data-do="read" data-tone="info"><svg aria-hidden="true"><use href="#icon-done_all"/></svg><span>Read</span></button><button type="button" data-do="pin" data-tone="brand"><svg aria-hidden="true"><use href="#icon-pin"/></svg><span>Pin</span></button></div>
+  </li>
+</ul>
+```
+
+Tokens: `--su-swipe-…`
+
+## Pull to refresh
+
+Pull a list down and it fetches what is new. Also called: reload update gesture list feed.
+
+Pull to refresh.  Pull a list down from its top and it fetches what is new. The .su-pull holds the mark and the .su-pull-list, which scrolls. data-state is pull, ready, busy or done, --y how far it is pulled in px, and --p how close that is to enough, from 0 to 1. There is also a button for people who don't pull. It shows when they reach it with the keyboard.
+Pull to refresh behaviour.  It works for every .su-pull, also ones added later: run SutraPull(element) for those. When it is pulled far enough and let go, or its button is pressed, it sends "pull:refresh". Fetch what is new, then call element.pull.done(), or element.pull.done('3 new') to say what came.
+element.pull.start() does the same from code. The words are in data-words, with a comma between them: while pulling, when it is enough, while fetching, and at the end.
+
+```html
+<div class="su-pull" data-words="Pull for gossip, Let go, Asking around, 1 new thing">
+  <button type="button" class="btn" data-type="secondary" data-size="sm"><span class="lab">Refresh</span></button>
+  <div class="su-pull-mark">
+    <span class="su-pull-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" pathLength="100"/><circle cx="12" cy="12" r="10.5" pathLength="100"/></svg><svg class="su-pull-way" aria-hidden="true"><use href="#icon-arrow_down"/></svg><svg class="su-pull-tick" aria-hidden="true"><use href="#icon-check"/></svg></span>
+    <span class="su-pull-words">Pull for gossip</span>
+  </div>
+  <div class="su-pull-list">
+    <ul class="su-list" data-plain>
+      <li><button type="button" class="su-item"><img src="your-pictures/record.jpg" alt="" draggable="false"><span class="su-item-words">Aisha made a playlist<small>Songs to avoid emails to</small></span></button></li>
+      <li><button type="button" class="su-item"><img src="your-pictures/sneakers.jpg" alt="" draggable="false"><span class="su-item-words">Your sneakers left the shop<small>They’re faster than you</small></span></button></li>
+      <li><button type="button" class="su-item"><img src="your-pictures/beach.jpg" alt="" draggable="false"><span class="su-item-words">Goa is ₹800 cheaper<small>So is your self-control</small></span></button></li>
+      <li><button type="button" class="su-item"><img src="your-pictures/biryani.jpg" alt="" draggable="false"><span class="su-item-words">Biryani is on its way<small>Act natural</small></span></button></li>
+      <li><button type="button" class="su-item"><img src="your-pictures/mountains.jpg" alt="" draggable="false"><span class="su-item-words">Dev added 41 photos<small>All of the same mountain</small></span></button></li>
+      <li><button type="button" class="su-item"><img src="your-pictures/chai.jpg" alt="" draggable="false"><span class="su-item-words">Chai at five?<small>Meera is asking. Say yes</small></span></button></li>
+    </ul>
+  </div>
+</div>
+```
+
+Tokens: `--su-pull-refresh-…`
+
 # Typing
 
 ## Text field
@@ -281,6 +359,41 @@ Options:
 
 Tokens: `--su-search-field-…`
 
+## File upload
+
+A place to drop files, with a row for each one. Also called: attach drop photo document input dropzone.
+
+File upload.  A place to drop files or choose them, and a row for each file.
+data-look="row" makes it one line. data-over is on it while files hang above it. A row is busy, done or failed (data-state on the .su-upload-file), and --p is how far it is, from 0 to 1.
+File upload behaviour.  Runs on every .field[data-upload]. For one added later, run SutraUpload(element). In a normal form the chosen files go along with it, and there is nothing else to do. With data-send your own code sends them. Listen for "upload:add" with { file, row }, then call element.upload.progress(row, 0.4), element.upload.done(row) or element.upload.fail(row, 'No internet'). "upload:again" with { file, row } asks to try once more.
+"upload:remove" with { file } comes when one is taken away.
+data-most="4" is how many files, data-max="5" how many MB each may be. The accept attribute of the input says which kinds. What doesn't fit is not added, and the help line says why.
+
+Options:
+
+- State: error: `aria-invalid="true"`; disabled: `data-disabled` `disabled`
+- Type: papers: `accept=".pdf"`
+- Look: row: `data-look="row"`
+
+```html
+<div class="field su-upload" data-upload data-send data-max="5" data-most="4" data-required>
+  <label class="field-label" for="example">Show us the damage</label>
+  <div class="su-upload-drop">
+    <svg aria-hidden="true"><use href="#icon-upload"/></svg>
+    <span><b>Add photos</b> or drop them here</span>
+    <small>JPG or PNG, up to 5 MB each</small>
+    <input type="file" id="example" name="example" accept="image/*" multiple aria-describedby="example-help">
+  </div>
+  <ul class="su-upload-list" aria-label="Your files"></ul>
+  <div class="field-foot">
+    <span class="field-help" id="example-help">Up to 4 photos</span>
+    <span class="field-error" id="example-error"><svg aria-hidden="true"><use href="#icon-info"/></svg>Add at least one photo</span>
+  </div>
+</div>
+```
+
+Tokens: `--su-file-upload-…`
+
 # Choosing
 
 ## Select
@@ -324,21 +437,43 @@ Tokens: `--su-select-…`
 
 ## Date picker
 
-Opens a calendar to choose a day, or a first and last day. Use it for bookings, deliveries and stays. Also called: calendar day range.
+Opens a calendar to choose a day, or a first and last day. Use it for bookings, deliveries and stays. Also called: calendar day range check in out nights trip booking period statement.
 
 Date picker.
-data-range on the field lets people choose a first and a last day.
+data-range on the field lets people choose a first and a last day. Put two .su-date-half buttons in the box to give each its own place, such as Check in and Check out. For ready ranges (data-quick) add chip.css too.
 Date picker behaviour. Runs on every .field[data-date].
-data-range: choose a first and a last day. data-min and data-max: "2026-12-26" or "today". data-week-start: 0 for Sunday, 1 for Monday (the default). Event: "date:change" with { value }: "2026-12-26", or ["2026-12-26", "2026-12-30"] for a range. It is empty after Clear. A hidden input in the field is kept up to date for forms. A range is written "2026-12-26/2026-12-30". Before sending a form, call element.field.check().
+data-range: choose a first and a last day. With two .su-date-half buttons in the box, such as Check in and Check out, each shows its own day, and a press on one changes that day.
+data-min and data-max: "2026-12-26" or "today". data-taken: days that can't be chosen, with a space between them. data-week-start: 0 for Sunday, 1 for Monday (the default). For a range: data-least and data-most say how long it may be. The two halves count nights, and with data-unit="day" days. A range can't run through a taken day.
+data-quick puts ready ranges on top, with a space between them: weekend, next-week, this-month, next-7, last-7 (or any number after next- and last-). Only those that are possible show. Event: "date:change" with { value }: "2026-12-26", or ["2026-12-26", "2026-12-30"] for a range, and then also { count }: how many nights or days. It is empty after Clear. A hidden input in the field is kept up to date for forms. A range is written "2026-12-26/2026-12-30". Before sending a form, call element.field.check().
 
 Options:
 
-- State: error: `aria-invalid="true"`; disabled: `disabled`
-- Range: on: `data-range`
-- Block past: on: `data-min="today"`
+- State: filled: `data-filled`; error: `aria-invalid="true"`; disabled: `disabled`
+- Type: one day: see below
+- Block past: off: without `data-min="today"`
+- Taken days: on: `data-taken="2027-01-17 2027-01-18 2027-01-19"`
+- Quick picks: on: `data-quick="weekend next-week"`
 
 ```html
-<div class="field" data-date data-required>
+<div class="field" data-date data-range data-min="today" data-required role="group" aria-labelledby="example-label">
+  <span class="field-label" id="example-label">When are you escaping?</span>
+  <div class="field-box">
+    <button type="button" class="su-date-half" id="example-from" aria-haspopup="dialog" aria-expanded="false" aria-describedby="example-help"><small>Check in</small><span>Add a day</span></button>
+    <svg aria-hidden="true"><use href="#icon-arrow_forward"/></svg>
+    <button type="button" class="su-date-half" id="example-to" aria-haspopup="dialog" aria-expanded="false" aria-describedby="example-help"><small>Check out</small><span>Add a day</span></button>
+    <input type="hidden" name="example">
+  </div>
+  <div class="field-foot">
+    <span class="field-help" id="example-help">Free cancellation, if your boss says no</span>
+    <span class="field-error" id="example-error"><svg aria-hidden="true"><use href="#icon-info"/></svg>Choose both days</span>
+  </div>
+</div>
+```
+
+Type: one day:
+
+```html
+<div class="field" data-date data-min="today" data-required>
   <label class="field-label" for="example" id="example-label">When are you coming?</label>
   <div class="field-box">
     <button type="button" class="field-input field-pick" id="example" aria-haspopup="dialog" aria-expanded="false"
@@ -1013,6 +1148,286 @@ Remove: on:
 
 Tokens: `--su-thumbnail-…`
 
+## Carousel
+
+Things side by side that you swipe through. Also called: slider slideshow gallery banner swipe scroll.
+
+Carousel.  Things side by side that you swipe through: photos, offers, cards. A slide holds a picture with words on it, or anything else, such as a card.
+data-show: "one" fills the width, "peek" shows the edge of the next one, "many" puts as many as fit, each --slide wide.
+data-ratio on the carousel gives the pictures their shape: "16/9", "4/3" or "1/1". data-auto="5" moves on by itself every 5 seconds, and then it needs the pause button.
+Carousel behaviour.  It works for every .su-carousel, also ones added later: run SutraCarousel(element) for those, or after adding slides. Swipe on a phone, drag with a mouse, press the arrows, or use the arrow keys. The empty .su-dots fills itself with a dot for each slide.
+data-auto="5" moves on every 5 seconds and starts again after the last. It waits while someone points at it, tabs into it or presses pause, when it is out of view, and for people who want less movement. SutraCarousel(element).go(2) shows the third slide. Event: "carousel:change" with { index }.
+
+Options:
+
+- In view: one: without `data-show="peek"`; many: see below
+- Shape: 4:3: `data-ratio="4/3"`; 1:1: `data-ratio="1/1"`
+- Pictures: music: `aria-label="Songs to do dishes to. 42 songs, 1 plate washed"` `aria-label="Long drive, no signal. 3 hours of the same chorus"` `aria-label="It’s my birthday. On repeat until somebody notices"`; offers: `aria-label="Half off biryani. Until midnight, or until it’s gone"` `aria-label="Run, they’re ₹1,999. Also good for walking slowly"` `aria-label="Buy one, share none. We won’t tell anyone"`
+- Arrows: off: see below
+- Dots: off: without `class="su-carousel-foot"` `class="su-dots"`
+- Words: off: without `class="su-carousel-words"`
+- By itself: on: see below
+
+```html
+<section class="su-carousel" aria-roledescription="carousel" aria-label="Picked for you" data-show="peek">
+  <div class="su-carousel-in">
+    <div class="su-carousel-rail" tabindex="0">
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Goa, again. From ₹4,200. Sand included"><img src="your-pictures/beach.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Goa, again</strong><span>From ₹4,200. Sand included</span></div></a></div>
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Manali, in socks. From ₹3,100. Bring a jumper"><img src="your-pictures/mountains.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Manali, in socks</strong><span>From ₹3,100. Bring a jumper</span></div></a></div>
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Your own balcony. Free. Nobody will ask for photos"><img src="your-pictures/chai.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Your own balcony</strong><span>Free. Nobody will ask for photos</span></div></a></div>
+    </div>
+    <button type="button" class="su-carousel-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+    <button type="button" class="su-carousel-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+  </div>
+  <div class="su-carousel-foot"><div class="su-dots" aria-hidden="true"></div></div>
+</section>
+```
+
+In view: many:
+
+```html
+<section class="su-carousel" aria-roledescription="carousel" aria-label="Picked for you" data-show="many">
+  <div class="su-carousel-in">
+    <div class="su-carousel-rail" tabindex="0">
+      <div class="su-carousel-slide"><article class="su-card"><div class="su-card-pic"><img src="your-pictures/sneakers.jpg" alt="" draggable="false"></div><div class="su-card-in"><div class="su-card-top"><button type="button" class="su-card-link">Fast feet</button></div><p>₹1,999</p></div></article></div>
+      <div class="su-carousel-slide"><article class="su-card"><div class="su-card-pic"><img src="your-pictures/record.jpg" alt="" draggable="false"></div><div class="su-card-in"><div class="su-card-top"><button type="button" class="su-card-link">Old songs</button></div><p>₹899</p></div></article></div>
+      <div class="su-carousel-slide"><article class="su-card"><div class="su-card-pic"><img src="your-pictures/beach.jpg" alt="" draggable="false"></div><div class="su-card-in"><div class="su-card-top"><button type="button" class="su-card-link">A weekend</button></div><p>₹4,200</p></div></article></div>
+      <div class="su-carousel-slide"><article class="su-card"><div class="su-card-pic"><img src="your-pictures/chai.jpg" alt="" draggable="false"></div><div class="su-card-in"><div class="su-card-top"><button type="button" class="su-card-link">The good chai</button></div><p>₹40</p></div></article></div>
+      <div class="su-carousel-slide"><article class="su-card"><div class="su-card-pic"><img src="your-pictures/cake.jpg" alt="" draggable="false"></div><div class="su-card-in"><div class="su-card-top"><button type="button" class="su-card-link">Regret, sliced</button></div><p>₹350</p></div></article></div>
+      <div class="su-carousel-slide"><article class="su-card"><div class="su-card-pic"><img src="your-pictures/mountains.jpg" alt="" draggable="false"></div><div class="su-card-in"><div class="su-card-top"><button type="button" class="su-card-link">Fresh air</button></div><p>Free</p></div></article></div>
+    </div>
+    <button type="button" class="su-carousel-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+    <button type="button" class="su-carousel-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+  </div>
+  <div class="su-carousel-foot"><div class="su-dots" aria-hidden="true"></div></div>
+</section>
+```
+
+Arrows: off:
+
+```html
+<section class="su-carousel" aria-roledescription="carousel" aria-label="Picked for you" data-show="peek">
+  <div class="su-carousel-in">
+    <div class="su-carousel-rail" tabindex="0">
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Goa, again. From ₹4,200. Sand included"><img src="your-pictures/beach.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Goa, again</strong><span>From ₹4,200. Sand included</span></div></a></div>
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Manali, in socks. From ₹3,100. Bring a jumper"><img src="your-pictures/mountains.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Manali, in socks</strong><span>From ₹3,100. Bring a jumper</span></div></a></div>
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Your own balcony. Free. Nobody will ask for photos"><img src="your-pictures/chai.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Your own balcony</strong><span>Free. Nobody will ask for photos</span></div></a></div>
+    </div>
+  </div>
+  <div class="su-carousel-foot"><div class="su-dots" aria-hidden="true"></div></div>
+</section>
+```
+
+By itself: on:
+
+```html
+<section class="su-carousel" aria-roledescription="carousel" aria-label="Picked for you" data-show="peek" data-auto="5">
+  <div class="su-carousel-in">
+    <div class="su-carousel-rail" tabindex="0">
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Goa, again. From ₹4,200. Sand included"><img src="your-pictures/beach.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Goa, again</strong><span>From ₹4,200. Sand included</span></div></a></div>
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Manali, in socks. From ₹3,100. Bring a jumper"><img src="your-pictures/mountains.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Manali, in socks</strong><span>From ₹3,100. Bring a jumper</span></div></a></div>
+      <div class="su-carousel-slide"><a class="su-carousel-pic" href="#" aria-label="Your own balcony. Free. Nobody will ask for photos"><img src="your-pictures/chai.jpg" alt="" draggable="false"><div class="su-carousel-words"><strong>Your own balcony</strong><span>Free. Nobody will ask for photos</span></div></a></div>
+    </div>
+    <button type="button" class="su-carousel-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+    <button type="button" class="su-carousel-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+  </div>
+  <div class="su-carousel-foot"><div class="su-dots" aria-hidden="true"></div><button type="button" class="su-x" data-pause aria-label="Pause"><svg aria-hidden="true"><use href="#icon-pause"/></svg></button></div>
+</section>
+```
+
+Tokens: `--su-carousel-…`
+
+## Image viewer
+
+A picture over the whole screen, with zoom. Also called: lightbox gallery photo zoom fullscreen picture.
+
+Image viewer.  Opens a picture over the whole screen, with the others one swipe away. It is a <dialog class="su-over" data-kind="viewer"> with one .su-panel: a top row, the pictures and, when there are many, small thumbnails to jump with. A button with data-opens="its id" and data-at="2" opens the third picture. The picture grows out of the button it came from, and goes back there.
+--i on the .su-viewer-track says which picture is in view, from 0.
+Image viewer behaviour. Swipe or use the arrow keys for the next picture. Double press, pinch, + and - zoom in; then drag to look around. Pull down or press Escape to close. From code: SutraView(dialog, 2) opens the third picture. Event: "view:change" with { index }.
+
+Options:
+
+- Pictures: shoes: see below; dinner: see below
+- Thumbnails: off: see below
+- Words: off: other words or numbers
+- Zoom buttons: off: see below
+
+```html
+<div class="su-thumbs">
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="0" aria-label="Day one, open"><span class="su-thumb-pic"><img src="your-pictures/beach.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="1" aria-label="Day three, open"><span class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="2" aria-label="Day four, open"><span class="su-thumb-pic"><img src="your-pictures/chai.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="3" aria-label="Day five, open"><span class="su-thumb-pic"><img src="your-pictures/ramen.jpg" alt=""></span></button>
+</div>
+
+<dialog class="su-over" data-kind="viewer" id="my-pictures" aria-label="Pictures">
+  <div class="su-panel" data-kind="viewer" tabindex="-1">
+    <div class="su-viewer-top">
+      <span class="su-viewer-count" aria-live="polite">1 of 4</span>
+      <button type="button" class="su-x" data-zoom="-1" aria-label="Zoom out" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-remove"/></svg></button>
+      <button type="button" class="su-x" data-zoom="1" aria-label="Zoom in"><svg aria-hidden="true"><use href="#icon-add"/></svg></button>
+      <button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="su-viewer-stage">
+      <div class="su-viewer-track">
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/beach.jpg" alt="Day one"></div><figcaption><strong>Day one</strong>Nobody has a sunburn yet.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/mountains.jpg" alt="Day three"></div><figcaption><strong>Day three</strong>We took a wrong turn. A good one.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/chai.jpg" alt="Day four"></div><figcaption><strong>Day four</strong>The best thing we did all week.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/ramen.jpg" alt="Day five"></div><figcaption><strong>Day five</strong>Yes, again.</figcaption></figure>
+      </div>
+      <button type="button" class="su-viewer-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+      <button type="button" class="su-viewer-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+    </div>
+    <div class="su-viewer-foot"><div class="su-thumbs" role="radiogroup" aria-label="Pictures">
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/beach.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day one" checked></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day three"></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/chai.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day four"></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/ramen.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day five"></div>
+    </div></div>
+  </div>
+</dialog>
+```
+
+Pictures: shoes:
+
+```html
+<div class="su-thumbs">
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="0" aria-label="From the side, open"><span class="su-thumb-pic"><img src="your-pictures/sneakers.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="1" aria-label="In the box, open"><span class="su-thumb-pic"><img src="your-pictures/record.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="2" aria-label="Outdoors, open"><span class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></span></button>
+</div>
+
+<dialog class="su-over" data-kind="viewer" id="my-pictures" aria-label="Pictures">
+  <div class="su-panel" data-kind="viewer" tabindex="-1">
+    <div class="su-viewer-top">
+      <span class="su-viewer-count" aria-live="polite">1 of 3</span>
+      <button type="button" class="su-x" data-zoom="-1" aria-label="Zoom out" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-remove"/></svg></button>
+      <button type="button" class="su-x" data-zoom="1" aria-label="Zoom in"><svg aria-hidden="true"><use href="#icon-add"/></svg></button>
+      <button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="su-viewer-stage">
+      <div class="su-viewer-track">
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/sneakers.jpg" alt="From the side"></div><figcaption><strong>From the side</strong>The good side.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/record.jpg" alt="In the box"></div><figcaption><strong>In the box</strong>Not included. We just like it.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/mountains.jpg" alt="Outdoors"></div><figcaption><strong>Outdoors</strong>They claim to be waterproof.</figcaption></figure>
+      </div>
+      <button type="button" class="su-viewer-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+      <button type="button" class="su-viewer-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+    </div>
+    <div class="su-viewer-foot"><div class="su-thumbs" role="radiogroup" aria-label="Pictures">
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/sneakers.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="From the side" checked></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/record.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="In the box"></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Outdoors"></div>
+    </div></div>
+  </div>
+</dialog>
+```
+
+Pictures: dinner:
+
+```html
+<div class="su-thumbs">
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="0" aria-label="Before, open"><span class="su-thumb-pic"><img src="your-pictures/biryani.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="1" aria-label="Also before, open"><span class="su-thumb-pic"><img src="your-pictures/pizza.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="2" aria-label="After, open"><span class="su-thumb-pic"><img src="your-pictures/cake.jpg" alt=""></span></button>
+</div>
+
+<dialog class="su-over" data-kind="viewer" id="my-pictures" aria-label="Pictures">
+  <div class="su-panel" data-kind="viewer" tabindex="-1">
+    <div class="su-viewer-top">
+      <span class="su-viewer-count" aria-live="polite">1 of 3</span>
+      <button type="button" class="su-x" data-zoom="-1" aria-label="Zoom out" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-remove"/></svg></button>
+      <button type="button" class="su-x" data-zoom="1" aria-label="Zoom in"><svg aria-hidden="true"><use href="#icon-add"/></svg></button>
+      <button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="su-viewer-stage">
+      <div class="su-viewer-track">
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/biryani.jpg" alt="Before"></div><figcaption><strong>Before</strong>So much hope.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/pizza.jpg" alt="Also before"></div><figcaption><strong>Also before</strong>We were hungry.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/cake.jpg" alt="After"></div><figcaption><strong>After</strong>No regrets. One regret.</figcaption></figure>
+      </div>
+      <button type="button" class="su-viewer-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+      <button type="button" class="su-viewer-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+    </div>
+    <div class="su-viewer-foot"><div class="su-thumbs" role="radiogroup" aria-label="Pictures">
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/biryani.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Before" checked></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/pizza.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Also before"></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/cake.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="After"></div>
+    </div></div>
+  </div>
+</dialog>
+```
+
+Thumbnails: off:
+
+```html
+<div class="su-thumbs">
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="0" aria-label="Day one, open"><span class="su-thumb-pic"><img src="your-pictures/beach.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="1" aria-label="Day three, open"><span class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="2" aria-label="Day four, open"><span class="su-thumb-pic"><img src="your-pictures/chai.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="3" aria-label="Day five, open"><span class="su-thumb-pic"><img src="your-pictures/ramen.jpg" alt=""></span></button>
+</div>
+
+<dialog class="su-over" data-kind="viewer" id="my-pictures" aria-label="Pictures">
+  <div class="su-panel" data-kind="viewer" tabindex="-1">
+    <div class="su-viewer-top">
+      <span class="su-viewer-count" aria-live="polite">1 of 4</span>
+      <button type="button" class="su-x" data-zoom="-1" aria-label="Zoom out" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-remove"/></svg></button>
+      <button type="button" class="su-x" data-zoom="1" aria-label="Zoom in"><svg aria-hidden="true"><use href="#icon-add"/></svg></button>
+      <button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="su-viewer-stage">
+      <div class="su-viewer-track">
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/beach.jpg" alt="Day one"></div><figcaption><strong>Day one</strong>Nobody has a sunburn yet.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/mountains.jpg" alt="Day three"></div><figcaption><strong>Day three</strong>We took a wrong turn. A good one.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/chai.jpg" alt="Day four"></div><figcaption><strong>Day four</strong>The best thing we did all week.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/ramen.jpg" alt="Day five"></div><figcaption><strong>Day five</strong>Yes, again.</figcaption></figure>
+      </div>
+      <button type="button" class="su-viewer-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+      <button type="button" class="su-viewer-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+    </div>
+  </div>
+</dialog>
+```
+
+Zoom buttons: off:
+
+```html
+<div class="su-thumbs">
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="0" aria-label="Day one, open"><span class="su-thumb-pic"><img src="your-pictures/beach.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="1" aria-label="Day three, open"><span class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="2" aria-label="Day four, open"><span class="su-thumb-pic"><img src="your-pictures/chai.jpg" alt=""></span></button>
+  <button type="button" class="su-thumb" data-size="large" data-opens="my-pictures" data-at="3" aria-label="Day five, open"><span class="su-thumb-pic"><img src="your-pictures/ramen.jpg" alt=""></span></button>
+</div>
+
+<dialog class="su-over" data-kind="viewer" id="my-pictures" aria-label="Pictures">
+  <div class="su-panel" data-kind="viewer" tabindex="-1">
+    <div class="su-viewer-top">
+      <span class="su-viewer-count" aria-live="polite">1 of 4</span>
+      <button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="su-viewer-stage">
+      <div class="su-viewer-track">
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/beach.jpg" alt="Day one"></div><figcaption><strong>Day one</strong>Nobody has a sunburn yet.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/mountains.jpg" alt="Day three"></div><figcaption><strong>Day three</strong>We took a wrong turn. A good one.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/chai.jpg" alt="Day four"></div><figcaption><strong>Day four</strong>The best thing we did all week.</figcaption></figure>
+        <figure class="su-viewer-slide"><div class="su-viewer-pic"><img src="your-pictures/ramen.jpg" alt="Day five"></div><figcaption><strong>Day five</strong>Yes, again.</figcaption></figure>
+      </div>
+      <button type="button" class="su-viewer-go" data-go="-1" aria-label="Previous" aria-disabled="true"><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+      <button type="button" class="su-viewer-go" data-go="1" aria-label="Next"><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+    </div>
+    <div class="su-viewer-foot"><div class="su-thumbs" role="radiogroup" aria-label="Pictures">
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/beach.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day one" checked></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/mountains.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day three"></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/chai.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day four"></div>
+      <div class="su-thumb" data-size="small"><div class="su-thumb-pic"><img src="your-pictures/ramen.jpg" alt=""></div><input type="radio" name="my-pictures-at" aria-label="Day five"></div>
+    </div></div>
+  </div>
+</dialog>
+```
+
+Tokens: `--su-image-viewer-…`
+
 # Content
 
 ## Card
@@ -1216,6 +1631,50 @@ Type: overview:
 ```
 
 Tokens: `--su-rating-…`
+
+## Chart
+
+Numbers as bars, a line or a donut. Also called: graph bars line donut pie spending analytics sparkline.
+
+Chart.  Numbers as bars, a line or a donut. The numbers are in a table inside, so they can also be read without the drawing: chart.js draws them.
+data-kind: "bar", "line", "donut", or "spark", a small line without words. With two or more columns, bars stand side by side and lines cross, and a legend appears.
+data-before and data-after add words around a number, such as ₹ or km. data-goal="800" with data-goal-name="Budget" draws a line to stay under or to reach. Colours always come in the same order: 1 to 4, and grey for the rest. Never more than five. The height of the drawing is --tall.
+Chart behaviour.  It works for every .su-chart, also ones added later: run SutraChart(element) for those, or after changing its table or attributes. The drawing moves to the new numbers. Point at it, press it or use the arrow keys to read one place. Event: "chart:point" with { index, label, values }, and index -1 when nothing is pointed at.
+
+Options:
+
+- Type: line: `data-kind="line"`; donut: see below; spark: `data-kind="spark"`
+- Numbers: steps: `data-tone="info"`
+- Two weeks: on: other words or numbers
+- Goal line: on: `data-goal="800"` `data-goal-name="Budget"`
+- Total: off: without `class="su-badge"` `data-tone="success"`
+- On a card: off: without `data-boxed`
+
+```html
+<figure class="su-chart" data-kind="bar" data-boxed data-before="₹">
+  <figcaption><span>Spent this week</span><strong>₹4,820</strong><span class="su-badge" data-tone="success"><span>12% less</span></span></figcaption>
+  <table>
+    <caption>Spent this week</caption>
+    <thead><tr><th>Day</th><th>Spent</th></tr></thead>
+    <tbody><tr><td>Mon</td><td>320</td></tr><tr><td>Tue</td><td>540</td></tr><tr><td>Wed</td><td>210</td></tr><tr><td>Thu</td><td>690</td></tr><tr><td>Fri</td><td>1240</td></tr><tr><td>Sat</td><td>1430</td></tr><tr><td>Sun</td><td>390</td></tr></tbody>
+  </table>
+</figure>
+```
+
+Type: donut:
+
+```html
+<figure class="su-chart" data-kind="donut" data-boxed data-before="₹">
+  <figcaption><span>Where it went</span><strong>₹30,819</strong></figcaption>
+  <table>
+    <caption>Where it went</caption>
+    <thead><tr><th>What</th><th>Spent</th></tr></thead>
+    <tbody><tr><td>Food</td><td>8400</td></tr><tr><td>Rent</td><td>14000</td></tr><tr><td>Trips</td><td>5200</td></tr><tr><td>Songs</td><td>119</td></tr><tr><td>No idea</td><td>3100</td></tr></tbody>
+  </table>
+</figure>
+```
+
+Tokens: `--su-chart-…`
 
 ## Empty state
 
@@ -1822,6 +2281,39 @@ Tokens: `--su-chat-…`
 
 # Finding the way
 
+## Tabs
+
+Parts of one page that take turns. Also called: tab panel section switch views.
+
+Tabs.  Parts of one page that take turns, such as About, Reviews and Photos. To switch between whole screens of an app, use a tab bar. The box holds a list of buttons with role="tab", then a panel for each with role="tabpanel". The panels that wait are hidden.
+data-size="small" is for tight places. data-wide shares the whole width. More tabs than fit can be scrolled sideways.
+Tabs behaviour.  It works for every .su-tabset, also ones added later: run SutraTabs(element) for those, and SutraTabs(element, 1) to open the second tab. Arrow keys, Home and End move between the tabs. The panels follow aria-controls. Event: "tabs:change" with { index, id }, the id of the panel that is now open.
+
+Options:
+
+- State: disabled: `disabled`
+- Size: small: `data-size="small"`
+- Icons: on: with the `<svg>` icon
+- Numbers: off: without `class="su-count"` `data-tone="brand"` `data-tone="neutral"`
+- Full width: on: `data-wide`
+
+```html
+<div class="su-tabset">
+  <div class="su-tabset-list" role="tablist" aria-label="About this flat">
+    <button type="button" class="su-tabset-tab" role="tab" id="example-tab-1" aria-controls="example-1" aria-selected="true"><span>About</span></button>
+    <button type="button" class="su-tabset-tab" role="tab" id="example-tab-2" aria-controls="example-2" aria-selected="false"><span>Reviews</span><span class="su-count" data-tone="brand">48</span></button>
+    <button type="button" class="su-tabset-tab" role="tab" id="example-tab-3" aria-controls="example-3" aria-selected="false"><span>Photos</span><span class="su-count" data-tone="neutral">12</span></button>
+  </div>
+  <div class="su-tabset-panels">
+    <div class="su-tabset-panel" role="tabpanel" id="example-1" aria-labelledby="example-tab-1" tabindex="0">Two beds, one balcony, and a neighbour with strong opinions about your music.</div>
+    <div class="su-tabset-panel" role="tabpanel" id="example-2" aria-labelledby="example-tab-2" tabindex="0" hidden>People love the sofa. One person married it.</div>
+    <div class="su-tabset-panel" role="tabpanel" id="example-3" aria-labelledby="example-tab-3" tabindex="0" hidden>Twelve photos. The cat is in eleven of them.</div>
+  </div>
+</div>
+```
+
+Tokens: `--su-tabs-…`
+
 ## Tab bar
 
 The main places in an app, at the bottom of the screen. Three to five of them. Also called: bottom navigation tabs.
@@ -2081,7 +2573,7 @@ Tokens: `--su-dialog-…`
 
 ## Bottom sheet
 
-Slides up from the bottom with more to choose or read. Also called: modal drawer pop-up popup.
+Slides up from the bottom with more to choose or read. Also called: modal drawer pop-up popup filter refine sort narrow.
 
 Dialog, bottom sheet, side sheet and action sheet.  overlay.js opens them. <dialog class="su-over" data-kind="dialog | bottom | side | action"> covers the whole screen and holds one .su-panel. A <span class="su-panel-icon"> with an icon, first in the panel, puts everything in the middle.
 Opens the dialog and the sheets. They cover the whole website, wherever they are in the page. A button with data-opens="id" opens the <dialog class="su-over" id="id">. Buttons inside with data-shut close it; data-shut="yes" says what was pressed. Escape, pressing outside and pulling the sheet away also close it. data-stay on the dialog turns those off. From code: SutraOpen(dialog) and SutraClose(dialog, 'why'). Events: "over:open" and "over:close" with { why }; preventDefault() on the second keeps it open.
@@ -2110,18 +2602,20 @@ Options:
 Type: filters:
 
 ```html
-<button type="button" class="btn" data-type="secondary" data-size="md" data-opens="my-sheet"><span class="lab">Open bottom sheet</span></button>
+<button type="button" class="btn su-filter-open" data-type="secondary" data-size="md" data-opens="my-sheet" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-tune"/></svg><span class="lab">Filters</span><span class="su-count" data-tone="brand" data-value="0">0</span></button>
 
 <dialog class="su-over" data-kind="bottom" id="my-sheet" aria-labelledby="my-sheet-title">
-  <div class="su-panel" data-kind="bottom">
+  <form class="su-panel su-filter" data-kind="bottom">
     <div class="su-panel-grip" data-pull></div>
-    <div class="su-panel-top" data-pull>
-      <h2 class="su-panel-title" id="my-sheet-title">Narrow it down</h2>
-      <button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    <div class="su-panel-top" data-pull><h2 class="su-panel-title" id="my-sheet-title">Narrow it down</h2><button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+    <div class="su-panel-body">
+      <fieldset class="su-filter-part"><legend>Sort by</legend><div class="su-chips"><label class="su-chip"><input type="radio" name="sort" value="For you" checked><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>For you</span></label><label class="su-chip"><input type="radio" name="sort" value="Nearest"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Nearest</span></label><label class="su-chip"><input type="radio" name="sort" value="Cheapest"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Cheapest</span></label></div></fieldset>
+      <fieldset class="su-filter-part"><legend>Mood</legend><div class="su-chips"><label class="su-chip"><input type="checkbox" name="mood" value="Comfort"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Comfort</span></label><label class="su-chip"><input type="checkbox" name="mood" value="Healthy-ish"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Healthy-ish</span></label><label class="su-chip"><input type="checkbox" name="mood" value="Cheat day"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Cheat day</span></label><label class="su-chip"><input type="checkbox" name="mood" value="Broke"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Broke</span></label></div></fieldset>
+      <fieldset class="su-filter-part"><div class="field" data-slide data-before="₹"><div class="su-slide-top"><span class="field-label">At most, for one</span><output></output></div><div class="su-slide"><div class="su-slide-track"></div><input type="range" name="price" min="0" max="1000" step="50" value="1000" aria-label="At most, for one"><span class="su-slide-knob"></span></div></div></fieldset>
+      <fieldset class="su-filter-part"><legend>Time</legend><div class="su-chips"><label class="su-chip"><input type="checkbox" name="time" value="Under 30 min"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Under 30 min</span></label><label class="su-chip"><input type="checkbox" name="time" value="I can wait"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>I can wait</span></label></div></fieldset>
     </div>
-    <div class="su-panel-body">What goes in the sheet</div>
-    <div class="su-panel-foot" data-wide><button type="button" class="btn" data-type="primary" data-size="md" data-shut="done"><span class="lab">Clear all</span></button><button type="button" class="btn" data-type="secondary" data-size="md" data-shut="done"><span class="lab">Show 24 places</span></button></div>
-  </div>
+    <div class="su-panel-foot" data-wide><button type="button" class="btn" data-type="primary" data-size="md" data-wipe><span class="lab">Clear all</span></button><button type="submit" class="btn" data-type="secondary" data-size="md"><span class="lab">Show <span data-total data-roll="24">24</span> places</span></button></div>
+  </form>
 </dialog>
 ```
 
@@ -2147,14 +2641,14 @@ Tokens: `--su-bottom-sheet-…`
 
 ## Side sheet
 
-Slides in from the side, for a cart, news or filters. Also called: drawer panel modal.
+Slides in from the side, for a cart, news or filters. Also called: drawer panel modal filter refine narrow.
 
 Dialog, bottom sheet, side sheet and action sheet.  overlay.js opens them. <dialog class="su-over" data-kind="dialog | bottom | side | action"> covers the whole screen and holds one .su-panel. A <span class="su-panel-icon"> with an icon, first in the panel, puts everything in the middle.
 Opens the dialog and the sheets. They cover the whole website, wherever they are in the page. A button with data-opens="id" opens the <dialog class="su-over" id="id">. Buttons inside with data-shut close it; data-shut="yes" says what was pressed. Escape, pressing outside and pulling the sheet away also close it. data-stay on the dialog turns those off. From code: SutraOpen(dialog) and SutraClose(dialog, 'why'). Events: "over:open" and "over:close" with { why }; preventDefault() on the second keeps it open.
 
 Options:
 
-- Type: news: `data-type="primary"`
+- Type: news: `data-type="primary"`; filters: see below
 - Side: left: `data-side="left"`
 - Button at the bottom: off: see below
 
@@ -2167,6 +2661,25 @@ Options:
     <div class="su-panel-body">What goes in the sheet</div>
     <div class="su-panel-foot" data-wide><button type="button" class="btn" data-type="secondary" data-size="md" data-shut="done"><span class="lab">Pay ₹1,020</span></button></div>
   </div>
+</dialog>
+```
+
+Type: filters:
+
+```html
+<button type="button" class="btn su-filter-open" data-type="secondary" data-size="md" data-opens="my-sheet" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-tune"/></svg><span class="lab">Filters</span><span class="su-count" data-tone="brand" data-value="0">0</span></button>
+
+<dialog class="su-over" data-kind="side" id="my-sheet" aria-labelledby="my-sheet-title">
+  <form class="su-panel su-filter" data-kind="side">
+    <div class="su-panel-top" data-pull><h2 class="su-panel-title" id="my-sheet-title">Narrow it down</h2><button type="button" class="su-x" data-shut="close" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+    <div class="su-panel-body">
+      <fieldset class="su-filter-part"><legend>Sort by</legend><div class="su-chips"><label class="su-chip"><input type="radio" name="sort" value="For you" checked><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>For you</span></label><label class="su-chip"><input type="radio" name="sort" value="Nearest"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Nearest</span></label><label class="su-chip"><input type="radio" name="sort" value="Cheapest"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Cheapest</span></label></div></fieldset>
+      <fieldset class="su-filter-part"><legend>Mood</legend><div class="su-chips"><label class="su-chip"><input type="checkbox" name="mood" value="Comfort"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Comfort</span></label><label class="su-chip"><input type="checkbox" name="mood" value="Healthy-ish"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Healthy-ish</span></label><label class="su-chip"><input type="checkbox" name="mood" value="Cheat day"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Cheat day</span></label><label class="su-chip"><input type="checkbox" name="mood" value="Broke"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Broke</span></label></div></fieldset>
+      <fieldset class="su-filter-part"><div class="field" data-slide data-before="₹"><div class="su-slide-top"><span class="field-label">At most, for one</span><output></output></div><div class="su-slide"><div class="su-slide-track"></div><input type="range" name="price" min="0" max="1000" step="50" value="1000" aria-label="At most, for one"><span class="su-slide-knob"></span></div></div></fieldset>
+      <fieldset class="su-filter-part"><legend>Time</legend><div class="su-chips"><label class="su-chip"><input type="checkbox" name="time" value="Under 30 min"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>Under 30 min</span></label><label class="su-chip"><input type="checkbox" name="time" value="I can wait"><svg class="su-chip-tick" aria-hidden="true"><use href="#icon-check"/></svg><span>I can wait</span></label></div></fieldset>
+    </div>
+    <div class="su-panel-foot" data-wide><button type="button" class="btn" data-type="primary" data-size="md" data-wipe><span class="lab">Clear all</span></button><button type="submit" class="btn" data-type="secondary" data-size="md"><span class="lab">Show <span data-total data-roll="24">24</span> places</span></button></div>
+  </form>
 </dialog>
 ```
 

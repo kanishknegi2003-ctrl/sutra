@@ -1,11 +1,11 @@
 {
   "name": "usesutra",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "MIT",
   "author": "Kanishk Negi",
   "repository": { "type": "git", "url": "git+https://github.com/kanishknegi2003-ctrl/sutra.git", "directory": "package" },
   "homepage": "https://usesutra.vercel.app",
-  "description": "Sutra: tokens and 81 components in plain HTML, CSS and JavaScript.",
+  "description": "Sutra: tokens and 88 components in plain HTML, CSS and JavaScript.",
   "main": "dist/sutra.js",
   "style": "dist/sutra.css",
   "unpkg": "dist/sutra.js",

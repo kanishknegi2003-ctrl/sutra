@@ -1,0 +1,24 @@
+/* Pull to refresh. Add it after shared.css and progress.css. Pull a list down from its top and it fetches what is new.
+   The .su-pull holds the mark and the .su-pull-list, which scrolls. data-state is pull, ready, busy or done, --y how far it is pulled in px, and --p how close that is to enough, from 0 to 1.
+   There is also a button for people who don't pull. It shows when they reach it with the keyboard. */
+@property --y{syntax:'<length>';inherits:true;initial-value:0px}
+.su-pull{--y:0px;--p:0;position:relative;min-height:0;overflow:hidden;overflow:clip;color:var(--su-ink,var(--su-pull-refresh-text-color-default));font:var(--su-font-component-weight) var(--su-pull-refresh-text-font-size)/var(--su-pull-refresh-text-line-height) var(--su-font-component-family);-webkit-font-smoothing:antialiased;transition:--y var(--su-expand)}
+.su-pull[data-held]{transition:none;user-select:none;-webkit-user-select:none;cursor:grabbing}
+.su-pull-list{height:100%;overflow:auto;overscroll-behavior-y:contain;scrollbar-width:none;transform:translateY(var(--y))}.su-pull-list::-webkit-scrollbar{display:none}
+.su-pull-mark{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:center;gap:var(--su-pull-refresh-gap);height:var(--su-pull-refresh-height);transform:translateY(calc((var(--y) - var(--su-pull-refresh-height))/2));opacity:var(--p);color:var(--su-note,var(--su-pull-refresh-text-color-second));pointer-events:none;transition:opacity .2s}
+.su-pull:is([data-state=busy],[data-state=done]) .su-pull-mark{opacity:1}
+/* The ring closes as you pull, then turns while it waits, and becomes a tick. */
+.su-pull-ring{position:relative;flex:none;display:grid;place-items:center;width:var(--su-pull-refresh-ring-size);height:var(--su-pull-refresh-ring-size);color:var(--su-pull-refresh-ring-fill)}
+.su-pull-ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.su-pull-ring .su-pull-way{inset:4px;width:16px;height:16px;transition:transform .3s var(--su-ease),opacity .2s}
+.su-pull-ring circle{fill:none;stroke:var(--su-rail,var(--su-pull-refresh-ring-rail));stroke-width:2.5}
+.su-pull-ring circle+circle{stroke:currentColor;stroke-linecap:round;stroke-dasharray:100 200;stroke-dashoffset:calc(100 - 100*var(--p));transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .3s var(--su-ease),stroke .2s}
+.su-pull[data-held] .su-pull-ring circle+circle{transition:none}
+.su-pull[data-state=ready] .su-pull-way{transform:rotate(180deg)}
+.su-pull[data-state=busy] .su-pull-ring>svg:first-child{animation:su-pull-turn var(--su-spin) infinite}.su-pull[data-state=busy] .su-pull-ring circle+circle{stroke-dashoffset:70}.su-pull[data-state=busy] .su-pull-way{opacity:0;transform:scale(.4)}
+.su-pull-ring .su-pull-tick{inset:3px;width:18px;height:18px;opacity:0;transform:scale(.4);transition:transform .3s var(--su-ease),opacity .2s}
+.su-pull[data-state=done] .su-pull-ring{color:var(--su-pull-refresh-ring-done)}.su-pull[data-state=done] .su-pull-ring circle+circle{stroke-dashoffset:0}.su-pull[data-state=done] .su-pull-way{opacity:0}.su-pull[data-state=done] .su-pull-tick{opacity:1;transform:none}
+@keyframes su-pull-turn{to{transform:rotate(1turn)}}
+.su-pull-words{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-pull>.btn{position:absolute;z-index:2;top:var(--su-space-8);left:50%;transform:translate(-50%,-64px);transition:transform var(--su-expand)}.su-pull>.btn:focus-visible{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.su-pull{transition:none}.su-pull[data-state=busy] .su-pull-ring>svg:first-child{animation-duration:3s}}

@@ -1,6 +1,9 @@
 /* Date picker behaviour. Runs on every .field[data-date].
-   data-range: choose a first and a last day. data-min and data-max: "2026-12-26" or "today". data-week-start: 0 for Sunday, 1 for Monday (the default).
-   Event: "date:change" with { value }: "2026-12-26", or ["2026-12-26", "2026-12-30"] for a range. It is empty after Clear.
+   data-range: choose a first and a last day. With two .su-date-half buttons in the box, such as Check in and Check out, each shows its own day, and a press on one changes that day.
+   data-min and data-max: "2026-12-26" or "today". data-taken: days that can't be chosen, with a space between them. data-week-start: 0 for Sunday, 1 for Monday (the default).
+   For a range: data-least and data-most say how long it may be. The two halves count nights, and with data-unit="day" days. A range can't run through a taken day.
+   data-quick puts ready ranges on top, with a space between them: weekend, next-week, this-month, next-7, last-7 (or any number after next- and last-). Only those that are possible show.
+   Event: "date:change" with { value }: "2026-12-26", or ["2026-12-26", "2026-12-30"] for a range, and then also { count }: how many nights or days. It is empty after Clear.
    A hidden input in the field is kept up to date for forms. A range is written "2026-12-26/2026-12-30".
    Before sending a form, call element.field.check(). */
 (() => {
@@ -14,6 +17,7 @@
   const addMonths = (s, n) => { const d = date(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
   const short = (s, year = true) => { const d = date(s); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
   const span = (a, b) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${date(a).getDate()} to ${short(b)}` : `${short(a, a.slice(0, 4) !== b.slice(0, 4))} to ${short(b)}`;
+  const near = s => `${DAYS[date(s).getDay()].slice(0, 3)}, ${short(s, false)}`;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const icon = id => `<svg aria-hidden="true"><use href="#icon-${id}"/></svg>`;
 
@@ -28,23 +32,30 @@
   }
 
   function picker(root) {
-    const button = root.querySelector('.field-pick'), shown = root.querySelector('.field-value'), store = root.querySelector('input[type=hidden]');
-    const help = root.querySelector('.field-help'), error = root.querySelector('.field-error'), hint = shown.textContent;
+    const halves = [...root.querySelectorAll('.su-date-half')], buttons = halves.length ? halves : [root.querySelector('.field-pick')], button = buttons[0];
+    const shown = halves.length ? halves.map(h => h.querySelector('span')) : [root.querySelector('.field-value')], hints = shown.map(s => s.textContent), store = root.querySelector('input[type=hidden]');
+    const help = root.querySelector('.field-help'), error = root.querySelector('.field-error');
     const pop = document.createElement('div');
     pop.className = 'date-pop';
     pop.id = `${button.id}-calendar`;
     pop.setAttribute('role', 'dialog');
-    pop.innerHTML = `<div class="date-head"><button type="button" class="date-title"><span aria-live="polite"></span>${icon('down')}</button><button type="button" data-go="-1">${icon('left')}</button><button type="button" data-go="1">${icon('right')}</button></div><div class="date-week" aria-hidden="true"></div><div class="date-body"></div><div class="date-end"><button type="button" data-do="clear">Clear</button><button type="button" data-do="today">Today</button></div>`;
+    pop.innerHTML = `<div class="su-date-quick" hidden></div><div class="date-head"><button type="button" class="date-title"><span aria-live="polite"></span>${icon('down')}</button><button type="button" data-go="-1">${icon('left')}</button><button type="button" data-go="1">${icon('right')}</button></div><div class="date-week" aria-hidden="true"></div><div class="date-body"></div><div class="date-end"><button type="button" data-do="clear">Clear</button><output class="su-date-count" aria-live="polite"></output><button type="button" data-do="today">Today</button></div>`;
     root.querySelector('.field-box').append(pop);
-    button.setAttribute('aria-controls', pop.id);
+    buttons.forEach(b => b.setAttribute('aria-controls', pop.id));
     const title = pop.querySelector('.date-title'), words = title.firstChild, body = pop.querySelector('.date-body'), week = pop.querySelector('.date-week');
-    const [back, on] = pop.querySelectorAll('[data-go]'), clear = pop.querySelector('[data-do=clear]'), now = pop.querySelector('[data-do=today]');
+    const [back, on] = pop.querySelectorAll('[data-go]'), clear = pop.querySelector('[data-do=clear]'), now = pop.querySelector('[data-do=today]'), quick = pop.querySelector('.su-date-quick'), sum = pop.querySelector('.su-date-count');
     let value = [], first = '', over = '', at = today(), view = 'days', page, key;
 
     const range = () => root.hasAttribute('data-range'), isOpen = () => root.hasAttribute('data-open');
     const edge = name => { const v = root.dataset[name]; return v === 'today' ? today() : v || ''; };
     const starts = () => Number(root.dataset.weekStart ?? 1);
     const off = s => (edge('min') && s < edge('min')) || (edge('max') && s > edge('max')); // Works for days, and for months and years below.
+    // Nights are counted between two days, days with both of them.
+    const nights = () => halves.length > 0 && root.dataset.unit !== 'day', taken = () => (root.dataset.taken || '').split(/\s+/).filter(Boolean);
+    const size = (a, b) => Math.round((date(b) - date(a)) / 864e5) + (nights() ? 0 : 1);
+    const fits = (a, b) => !off(a) && !off(b) && size(a, b) >= Number(root.dataset.least || 1) && size(a, b) <= Number(root.dataset.most || Infinity) && !taken().some(t => t >= a && (nights() ? t < b : t <= b));
+    // While the last day is chosen, a day that would make the range too long, or run through a taken one, can't be used.
+    const stop = s => off(s) || (range() && first ? !fits(...[first, s].sort()) : taken().includes(s));
     const offPart = s => (edge('min') && s < edge('min').slice(0, s.length)) || (edge('max') && s > edge('max').slice(0, s.length));
     const keep = s => edge('min') && s < edge('min') ? edge('min') : edge('max') && s > edge('max') ? edge('max') : s;
     const block = (el, yes) => { if (yes) el.setAttribute('aria-disabled', 'true'); else el.removeAttribute('aria-disabled'); };
@@ -55,24 +66,42 @@
     const step = (s, n) => view === 'days' ? addDays(s, n) : addMonths(s, view === 'months' ? n : n * 12);
     const turn = (s, n) => addMonths(s, n * { days: 1, months: 12, years: 144 }[view]);
 
-    function show(quick) {
-      const text = first ? `${short(first)} to …` : !value.length ? root.dataset.hint || hint : range() ? span(...value) : `${DAYS[date(value[0]).getDay()].slice(0, 3)}, ${short(value[0])}`;
-      say(shown, text, quick);
+    function show(fast) {
+      const half = first ? 1 : 0;
+      const text = halves.length ? '' : first ? `${short(first)} to …` : !value.length ? root.dataset.hint || hints[0] : range() ? span(...value) : `${DAYS[date(value[0]).getDay()].slice(0, 3)}, ${short(value[0])}`;
+      shown.forEach((el, i) => say(el, halves.length ? (s => s ? near(s) : hints[i])(first ? [first, ''][i] : value[i]) : text, fast));
+      halves.forEach((h, i) => { h.toggleAttribute('data-filled', !!(first ? !i : value[i])); h.toggleAttribute('data-now', isOpen() && half === i); });
+      sum.textContent = !halves.length ? '' : first ? 'And the last day' : value.length ? (n => `${n} ${nights() ? 'night' : 'day'}${n === 1 ? '' : 's'}`)(size(...value)) : '';
+      quick.querySelectorAll('button').forEach(q => q.setAttribute('aria-pressed', !first && q.dataset.from === value[0] && q.dataset.to === value[1]));
       root.toggleAttribute('data-filled', !!(first || value.length));
       if (store) store.value = value.join('/');
       block(clear, !first && !value.length);
-      block(now, off(today()));
+      block(now, stop(today()));
     }
     const mark = bad => {
-      button.setAttribute('aria-invalid', bad);
       const by = bad ? error : help;
-      if (by) button.setAttribute('aria-describedby', by.id);
+      buttons.forEach(b => { b.setAttribute('aria-invalid', bad); if (by) b.setAttribute('aria-describedby', by.id); });
     };
     const check = () => { mark(root.hasAttribute('data-required') && !value.length); return button.getAttribute('aria-invalid') !== 'true'; };
 
+    // The ready ranges.
+    function ready(name) {
+      const t = today(), d = date(t).getDay(), more = nights() ? 0 : 1, [, way, n] = name.match(/^(next|last)-(\d+)$/) || [];
+      if (way === 'next') return [`Next ${n} days`, t, addDays(t, n - more)];
+      if (way) return [`Last ${n} days`, addDays(t, 1 - n), t];
+      if (name === 'weekend') { const f = addDays(t, (5 - d + 7) % 7); return ['Weekend', f, addDays(f, 2)]; }
+      if (name === 'next-week') { const m = addDays(t, (8 - d) % 7 || 7); return ['Next week', m, addDays(m, 7 - more)]; }
+      if (name === 'this-month') return ['This month', `${t.slice(0, 7)}-01`, addDays(addMonths(`${t.slice(0, 7)}-01`, 1), -1)];
+    }
+    function presets() {
+      const list = range() ? (root.dataset.quick || '').split(/\s+/).filter(Boolean).map(ready).filter(r => r && fits(r[1], r[2])) : [];
+      quick.hidden = !list.length;
+      quick.innerHTML = list.map(([n, a, b]) => `<button type="button" class="su-chip" data-size="small" data-from="${a}" data-to="${b}"><span>${n}</span></button>`).join('');
+    }
+
     // Colours the days already in view, so choosing and hovering move smoothly.
     function paint() {
-      const [a, b] = first ? [first, over || first].sort() : [value[0], value[1] || value[0]];
+      const [a, b] = first ? [first, over || first].sort() : [value[0], value[1] || value[0]], full = taken();
       page.querySelectorAll('.date-row > span').forEach(cell => {
         const b1 = cell.firstElementChild;
         if (!b1) return;
@@ -83,6 +112,7 @@
         cell.classList.toggle('from', !!from);
         cell.classList.toggle('to', !!to);
         cell.setAttribute('aria-selected', !!(chosen || cell.classList.contains('in')));
+        if (days) { block(b1, k !== first && stop(k)); b1.toggleAttribute('data-taken', full.includes(k)); }
         b1.tabIndex = k === part(at) ? 0 : -1;
       });
     }
@@ -92,7 +122,7 @@
       if (view === 'months') return MONTHS.map((n, i) => { const k = `${at.slice(0, 4)}-${two(i + 1)}`; return cell(k, n.slice(0, 3), `${n} ${y}`, offPart(k)); });
       if (view === 'years') return Array.from({ length: 12 }, (_, i) => { const k = String(decade(at) + i).padStart(4, '0'); return cell(k, k, '', offPart(k)); });
       const lead = (new Date(y, m - 1, 1, 12).getDay() - starts() + 7) % 7, count = new Date(y, m, 0).getDate();
-      return [...Array(lead).fill('<span></span>'), ...Array.from({ length: count }, (_, i) => { const k = `${at.slice(0, 7)}-${two(i + 1)}`; return cell(k, i + 1, `${DAYS[date(k).getDay()]}, ${i + 1} ${MONTHS[m - 1]} ${y}`, off(k)); })];
+      return [...Array(lead).fill('<span></span>'), ...Array.from({ length: count }, (_, i) => { const k = `${at.slice(0, 7)}-${two(i + 1)}`; return cell(k, i + 1, `${DAYS[date(k).getDay()]}, ${i + 1} ${MONTHS[m - 1]} ${y}`); })];
     }
     // Draws a month, the months of a year, or twelve years. The old page slides out as the new one slides in.
     function draw(way = 0) {
@@ -143,7 +173,8 @@
     function open(yes, quiet) {
       if (yes === isOpen() || (yes && button.disabled)) return;
       if (yes) {
-        at = keep(value[0] || today());
+        presets();
+        at = keep(first || value[0] || today());
         view = 'days';
         draw();
         // Opens upwards when there is more room there.
@@ -152,14 +183,15 @@
       }
       const held = pop.contains(document.activeElement);
       root.toggleAttribute('data-open', yes);
-      button.setAttribute('aria-expanded', yes);
+      buttons.forEach(b => b.setAttribute('aria-expanded', yes));
       if (yes && !quiet) focus();
-      if (!yes) { first = over = ''; show(); if (held) button.focus({ preventScroll: true }); } // A range with no last day is dropped.
+      const half = first ? 1 : 0;
+      if (yes) show(); else { first = over = ''; show(); if (held) (buttons[half] || button).focus({ preventScroll: true }); } // A range with no last day is dropped.
       root.dispatchEvent(new CustomEvent('date:open', { bubbles: true, detail: { open: yes } }));
     }
-    const tell = () => { check(); show(); root.dispatchEvent(new CustomEvent('date:change', { bubbles: true, detail: { value: range() ? [...value] : value[0] || '' } })); };
+    const tell = () => { check(); show(); root.dispatchEvent(new CustomEvent('date:change', { bubbles: true, detail: range() ? { value: [...value], count: value.length ? size(...value) : 0 } : { value: value[0] || '' } })); };
     function choose(s) {
-      if (off(s)) return;
+      if (stop(s)) return;
       at = s;
       if (range() && !first) { first = s; over = ''; show(); paint(); return; }
       value = range() ? [first, s].sort() : [s];
@@ -178,12 +210,25 @@
       look('days', 'down');
     }
 
-    button.addEventListener('click', () => open(!isOpen()));
-    button.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); } });
+    // A press on the second half keeps the first day and changes the last one.
+    function pressHalf(i, close) {
+      const same = (first ? 1 : 0) === i;
+      if (isOpen() && close && same) return open(false);
+      if (halves.length && !button.disabled && !same) { first = i ? value[0] || '' : ''; over = ''; }
+      if (!isOpen()) return open(true);
+      at = keep(first || value[0] || at);
+      if (place(at) !== key || view !== 'days') look('days', 'down'); else paint();
+      show();
+    }
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => halves.length ? pressHalf(i, true) : open(!isOpen()));
+      b.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (halves.length) { pressHalf(i); focus(); } else open(true); } });
+    });
     pop.addEventListener('mousedown', e => e.preventDefault()); // Pressing inside the calendar never drops the focus.
     pop.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b || blocked(b)) return;
+      if (b.dataset.from) { value = [b.dataset.from, b.dataset.to]; first = over = ''; at = value[0]; paint(); tell(); return open(false); }
       if (b === title) return view === 'years' ? look('days', 'down') : look('years', 'up');
       if (b.dataset.go) return go(turn(at, Number(b.dataset.go)));
       if (b.dataset.do === 'today') { if (place(today()) !== key || view !== 'days') { at = today(); look('days', 'down'); } return choose(today()); }
@@ -191,7 +236,7 @@
       press(b.dataset.k);
     });
     // While choosing a range, the band follows the pointer or the arrow keys.
-    pop.addEventListener('pointermove', e => { const k = e.target.closest('.date-page [data-k]')?.dataset.k; if (first && view === 'days' && k && k !== over && !off(k)) { over = k; paint(); } });
+    pop.addEventListener('pointermove', e => { const k = e.target.closest('.date-page [data-k]')?.dataset.k; if (first && view === 'days' && k && k !== over && !stop(k)) { over = k; paint(); } });
     body.addEventListener('keydown', e => {
       const wide = view === 'days' ? 7 : 3, by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -wide, ArrowDown: wide }[e.key];
       const day = (date(at).getDay() - starts() + 7) % 7;
@@ -199,7 +244,7 @@
         : view === 'days' && e.key === 'Home' ? addDays(at, -day) : view === 'days' && e.key === 'End' ? addDays(at, 6 - day) : '';
       if (!to) return;
       e.preventDefault();
-      if (first && view === 'days') over = keep(to);
+      if (first && view === 'days') over = stop(keep(to)) ? '' : keep(to);
       go(to);
       focus();
     });
@@ -212,7 +257,8 @@
       pop.setAttribute('aria-label', range() ? 'Choose the first and last day' : 'Choose a day');
       week.innerHTML = Array.from({ length: 7 }, (_, i) => `<span>${DAYS[(i + starts()) % 7].slice(0, 2)}</span>`).join('');
       first = over = '';
-      if (value.some(off) || value.length !== (value.length && range() ? 2 : value.length && 1)) value = [];
+      if (value.length !== (value.length && range() ? 2 : value.length && 1) || (value.length && (range() ? !fits(...value) : stop(value[0])))) value = [];
+      presets();
       at = keep(value[0] || today());
       view = 'days';
       draw();
@@ -224,6 +270,6 @@
     start();
     return root.field = { start, open, check, mark, set, look: v => look(v) };
   }
-  document.querySelectorAll('.field[data-date]').forEach(picker);
-  window.SutraDate = picker; // For fields added later.
+  window.SutraDate = root => root.field || picker(root); // For fields added later.
+  document.querySelectorAll('.field[data-date]').forEach(window.SutraDate);
 })();
