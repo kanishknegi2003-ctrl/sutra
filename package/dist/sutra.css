@@ -1,4 +1,4 @@
-/* Sutra 1.1.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
+/* Sutra 1.2.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
 @font-face{font-family:'Istok Web';font-weight:400;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Istok Web';font-weight:400;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-400-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:'Istok Web';font-weight:700;font-display:swap;ascent-override:106.95%;descent-override:36.95%;src:url(fonts/istok-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -2074,8 +2074,11 @@
   --su-tasks-text-color-done: var(--su-color-text-muted);
   --su-tasks-mark-size: var(--su-size-icon-16);
   --su-tasks-mark-color-running: var(--su-color-surface-brand-primary);
-  --su-tasks-mark-color-done: var(--su-color-text-success-primary);
+  --su-tasks-mark-color-done: var(--su-color-text-muted);
   --su-tasks-mark-color-waiting: var(--su-color-border-bold);
+  --su-tasks-mark-tick-color: var(--su-color-text-on-surface-dark);
+  --su-tasks-ring-rail-fill: var(--su-color-surface-extra-bold);
+  --su-tasks-ring-done-fill: var(--su-color-surface-success-primary);
   --su-tasks-focus-ring-color: var(--su-color-border-focus-primary);
   --su-tasks-focus-ring-width: var(--su-border-size-2);
 
@@ -2141,6 +2144,11 @@
   --su-image-generation-second-line-color: var(--su-color-text-body-2);
   --su-image-generation-button-inset: var(--su-space-8);
   --su-image-generation-button-color: var(--su-color-text-on-surface);
+  --su-image-generation-wave-fill-first: var(--su-color-surface-brand-primary);
+  --su-image-generation-wave-fill-second: var(--su-color-surface-error-light);
+  --su-image-generation-wave-fill-third: var(--su-color-pink-400);
+  --su-image-generation-wave-fill-fourth: var(--su-color-violet-400);
+  --su-image-generation-wave-fill-fifth: var(--su-color-surface-info-light);
 
   /* Message */
   --su-message-gap: var(--su-space-12);
@@ -2149,6 +2157,7 @@
   --su-message-note-font-size: var(--su-font-component-c14-size);
   --su-message-note-line-height: var(--su-font-component-c14-line-height);
   --su-message-text-color: var(--su-color-text-default);
+  --su-message-new-word-color: var(--su-color-text-brand-primary);
   --su-message-cursor-fill: var(--su-color-surface-brand-primary);
   --su-message-button-color-default: var(--su-color-text-body-2);
   --su-message-button-color-hover: var(--su-color-text-default);
@@ -3012,6 +3021,7 @@ h3:has(>[aria-expanded=false])+.su-fold{grid-template-rows:0fr;visibility:hidden
    Corners follow the radius rule: 8px up to 40px tall, 12px above. In Figma the medium button has 12px.
    <button class="btn" data-type="primary" data-size="md">Pay ₹200</button>
    data-type: primary, secondary, outline, ghost, error, success   data-size: sm, md, lg
+   data-motion="slide-arrow": under the mouse the first icon slides away, the words take its place and an arrow slides in after them. Write three parts, in this order: an icon, the words in a span with the class "lab", and the arrow_forward icon. The button keeps its width. For buttons that lead somewhere, one on a screen.
    Use the disabled attribute for the disabled look. data-state="hover" or "focused" is only for showing a state in docs. */
 @property --btn-low{syntax:'<color>';inherits:false;initial-value:transparent}
 @property --btn-mid{syntax:'<color>';inherits:false;initial-value:transparent}
@@ -3050,7 +3060,25 @@ h3:has(>[aria-expanded=false])+.su-fold{grid-template-rows:0fr;visibility:hidden
 .btn:is(:focus-visible,[data-state=focused]){outline:none;--btn-line:var(--su-button-focus-border-width-default);--btn-edge:var(--btn-focus)}
 .btn[data-type=outline]:is(:focus-visible,[data-state=focused]){--btn-line:var(--su-button-focus-border-width-outline)}
 .btn[data-type]:disabled{--btn-edge:transparent;--btn-low:var(--su-button-disabled-fill);--btn-mid:var(--su-button-disabled-fill);--btn-top:var(--su-button-disabled-fill);color:var(--su-button-disabled-color);cursor:not-allowed}
-@media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
+/* Slide arrow. The arrow takes up no room: its margin pulls it back over the end of the words. It also plays on focus, and while a finger is down. */
+.btn[data-motion]{transition:--btn-low .2s,--btn-mid .2s,--btn-top .2s,color .2s,scale var(--su-expand)}
+.btn[data-motion]>.lab{transition:translate var(--su-slide)}
+.btn[data-motion]>svg{transition:translate var(--su-expand),opacity var(--su-quick)}
+.btn[data-motion]>.lab~svg{margin-left:calc((var(--su-button-icon-size) + var(--btn-gap))*-1);opacity:0;translate:var(--btn-side)}
+.btn[data-motion]:not(:disabled):is(:focus-visible,:active,[data-state=hover],[data-state=focused])>.lab{translate:calc((var(--su-button-icon-size) + var(--btn-gap))*-1)}
+.btn[data-motion]:not(:disabled):is(:focus-visible,:active,[data-state=hover],[data-state=focused])>svg:first-child{opacity:0;translate:calc(var(--btn-side)*-1)}
+.btn[data-motion]:not(:disabled):is(:focus-visible,:active,[data-state=hover],[data-state=focused])>.lab~svg{opacity:1;translate:0}
+.btn[data-motion][data-state=hover]:not(:disabled){scale:1.02}
+@media (hover:hover){
+.btn[data-motion]:not(:disabled):hover{scale:1.02}
+.btn[data-motion]:not(:disabled):hover>.lab{translate:calc((var(--su-button-icon-size) + var(--btn-gap))*-1)}
+.btn[data-motion]:not(:disabled):hover>svg:first-child{opacity:0;translate:calc(var(--btn-side)*-1)}
+.btn[data-motion]:not(:disabled):hover>.lab~svg{opacity:1;translate:0}
+}
+.btn[data-motion]:not(:disabled):active{scale:.97}
+/* While it is smaller, the area to press stays as large as it was, so a press on the very edge still counts. */
+.btn[data-motion]:active::before{content:"";position:absolute;inset:-4px -3%}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after,.btn[data-motion],.btn[data-motion]>*{transition:none}.btn[data-motion]:not(:disabled){scale:none!important}}
 
 /* ===== alert.css ===== */
 /* Alert. Add it after shared.css, and button.css if it has a button. A message that stays on the page, next to what it is about. */
@@ -3912,8 +3940,9 @@ html[data-held]{overflow:hidden;padding-right:var(--su-bar,0)}
 .su-ai-top{display:flex;align-items:center;gap:var(--su-space-12)}.su-ai-top>span:not([class]),.su-ai-top>.su-ai-title{flex:1;min-width:0;overflow-wrap:anywhere}
 .su-ai-shine{color:transparent;background:linear-gradient(100deg,var(--su-note,var(--su-color-surface-semi-bold)) 40%,var(--su-ink,var(--su-color-surface-subtle)) 50%,var(--su-note,var(--su-color-surface-semi-bold)) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:su-ai-shine 2s linear infinite}
 @keyframes su-ai-shine{to{background-position:0 0}}
-.su-ai-word{animation:su-ai-word .4s ease-out}
-@keyframes su-ai-word{from{opacity:0;filter:blur(3px)}}
+/* A new word comes out of the cursor in the brand colour and fades to the colour of the words around it. */
+.su-ai-word{animation:su-ai-word .45s ease-out}
+@keyframes su-ai-word{from{opacity:0;filter:blur(3px);color:var(--su-brand,var(--ai-new,var(--su-color-text-brand-primary)))}15%{opacity:1;filter:none;color:var(--su-brand,var(--ai-new,var(--su-color-text-brand-primary)))}}
 .su-ai-caret{display:inline-block;width:8px;height:16px;margin-left:var(--su-space-2);border-radius:2px;background:var(--ai-caret,var(--su-color-surface-brand-primary));vertical-align:-2px;animation:su-ai-caret 1s ease-in-out infinite alternate}
 @keyframes su-ai-caret{to{opacity:.35}}
 /* How far something is. It follows data-state on the row around it: waiting, running, done, failed or skipped. The spinner needs progress.css. */
@@ -4121,18 +4150,46 @@ html[data-held]{overflow:hidden;padding-right:var(--su-bar,0)}
 .su-plan{--ai-ink:var(--su-plan-text-color-default);--ai-size:var(--su-plan-text-font-size);--ai-lh:var(--su-plan-text-line-height);--item-ring:var(--su-plan-focus-ring-color)}
 
 /* ===== tasks.css ===== */
-/* Tasks. Add it after ai.css and progress.css. What has to be done, ticked off as the AI goes. The list folds away. It needs no JavaScript of its own, only shared.js. Change data-state on a row.
-   data-state: waiting, running, done or skipped. */
+/* Tasks. Add it after ai.css, progress.css and badge.css. What has to be done, ticked off as the AI goes. The list folds away.
+   Change data-state on a row: waiting, running, done or skipped. Put data-now on the running one, from 0 to 100, for its percentage. */
 .su-tasks-top{position:relative;display:flex;align-items:center;gap:var(--su-space-8);width:calc(100% + var(--su-space-16));min-height:var(--su-tasks-height);margin:0 calc(var(--su-space-8)*-1);padding:var(--su-space-4) var(--su-space-8);border:0;border-radius:var(--su-tasks-radius);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
 .su-tasks-top:is(:hover,[data-state=hover]){background:color-mix(in srgb,currentColor 16%,transparent)}.su-tasks-top:focus-visible{outline:var(--su-tasks-focus-ring-width) solid var(--su-tasks-focus-ring-color);outline-offset:-2px}
-.su-tasks-top::before{content:"";position:absolute;inset:-8px 0 0}.su-tasks-top>span{flex:1;min-width:0}.su-tasks-top small[data-roll]{display:inline-block}
+.su-tasks-top::before{content:"";position:absolute;inset:-8px 0 0}.su-tasks-top>span:not(.su-tasks-ring){flex:1;min-width:0}.su-tasks-top small[data-roll]{display:inline-block}
 .su-tasks ul{display:grid;gap:var(--su-tasks-gap);margin:0;padding:var(--su-space-4) 0 0;list-style:none}
 .su-tasks li{display:flex;align-items:flex-start;gap:var(--su-space-8);margin:0;transition:color .3s}.su-tasks li[data-state=waiting]{color:var(--su-ink,var(--su-tasks-text-color-waiting))}.su-tasks li:is([data-state=done],[data-state=skipped]){color:var(--su-note,var(--su-tasks-text-color-done))}
-.su-tasks li>.su-ai-mark{margin-top:1px}
+.su-tasks li>:is(.su-ai-mark,.su-tasks-mark){margin-top:1px}
+/* The words of the running task shine. */
+.su-tasks li[data-state=running]>span:last-child{color:transparent;background:linear-gradient(100deg,var(--su-note,var(--su-tasks-text-color-done)) 40%,var(--su-ink,var(--su-tasks-text-color-now)) 50%,var(--su-note,var(--su-tasks-text-color-done)) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:su-ai-shine 1.8s linear infinite}
+/* The mark of a row. Waiting: a dashed ring. Running: a ring with an arrow. Done: the ring fills up from its edge, and then the tick draws itself. */
+.su-tasks-mark,.su-tasks-ring{--tick:var(--su-tasks-mark-tick-color);position:relative;flex:none;display:grid;place-items:center;width:var(--su-tasks-mark-size);height:var(--su-tasks-mark-size);border-radius:50%}
+.su-tasks-mark{--mark:transparent;box-shadow:inset 0 0 0 var(--fill-in,1.5px) var(--mark);transition:box-shadow var(--su-expand)}
+.su-tasks-mark::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--su-note,var(--su-tasks-mark-color-waiting));border-radius:50%;opacity:0;transition:opacity .25s}
+:is(.su-tasks-mark,.su-tasks-ring)>*{grid-area:1/1}
+.su-tasks-mark>svg:first-child{width:12px;height:12px;color:var(--mark);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform var(--su-expand)}
+.su-tasks-tick{position:relative;width:16px;height:16px;fill:none;stroke:var(--tick);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .2s ease,opacity .1s}
+[data-state=waiting]>.su-tasks-mark::before,[data-state=skipped]>.su-tasks-mark::before{opacity:1}
+[data-state=running]>.su-tasks-mark{--mark:var(--su-brand,var(--su-tasks-mark-color-running))}[data-state=running]>.su-tasks-mark>svg:first-child{opacity:1;transform:none}
+[data-state=done]>.su-tasks-mark{--mark:var(--su-note,var(--su-tasks-mark-color-done));--fill-in:8px}[data-state=done]>.su-tasks-mark>svg:first-child{transform:translateX(4px)}
+[data-state=done]>.su-tasks-mark>.su-tasks-tick{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .3s ease .2s,opacity .1s .2s}
+/* The ring at the top is how far everything is: --p, from 0 to 1. When all is done it becomes a green tick. */
+.su-tasks-ring{--p:0;transition:--p .45s var(--su-ease),transform var(--su-expand)}
+.su-tasks-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--su-brand,var(--su-tasks-mark-color-running)) calc(var(--p)*1turn),var(--su-rail,var(--su-tasks-ring-rail-fill)) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));transition:opacity .2s}
+.su-tasks-ring::after{content:"";grid-area:1/1;width:100%;height:100%;border-radius:50%;background:var(--su-good,var(--su-tasks-ring-done-fill));opacity:0;transform:scale(.4);transition:transform var(--su-expand),opacity .2s}
+.su-tasks-ring>svg{z-index:1}
+.su-tasks:not(:has(li:not([data-state=done],[data-state=skipped]))) .su-tasks-ring{transform:scale(1.25)}
+.su-tasks:not(:has(li:not([data-state=done],[data-state=skipped]))) .su-tasks-ring::before{opacity:0}
+.su-tasks:not(:has(li:not([data-state=done],[data-state=skipped]))) .su-tasks-ring::after{opacity:1;transform:none}
+.su-tasks:not(:has(li:not([data-state=done],[data-state=skipped]))) .su-tasks-ring>svg{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .3s ease .2s,opacity .1s .2s}
+/* How far the running task is. One badge for the whole list, so it can glide from row to row. --y comes from tasks.js. */
+.su-tasks .su-fold>div{position:relative}.su-tasks:has(.su-tasks-now) ul{padding-bottom:var(--su-space-2)}.su-tasks:has(.su-tasks-now) li{padding-right:var(--su-space-48)}
+.su-tasks-now{position:absolute;right:0;top:-1px;transform:translateY(var(--y,0));opacity:0;visibility:hidden;font-variant-numeric:tabular-nums;transition:transform var(--su-slide),opacity .2s,visibility .2s}
+.su-tasks:has(li[data-state=running][data-now]) .su-tasks-now{opacity:1;visibility:visible}
+.su-tasks-now.su-badge{gap:0}.su-tasks-now [data-roll]{width:calc(var(--n,2)*1ch);text-align:center;transition:width var(--su-expand)}
 /* The line through it draws itself. */
 .su-tasks li>span:last-child{min-width:0;overflow-wrap:anywhere}.su-tasks li>span:last-child>span{background:linear-gradient(currentColor,currentColor) 0 55%/0 1px no-repeat;transition:background-size .5s var(--su-ease)}.su-tasks li[data-state=done]>span:last-child>span{background-size:100% 1px}
 /* What ai.css and list-item.css take from this component. */
 .su-tasks{--ai-ink:var(--su-tasks-text-color-now);--ai-size:var(--su-tasks-text-font-size);--ai-lh:var(--su-tasks-text-line-height);--ai-mark:var(--su-tasks-mark-size);--ai-run:var(--su-tasks-mark-color-running);--ai-done:var(--su-tasks-mark-color-done);--ai-wait:var(--su-tasks-mark-color-waiting);--item-h:var(--su-tasks-height);--item-r:var(--su-tasks-radius);--item-ring:var(--su-tasks-focus-ring-color);--item-ring-width:var(--su-tasks-focus-ring-width)}
+@media (prefers-reduced-motion:reduce){.su-tasks li[data-state=running]>span:last-child{animation:none;background-position:50% 0}.su-tasks :is(.su-tasks-mark,.su-tasks-ring,.su-tasks-now,.su-tasks-now [data-roll]),.su-tasks :is(.su-tasks-mark,.su-tasks-ring) *,.su-tasks :is(.su-tasks-mark,.su-tasks-ring)::before,.su-tasks-ring::after{transition:none!important}}
 
 /* ===== tool.css ===== */
 /* Tool. Add it after ai.css, list-item.css and progress.css. One tool the AI used: what it sent and what came back. Closed it is one line, so it fits between two messages. It needs no JavaScript but shared.js.
@@ -4188,10 +4245,13 @@ html[data-held]{overflow:hidden;padding-right:var(--su-bar,0)}
 @supports (corner-shape:superellipse(2)){.su-picture-in{border-radius:calc(var(--su-image-generation-radius)*2);corner-shape:superellipse(2.13)}}
 .su-picture-in::after{content:"";position:absolute;inset:0;border:var(--su-image-generation-border-width) solid color-mix(in srgb,currentColor 24%,transparent);border-radius:inherit;corner-shape:inherit;pointer-events:none}
 .su-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:calc(var(--made)*3);filter:blur(calc((1 - var(--made))*36px)) saturate(calc(.5 + var(--made)/2));transform:scale(calc(1.25 - var(--made)/4))}
-/* The dots are the paint that isn't there yet. A light passes over them. */
-.su-picture-dots{position:absolute;inset:0;opacity:calc(1 - var(--made)*.9);background:radial-gradient(circle,currentColor 1px,transparent 1.5px) 0 0/12px 12px;-webkit-mask:linear-gradient(110deg,rgba(0,0,0,.18) 35%,#000 50%,rgba(0,0,0,.18) 65%) 100% 0/300% 100%;mask:linear-gradient(110deg,rgba(0,0,0,.18) 35%,#000 50%,rgba(0,0,0,.18) 65%) 100% 0/300% 100%;animation:su-picture 2.2s linear infinite;transition:opacity .4s}
-@keyframes su-picture{to{-webkit-mask-position:0 0;mask-position:0 0}}
-.su-picture:is([data-state=done],[data-state=failed]) .su-picture-dots{opacity:0;animation-play-state:paused}
+/* The dots are the paint that isn't there yet. A wave of colour passes over them: bright on the dots, and only a soft glow between them.
+   It is made of soft patches, three for each colour, so its edges are uneven. It also sways up and down in its own time, so each wave looks a little different. */
+.su-picture-dots{position:absolute;inset:0;opacity:calc(1 - var(--made)*.9);background:color-mix(in srgb,currentColor 18%,transparent);-webkit-mask:radial-gradient(circle,#000 1px,rgba(0,0,0,.16) 1.5px) 0 0/12px 12px;mask:radial-gradient(circle,#000 1px,rgba(0,0,0,.16) 1.5px) 0 0/12px 12px;transition:opacity .4s}
+.su-picture-dots::before{content:"";position:absolute;inset:-25% auto -25% 0;width:200%;background:radial-gradient(11% 26% at 28% 12%,var(--su-image-generation-wave-fill-first),transparent),radial-gradient(15% 27% at 41% 43%,var(--su-image-generation-wave-fill-first),transparent),radial-gradient(9% 28% at 29% 86%,var(--su-image-generation-wave-fill-first),transparent),radial-gradient(10% 26% at 34% 14%,var(--su-image-generation-wave-fill-second),transparent),radial-gradient(16% 27% at 48% 49%,var(--su-image-generation-wave-fill-second),transparent),radial-gradient(10% 28% at 42% 82%,var(--su-image-generation-wave-fill-second),transparent),radial-gradient(11% 26% at 47% 10%,var(--su-image-generation-wave-fill-third),transparent),radial-gradient(14% 27% at 55% 46%,var(--su-image-generation-wave-fill-third),transparent),radial-gradient(11% 28% at 49% 81%,var(--su-image-generation-wave-fill-third),transparent),radial-gradient(12% 26% at 54% 9%,var(--su-image-generation-wave-fill-fourth),transparent),radial-gradient(13% 27% at 61% 48%,var(--su-image-generation-wave-fill-fourth),transparent),radial-gradient(12% 28% at 56% 87%,var(--su-image-generation-wave-fill-fourth),transparent),radial-gradient(13% 26% at 61% 15%,var(--su-image-generation-wave-fill-fifth),transparent),radial-gradient(14% 27% at 74% 44%,var(--su-image-generation-wave-fill-fifth),transparent),radial-gradient(10% 28% at 63% 84%,var(--su-image-generation-wave-fill-fifth),transparent);transform:translateX(-90%);animation:su-picture 2.2s linear infinite,su-picture-sway 1.5s ease-in-out infinite alternate}
+@keyframes su-picture{to{transform:translateX(40%)}}
+@keyframes su-picture-sway{from{translate:0 -10%}to{translate:0 10%}}
+.su-picture:is([data-state=done],[data-state=failed]) .su-picture-dots{opacity:0}.su-picture:is([data-state=done],[data-state=failed]) .su-picture-dots::before{animation-play-state:paused}
 .su-picture[data-state=failed] img{opacity:0}
 .su-picture-note>span+span{flex:none}.su-picture-note{display:flex;justify-content:space-between;gap:var(--su-space-12);margin-top:var(--su-space-8);color:var(--su-note,var(--su-image-generation-second-line-color))}
 .su-picture-note>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4200,7 +4260,7 @@ html[data-held]{overflow:hidden;padding-right:var(--su-bar,0)}
 .su-picture:not([data-state=done]) .su-picture-acts{opacity:0;visibility:hidden;transform:translateY(-8px)}
 .su-picture-sad{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:var(--su-image-generation-gap);padding:var(--su-space-20);text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.su-picture[data-state=failed] .su-picture-sad{opacity:1;visibility:visible}
 .su-picture-sad .btn::before{content:"";position:absolute;inset:-8px 0}
-@media (prefers-reduced-motion:reduce){.su-picture-dots{animation:none}}
+@media (prefers-reduced-motion:reduce){.su-picture-dots::before{animation:none;transform:translateX(-25%)}}
 
 /* ===== message.css ===== */
 /* Message. Add it after ai.css, chip.css and button.css. What the AI says, and what you can do with it: copy, rate, ask again and go back to an older one.
@@ -4223,7 +4283,7 @@ html[data-held]{overflow:hidden;padding-right:var(--su-bar,0)}
 .su-answer-why[data-open]{grid-template-rows:1fr;visibility:visible;opacity:1}
 .su-answer-why{margin-inline:calc(var(--su-space-2)*-1)}.su-answer-why .su-ai-swap{padding:var(--su-space-12) var(--su-space-2) var(--su-space-2);font:var(--su-font-component-weight) var(--su-message-note-font-size)/var(--su-message-note-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-message-button-color-default))}.su-answer-why .su-chips{margin-top:var(--su-space-8)}.su-answer-why .su-chip::before{content:"";position:absolute;inset:-6px 0}.su-answer-why .su-chips{gap:var(--su-message-gap) var(--su-space-6)}
 /* What ai.css and list-item.css take from this component. */
-.su-answer{--ai-ink:var(--su-message-text-color);--ai-size:var(--su-message-text-font-size);--ai-lh:var(--su-message-text-line-height);--ai-caret:var(--su-message-cursor-fill)}
+.su-answer{--ai-ink:var(--su-message-text-color);--ai-size:var(--su-message-text-font-size);--ai-lh:var(--su-message-text-line-height);--ai-caret:var(--su-message-cursor-fill);--ai-new:var(--su-message-new-word-color)}
 
 /* ===== sources.css ===== */
 /* Sources. Add it after ai.css and list-item.css. Where the AI got it from: small numbers in the words, and the list below.

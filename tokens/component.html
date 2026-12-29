@@ -9,14 +9,14 @@
 <link rel="icon" href="../assets/favicon.png">
 <script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=36af6972">
-<link rel="stylesheet" href="../styles.css?v=bf04265d">
+<link rel="stylesheet" href="../styles.css?v=072c3985">
 <link rel="stylesheet" href="../foundations.css?v=dec38e0c">
 <link rel="stylesheet" href="primitive.css?v=f0ffe63a">
 <link rel="stylesheet" href="semantic.css?v=3b03b4f0">
-<link rel="stylesheet" href="component.css?v=dcf6efdd">
+<link rel="stylesheet" href="component.css?v=972aa4c1">
 <link rel="stylesheet" href="../components/tokens.css?v=a59ae9fb">
 <link rel="stylesheet" href="../components/field.css?v=f45f190b">
-<link rel="stylesheet" href="../components/button.css?v=981036cb">
+<link rel="stylesheet" href="../components/button.css?v=1350b5d1">
 <link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
 <link rel="stylesheet" href="../components/shared.css?v=28c81d83">
 <link rel="stylesheet" href="../components/segmented.css?v=a800b731">
@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../components/empty-state.css?v=70e1b0ad">
 <link rel="stylesheet" href="../components/counter.css?v=1a2c656d">
 <link rel="stylesheet" href="page.css?v=e560cae9">
-<script src="../script.js?v=123a934d" defer blocking="render"></script>
-<script src="../foundations.js?v=452ab084" defer></script>
+<script src="../script.js?v=17d10ca1" defer blocking="render"></script>
+<script src="../foundations.js?v=5b94f2c6" defer></script>
 <script src="../components/search-field.js?v=69c59276" defer></script>
 <script src="../components/shared.js?v=967f652f" defer></script>
 <script src="../components/overlay.js?v=df7e6d58" defer></script>
@@ -55,7 +55,7 @@
 <aside class="side" id="side">
   <div class="side-panel" id="side-panel">
     <nav aria-label="Tokens">
-      <div class="group"><div class="sub" id="sub" style="--i:2;--n:3"><i></i><a href="../tokens.html">Primitive</a><a href="semantic.html">Semantic</a><a href="component.html" aria-current="page">Component</a></div></div>
+      <div class="group"><div class="sub" id="sub"><a href="../tokens.html">Primitive</a><a href="semantic.html">Semantic</a><a href="component.html" aria-current="page">Component</a></div></div>
     </nav>
     <div class="side-foot">
     </div>
@@ -1792,8 +1792,11 @@
   --su-tasks-text-color-done: var(--su-color-text-muted);
   --su-tasks-mark-size: var(--su-size-icon-16);
   --su-tasks-mark-color-running: var(--su-color-surface-brand-primary);
-  --su-tasks-mark-color-done: var(--su-color-text-success-primary);
+  --su-tasks-mark-color-done: var(--su-color-text-muted);
   --su-tasks-mark-color-waiting: var(--su-color-border-bold);
+  --su-tasks-mark-tick-color: var(--su-color-text-on-surface-dark);
+  --su-tasks-ring-rail-fill: var(--su-color-surface-extra-bold);
+  --su-tasks-ring-done-fill: var(--su-color-surface-success-primary);
   --su-tasks-focus-ring-color: var(--su-color-border-focus-primary);
   --su-tasks-focus-ring-width: var(--su-border-size-2);
 
@@ -1859,6 +1862,11 @@
   --su-image-generation-second-line-color: var(--su-color-text-body-2);
   --su-image-generation-button-inset: var(--su-space-8);
   --su-image-generation-button-color: var(--su-color-text-on-surface);
+  --su-image-generation-wave-fill-first: var(--su-color-surface-brand-primary);
+  --su-image-generation-wave-fill-second: var(--su-color-surface-error-light);
+  --su-image-generation-wave-fill-third: var(--su-color-pink-400);
+  --su-image-generation-wave-fill-fourth: var(--su-color-violet-400);
+  --su-image-generation-wave-fill-fifth: var(--su-color-surface-info-light);
 
   /* Message */
   --su-message-gap: var(--su-space-12);
@@ -1867,6 +1875,7 @@
   --su-message-note-font-size: var(--su-font-component-c14-size);
   --su-message-note-line-height: var(--su-font-component-c14-line-height);
   --su-message-text-color: var(--su-color-text-default);
+  --su-message-new-word-color: var(--su-color-text-brand-primary);
   --su-message-cursor-fill: var(--su-color-surface-brand-primary);
   --su-message-button-color-default: var(--su-color-text-body-2);
   --su-message-button-color-hover: var(--su-color-text-default);
@@ -5178,8 +5187,19 @@
       "size": { "$type": "dimension", "$value": "{size.icon-16}" },
       "color": {
         "running": { "$type": "color", "$value": "{color.surface.brand-primary}" },
-        "done": { "$type": "color", "$value": "{color.text.success-primary}" },
+        "done": { "$type": "color", "$value": "{color.text.muted}" },
         "waiting": { "$type": "color", "$value": "{color.border.bold}" }
+      },
+      "tick": {
+        "color": { "$type": "color", "$value": "{color.text.on-surface-dark}" }
+      }
+    },
+    "ring": {
+      "rail": {
+        "fill": { "$type": "color", "$value": "{color.surface.extra-bold}" }
+      },
+      "done": {
+        "fill": { "$type": "color", "$value": "{color.surface.success-primary}" }
       }
     },
     "focus-ring": {
@@ -5292,6 +5312,15 @@
     "button": {
       "inset": { "$type": "dimension", "$value": "{space.8}" },
       "color": { "$type": "color", "$value": "{color.text.on-surface}" }
+    },
+    "wave": {
+      "fill": {
+        "first": { "$type": "color", "$value": "{color.surface.brand-primary}" },
+        "second": { "$type": "color", "$value": "{color.surface.error-light}" },
+        "third": { "$type": "color", "$value": "{color.pink.400}" },
+        "fourth": { "$type": "color", "$value": "{color.violet.400}" },
+        "fifth": { "$type": "color", "$value": "{color.surface.info-light}" }
+      }
     }
   },
   "message": {
@@ -5308,6 +5337,9 @@
         "stopped": { "$type": "color", "$value": "{color.text.body-2}" },
         "failed": { "$type": "color", "$value": "{color.text.error-primary}" }
       }
+    },
+    "new-word": {
+      "color": { "$type": "color", "$value": "{color.text.brand-primary}" }
     },
     "cursor": {
       "fill": { "$type": "color", "$value": "{color.surface.brand-primary}" }
@@ -7835,9 +7867,9 @@
           </div></div>
         </div>
         <div class="su-acc-part" data-name="Tasks todo to-do checklist AI activity">
-          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-tasks"><span>Tasks <span class="su-count" data-tone="neutral">14</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
+          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-tasks"><span>Tasks <span class="su-count" data-tone="neutral">17</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
           <div class="su-fold" id="list-tasks"><div class="su-acc-say">
-            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="tasks"><span class="lab">Copy all 14</span></button></div>
+            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="tasks"><span class="lab">Copy all 17</span></button></div>
             <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
             <button type="button" class="token" data-token="var(--su-tasks-height)"><span><code>tasks.height</code></span><span>dimension</span><span><span>{size.control-sm}<small>29px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-tasks-radius)"><span><code>tasks.radius</code></span><span>dimension</span><span><span>{corner-radius.8}<small>8px</small></span></span></button>
@@ -7849,8 +7881,11 @@
             <button type="button" class="token" data-token="var(--su-tasks-text-color-done)"><span><code>tasks.text.color.done</code></span><span>color</span><span><i style="--c:#91a3b5"></i><span>{color.text.muted}<small>#91a3b5</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-tasks-mark-size)"><span><code>tasks.mark.size</code></span><span>dimension</span><span><span>{size.icon-16}<small>16px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-tasks-mark-color-running)"><span><code>tasks.mark.color.running</code></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.surface.brand-primary}<small>#f2a541</small></span></span></button>
-            <button type="button" class="token" data-token="var(--su-tasks-mark-color-done)"><span><code>tasks.mark.color.done</code></span><span>color</span><span><i style="--c:#5cd662"></i><span>{color.text.success-primary}<small>#5cd662</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-tasks-mark-color-done)"><span><code>tasks.mark.color.done</code></span><span>color</span><span><i style="--c:#91a3b5"></i><span>{color.text.muted}<small>#91a3b5</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-tasks-mark-color-waiting)"><span><code>tasks.mark.color.waiting</code></span><span>color</span><span><i style="--c:#7289a1"></i><span>{color.border.bold}<small>#7289a1</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-tasks-mark-tick-color)"><span><code>tasks.mark.tick.color</code></span><span>color</span><span><i style="--c:#1d242b"></i><span>{color.text.on-surface-dark}<small>#1d242b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-tasks-ring-rail-fill)"><span><code>tasks.ring.rail.fill</code></span><span>color</span><span><i style="--c:#313d49"></i><span>{color.surface.extra-bold}<small>#313d49</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-tasks-ring-done-fill)"><span><code>tasks.ring.done.fill</code></span><span>color</span><span><i style="--c:#33cc3b"></i><span>{color.surface.success-primary}<small>#33cc3b</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-tasks-focus-ring-color)"><span><code>tasks.focus-ring.color</code></span><span>color</span><span><i style="--c:#4876ea"></i><span>{color.border.focus-primary}<small>#4876ea</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-tasks-focus-ring-width)"><span><code>tasks.focus-ring.width</code></span><span>dimension</span><span><span>{border-size.2}<small>2px</small></span></span></button>
           </div></div>
@@ -7923,9 +7958,9 @@
           </div></div>
         </div>
         <div class="su-acc-part" data-name="Image generation picture photo create AI activity">
-          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-image-generation"><span>Image generation <span class="su-count" data-tone="neutral">9</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
+          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-image-generation"><span>Image generation <span class="su-count" data-tone="neutral">14</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
           <div class="su-fold" id="list-image-generation"><div class="su-acc-say">
-            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="image-generation"><span class="lab">Copy all 9</span></button></div>
+            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="image-generation"><span class="lab">Copy all 14</span></button></div>
             <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
             <button type="button" class="token" data-token="var(--su-image-generation-radius)"><span><code>image-generation.radius</code></span><span>dimension</span><span><span>{corner-radius.24}<small>24px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-image-generation-border-width)"><span><code>image-generation.border-width</code></span><span>dimension</span><span><span>{border-size.1}<small>1px</small></span></span></button>
@@ -7936,6 +7971,11 @@
             <button type="button" class="token" data-token="var(--su-image-generation-second-line-color)"><span><code>image-generation.second-line.color</code></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>{color.text.body-2}<small>#b3bfcc</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-image-generation-button-inset)"><span><code>image-generation.button.inset</code></span><span>dimension</span><span><span>{space.8}<small>8px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-image-generation-button-color)"><span><code>image-generation.button.color</code></span><span>color</span><span><i style="--c:#ffffff"></i><span>{color.text.on-surface}<small>#ffffff</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-image-generation-wave-fill-first)"><span><code>image-generation.wave.fill.first</code></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.surface.brand-primary}<small>#f2a541</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-image-generation-wave-fill-second)"><span><code>image-generation.wave.fill.second</code></span><span>color</span><span><i style="--c:#ea5f53"></i><span>{color.surface.error-light}<small>#ea5f53</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-image-generation-wave-fill-third)"><span><code>image-generation.wave.fill.third</code></span><span>color</span><span><i style="--c:#f075cb"></i><span>{color.pink.400}<small>#f075cb</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-image-generation-wave-fill-fourth)"><span><code>image-generation.wave.fill.fourth</code></span><span>color</span><span><i style="--c:#9875f0"></i><span>{color.violet.400}<small>#9875f0</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-image-generation-wave-fill-fifth)"><span><code>image-generation.wave.fill.fifth</code></span><span>color</span><span><i style="--c:#75a0f0"></i><span>{color.surface.info-light}<small>#75a0f0</small></span></span></button>
           </div></div>
         </div>
       </div>
@@ -7944,9 +7984,9 @@
       <h2>AI output</h2>
       <div class="su-acc">
         <div class="su-acc-part" data-name="Message answer response reply AI output">
-          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-message"><span>Message <span class="su-count" data-tone="neutral">14</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
+          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-message"><span>Message <span class="su-count" data-tone="neutral">15</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
           <div class="su-fold" id="list-message"><div class="su-acc-say">
-            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="message"><span class="lab">Copy all 14</span></button></div>
+            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="message"><span class="lab">Copy all 15</span></button></div>
             <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
             <button type="button" class="token" data-token="var(--su-message-gap)"><span><code>message.gap</code></span><span>dimension</span><span><span>{space.12}<small>12px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-message-text-font-size)"><span><code>message.text.font-size</code></span><span>dimension</span><span><span>{font.component.c16.size}<small>16px</small></span></span></button>
@@ -7954,6 +7994,7 @@
             <button type="button" class="token" data-token="var(--su-message-note-font-size)"><span><code>message.note.font-size</code></span><span>dimension</span><span><span>{font.component.c14.size}<small>14px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-message-note-line-height)"><span><code>message.note.line-height</code></span><span>dimension</span><span><span>{font.component.c14.line-height}<small>18px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-message-text-color)"><span><code>message.text.color</code></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>{color.text.default}<small>#f6f7f9</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-message-new-word-color)"><span><code>message.new-word.color</code></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.text.brand-primary}<small>#f2a541</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-message-cursor-fill)"><span><code>message.cursor.fill</code></span><span>color</span><span><i style="--c:#f2a541"></i><span>{color.surface.brand-primary}<small>#f2a541</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-message-button-color-default)"><span><code>message.button.color.default</code></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>{color.text.body-2}<small>#b3bfcc</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-message-button-color-hover)"><span><code>message.button.color.hover</code></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>{color.text.default}<small>#f6f7f9</small></span></span></button>

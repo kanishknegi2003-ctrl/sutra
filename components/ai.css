@@ -10,8 +10,9 @@
 .su-ai-top{display:flex;align-items:center;gap:var(--su-space-12)}.su-ai-top>span:not([class]),.su-ai-top>.su-ai-title{flex:1;min-width:0;overflow-wrap:anywhere}
 .su-ai-shine{color:transparent;background:linear-gradient(100deg,var(--su-note,var(--su-color-surface-semi-bold)) 40%,var(--su-ink,var(--su-color-surface-subtle)) 50%,var(--su-note,var(--su-color-surface-semi-bold)) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:su-ai-shine 2s linear infinite}
 @keyframes su-ai-shine{to{background-position:0 0}}
-.su-ai-word{animation:su-ai-word .4s ease-out}
-@keyframes su-ai-word{from{opacity:0;filter:blur(3px)}}
+/* A new word comes out of the cursor in the brand colour and fades to the colour of the words around it. */
+.su-ai-word{animation:su-ai-word .45s ease-out}
+@keyframes su-ai-word{from{opacity:0;filter:blur(3px);color:var(--su-brand,var(--ai-new,var(--su-color-text-brand-primary)))}15%{opacity:1;filter:none;color:var(--su-brand,var(--ai-new,var(--su-color-text-brand-primary)))}}
 .su-ai-caret{display:inline-block;width:8px;height:16px;margin-left:var(--su-space-2);border-radius:2px;background:var(--ai-caret,var(--su-color-surface-brand-primary));vertical-align:-2px;animation:su-ai-caret 1s ease-in-out infinite alternate}
 @keyframes su-ai-caret{to{opacity:.35}}
 /* How far something is. It follows data-state on the row around it: waiting, running, done, failed or skipped. The spinner needs progress.css. */

@@ -180,32 +180,43 @@
   mark();
   addEventListener('hashchange', () => mark());
 
-  /* ---------- The left menu stays where you left it, and the selected link slides to its new place ---------- */
+  /* ---------- The left menu stays where you left it, and the dot travels to the new link ---------- */
   const nav = $('.side nav'), panel = $('.side-panel'), SLIDE = { duration: 450, easing: 'cubic-bezier(.45,.05,.2,1)' };
   const roll = () => getComputedStyle(nav).overflowY === 'auto' ? nav : panel; // on phones the whole panel scrolls
   const kept = key => { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } };
   const keep = (key, value) => { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {} };
   let clamped = -1; // a shorter menu can't scroll as far: remember the longer way until someone scrolls it
-  // Where the selected background is right now, also halfway through a slide.
+  // How high the dot is right now, also halfway through a slide.
   function spot() {
     const here = $('[aria-current]', nav);
     if (!here) return null;
-    const r = here.getBoundingClientRect(), n = nav.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(here, '::before').transform);
-    return { x: r.left - n.left + m.e, y: r.top - n.top + m.f, w: r.width * m.a, h: r.height * m.d, line: !!here.closest('.sub') };
+    const r = here.getBoundingClientRect(), moved = parseFloat(getComputedStyle(here, '::before').translate.split(' ')[1]) || 0;
+    return { y: r.top + r.height / 2 - nav.getBoundingClientRect().top + moved };
   }
   const save = () => {
     const el = roll();
     if (el.scrollTop !== clamped) { clamped = -1; keep('sutra-side', el.scrollTop); }
     keep('sutra-here', spot());
   };
-  // Only transforms move, so the slide stays smooth while the rest of the page is busy.
   function slide(old, moved = 0) {
     const here = $('[aria-current]', nav), now = spot();
     if (!old || !now || still.matches) return;
-    const dx = old.x - now.x, dy = old.y - now.y - moved, line = $('.sub i', nav);
-    if (!dx && !dy) return;
-    here.animate({ transform: [`translate(${dx}px,${dy}px) scale(${old.w / now.w},${old.h / now.h})`, 'translate(0,0) scale(1,1)'] }, { ...SLIDE, pseudoElement: '::before' });
-    line?.animate(old.line ? { translate: [`0 ${dy}px`, '0 0'] } : { scale: ['1 0', '1 1'] }, SLIDE);
+    const dy = old.y - now.y - moved, far = Math.abs(dy);
+    if (far < 1) return;
+    // The dot jumps like a ball that falls to the right, onto the names: a hop as high as it is far, and one small bounce.
+    const time = Math.min(820, 600 + far * .5), land = .58, high = Math.min(26, 18 + far * .06, here.getBoundingClientRect().left + 5), dot = { duration: time, pseudoElement: '::before' };
+    const up = 'cubic-bezier(.2,.7,.4,1)', down = 'cubic-bezier(.6,0,.8,.3)', at = (x, sx, sy) => `translateX(${x}px) scale(${sx},${sy})`;
+    here.animate([{ translate: `0 ${dy}px`, easing: 'cubic-bezier(.4,.1,.6,.9)' }, { translate: '0 0', offset: land }, { translate: '0 0' }], dot);
+    here.animate([
+      { transform: at(0, 1, 1) }, { transform: at(1, .6, 1.3), offset: .07, easing: up }, { transform: at(-high, .9, 1.2), offset: land / 2, easing: down },
+      { transform: at(1, .55, 1.45), offset: land, easing: up }, { transform: at(-high * .36, 1, 1), offset: .77, easing: down },
+      { transform: at(0, .8, 1.15), offset: .94, easing: 'ease-out' }, { transform: at(0, 1, 1) },
+    ], dot);
+    // The name moves aside when the ball lands beside it.
+    here.style.setProperty('--land', `${Math.round(time * land)}ms`);
+    here.animate({ paddingLeft: ['8px', '27px', '24px'] }, { duration: 340, delay: time * land - 70, fill: 'backwards', easing: 'ease-out' });
+    here.dataset.sweep = '';
+    here.addEventListener('animationend', () => { delete here.dataset.sweep; }, { once: true });
   }
   // Arrived another way, such as Next: scroll only as far as needed.
   function reveal() {
@@ -511,10 +522,9 @@
   function pick(url) {
     const at = links(nav).indexOf(file(url)), next = $$('a', nav).filter((a, i) => links(nav)[i] === file(url)).at(-1);
     if (at < 0 || next.hasAttribute('aria-current') || next.matches('.parent')) return;
-    const old = spot(), sub = next.closest('.sub'), line = $('.sub i', nav);
-    $$('[aria-current]', nav).forEach(a => a.removeAttribute('aria-current'));
+    const old = spot(), last = $('[aria-current]', nav);
+    if (last) { last.removeAttribute('aria-current'); delete last.dataset.sweep; }
     next.setAttribute('aria-current', 'page');
-    if (sub && line) { if (sub.style.getPropertyValue('--i')) sub.style.setProperty('--i', $$('a', sub).indexOf(next)); else next.prepend(line); }
     slide(old);
     reveal();
     save();
@@ -542,7 +552,6 @@
         sub.removeAttribute('id');
         sub.style.cssText += `;position:absolute;margin:0;top:${s.top - box.top + nav.scrollTop}px;left:${s.left - box.left}px;width:${s.width}px;max-height:${nav.scrollHeight - (s.top - box.top + nav.scrollTop)}px;overflow:hidden`;
         $$('[aria-current]', sub).forEach(a => a.removeAttribute('aria-current'));
-        $('i', sub)?.remove();
         nav.append(sub);
         sub.animate({ opacity: [1, 0] }, { duration: 180, easing: 'ease-out', fill: 'forwards' }).onfinish = () => sub.remove();
       }

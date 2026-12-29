@@ -23,3 +23,6 @@ site-build/
 
 # The promo film stays on this computer
 video/
+
+# Recordings to learn from, only on this computer
+/ref/

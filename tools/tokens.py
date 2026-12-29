@@ -91,7 +91,7 @@ SEMANTIC = [('Color', colours), ('Font', fonts),
 # ========== component: tools/components.txt, every one points at a semantic token ==========
 meaning = {name: to for _, rows in SEMANTIC for name, to, _ in rows}
 # The only values without a semantic name. They belong to one component each.
-ALONE = {'neutral.200', 'neutral.600', 'green.900', 'red.500', 'green.800', 'black', 'blue.500', 'violet.400', 'yellow.600', 'skeleton.base', 'skeleton.shine', 'alpha.page-72'}
+ALONE = {'neutral.200', 'neutral.600', 'green.900', 'red.500', 'green.800', 'black', 'blue.500', 'violet.400', 'pink.400', 'yellow.600', 'skeleton.base', 'skeleton.shine', 'alpha.page-72'}
 lists, parts_of, alone = {}, {}, set()
 
 def target(short):  # What a short name in the file points at: [(end of the name, token)]

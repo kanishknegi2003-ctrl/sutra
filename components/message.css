@@ -18,4 +18,4 @@
 .su-answer-why[data-open]{grid-template-rows:1fr;visibility:visible;opacity:1}
 .su-answer-why{margin-inline:calc(var(--su-space-2)*-1)}.su-answer-why .su-ai-swap{padding:var(--su-space-12) var(--su-space-2) var(--su-space-2);font:var(--su-font-component-weight) var(--su-message-note-font-size)/var(--su-message-note-line-height) var(--su-font-component-family);color:var(--su-note,var(--su-message-button-color-default))}.su-answer-why .su-chips{margin-top:var(--su-space-8)}.su-answer-why .su-chip::before{content:"";position:absolute;inset:-6px 0}.su-answer-why .su-chips{gap:var(--su-message-gap) var(--su-space-6)}
 /* What ai.css and list-item.css take from this component. */
-.su-answer{--ai-ink:var(--su-message-text-color);--ai-size:var(--su-message-text-font-size);--ai-lh:var(--su-message-text-line-height);--ai-caret:var(--su-message-cursor-fill)}
+.su-answer{--ai-ink:var(--su-message-text-color);--ai-size:var(--su-message-text-font-size);--ai-lh:var(--su-message-text-line-height);--ai-caret:var(--su-message-cursor-fill);--ai-new:var(--su-message-new-word-color)}

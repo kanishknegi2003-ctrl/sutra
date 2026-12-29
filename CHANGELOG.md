@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+Things move more, and Tasks got a new look.
+
+- **Tasks:** a ring at the top fills up, the running task shines, and a badge with the percentage glides from row to row. Copy the new HTML and put `data-now` on the running row. The old HTML still works, but its ticks are grey now.
+- **Button:** `data-motion="slide-arrow"` lets the icon slide away and an arrow slide in.
+- **Message and Selection toolbar:** new words start in the brand colour and quickly fade to the colour of the text.
+- **Image generation:** an uneven wave of colour passes over the dots while the picture is made.
+- New component tokens for these, such as `image-generation.wave.fill`, `message.new-word.color` and `tasks.ring.done.fill`. `tasks.mark.color.done` is `text-muted`, it was `text-success-primary`.
+- On the website: a new left menu with a ball that jumps to the open page, and Body B2 is called Body B1.
+
 ## 1.1.0
 
 New titles, a new logo and a warmer menu.

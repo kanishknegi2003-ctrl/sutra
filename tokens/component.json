@@ -3054,8 +3054,19 @@
       "size": { "$type": "dimension", "$value": "{size.icon-16}" },
       "color": {
         "running": { "$type": "color", "$value": "{color.surface.brand-primary}" },
-        "done": { "$type": "color", "$value": "{color.text.success-primary}" },
+        "done": { "$type": "color", "$value": "{color.text.muted}" },
         "waiting": { "$type": "color", "$value": "{color.border.bold}" }
+      },
+      "tick": {
+        "color": { "$type": "color", "$value": "{color.text.on-surface-dark}" }
+      }
+    },
+    "ring": {
+      "rail": {
+        "fill": { "$type": "color", "$value": "{color.surface.extra-bold}" }
+      },
+      "done": {
+        "fill": { "$type": "color", "$value": "{color.surface.success-primary}" }
       }
     },
     "focus-ring": {
@@ -3168,6 +3179,15 @@
     "button": {
       "inset": { "$type": "dimension", "$value": "{space.8}" },
       "color": { "$type": "color", "$value": "{color.text.on-surface}" }
+    },
+    "wave": {
+      "fill": {
+        "first": { "$type": "color", "$value": "{color.surface.brand-primary}" },
+        "second": { "$type": "color", "$value": "{color.surface.error-light}" },
+        "third": { "$type": "color", "$value": "{color.pink.400}" },
+        "fourth": { "$type": "color", "$value": "{color.violet.400}" },
+        "fifth": { "$type": "color", "$value": "{color.surface.info-light}" }
+      }
     }
   },
   "message": {
@@ -3184,6 +3204,9 @@
         "stopped": { "$type": "color", "$value": "{color.text.body-2}" },
         "failed": { "$type": "color", "$value": "{color.text.error-primary}" }
       }
+    },
+    "new-word": {
+      "color": { "$type": "color", "$value": "{color.text.brand-primary}" }
     },
     "cursor": {
       "fill": { "$type": "color", "$value": "{color.surface.brand-primary}" }

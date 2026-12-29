@@ -18,6 +18,7 @@
   add('.su-stepper', el => { if (!('shown' in el.dataset)) window.SutraStepper?.(el); });
   add('.su-count[data-value]', el => { if (!('shown' in el.dataset)) window.SutraCount?.(el); });
   add('.su-pages', el => { if (!el.children.length) window.SutraPages?.(el); });
+  add('.su-tasks', el => window.SutraTasks?.(el));
   add('.su-term-lines', el => { el.scrollTop = el.scrollHeight; });
   add('.su-thumb img', img => { if (!img.complete && !img.closest('[data-hold]')) img.closest('.su-thumb').dataset.state = 'loading'; });
 

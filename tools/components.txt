@@ -939,7 +939,9 @@ gap=s6
 text=c14
 text.color: now=text-default waiting=text-body-1 done=text-muted
 mark.size=size-icon-16
-mark.color: running=surface-brand-primary done=text-success-primary waiting=border-bold
+mark.color: running=surface-brand-primary done=text-muted waiting=border-bold
+mark.tick.color=text-on-surface-dark
+ring: rail.fill=surface-extra-bold done.fill=surface-success-primary
 focus-ring: color=border-focus-primary width=b2
 
 # tool
@@ -981,12 +983,14 @@ text=c14
 text.color=text-default
 second-line.color=text-body-2
 button: inset=s8 color=text-on-surface
+wave.fill: first=surface-brand-primary second=surface-error-light third=!pink.400 fourth=!violet.400 fifth=surface-info-light
 
 # message
 gap=s12
 text=c16
 note=c14
 text.color=text-default
+new-word.color=text-brand-primary
 cursor.fill=surface-brand-primary
 button.color: default=text-body-2 hover=text-default chosen=text-brand-primary copied=text-success-primary
 note.color: stopped=text-body-2 failed=text-error-primary

@@ -3,6 +3,7 @@
    Corners follow the radius rule: 8px up to 40px tall, 12px above. In Figma the medium button has 12px.
    <button class="btn" data-type="primary" data-size="md">Pay ₹200</button>
    data-type: primary, secondary, outline, ghost, error, success   data-size: sm, md, lg
+   data-motion="slide-arrow": under the mouse the first icon slides away, the words take its place and an arrow slides in after them. Write three parts, in this order: an icon, the words in a span with the class "lab", and the arrow_forward icon. The button keeps its width. For buttons that lead somewhere, one on a screen.
    Use the disabled attribute for the disabled look. data-state="hover" or "focused" is only for showing a state in docs. */
 @property --btn-low{syntax:'<color>';inherits:false;initial-value:transparent}
 @property --btn-mid{syntax:'<color>';inherits:false;initial-value:transparent}
@@ -41,4 +42,22 @@
 .btn:is(:focus-visible,[data-state=focused]){outline:none;--btn-line:var(--su-button-focus-border-width-default);--btn-edge:var(--btn-focus)}
 .btn[data-type=outline]:is(:focus-visible,[data-state=focused]){--btn-line:var(--su-button-focus-border-width-outline)}
 .btn[data-type]:disabled{--btn-edge:transparent;--btn-low:var(--su-button-disabled-fill);--btn-mid:var(--su-button-disabled-fill);--btn-top:var(--su-button-disabled-fill);color:var(--su-button-disabled-color);cursor:not-allowed}
-@media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
+/* Slide arrow. The arrow takes up no room: its margin pulls it back over the end of the words. It also plays on focus, and while a finger is down. */
+.btn[data-motion]{transition:--btn-low .2s,--btn-mid .2s,--btn-top .2s,color .2s,scale var(--su-expand)}
+.btn[data-motion]>.lab{transition:translate var(--su-slide)}
+.btn[data-motion]>svg{transition:translate var(--su-expand),opacity var(--su-quick)}
+.btn[data-motion]>.lab~svg{margin-left:calc((var(--su-button-icon-size) + var(--btn-gap))*-1);opacity:0;translate:var(--btn-side)}
+.btn[data-motion]:not(:disabled):is(:focus-visible,:active,[data-state=hover],[data-state=focused])>.lab{translate:calc((var(--su-button-icon-size) + var(--btn-gap))*-1)}
+.btn[data-motion]:not(:disabled):is(:focus-visible,:active,[data-state=hover],[data-state=focused])>svg:first-child{opacity:0;translate:calc(var(--btn-side)*-1)}
+.btn[data-motion]:not(:disabled):is(:focus-visible,:active,[data-state=hover],[data-state=focused])>.lab~svg{opacity:1;translate:0}
+.btn[data-motion][data-state=hover]:not(:disabled){scale:1.02}
+@media (hover:hover){
+.btn[data-motion]:not(:disabled):hover{scale:1.02}
+.btn[data-motion]:not(:disabled):hover>.lab{translate:calc((var(--su-button-icon-size) + var(--btn-gap))*-1)}
+.btn[data-motion]:not(:disabled):hover>svg:first-child{opacity:0;translate:calc(var(--btn-side)*-1)}
+.btn[data-motion]:not(:disabled):hover>.lab~svg{opacity:1;translate:0}
+}
+.btn[data-motion]:not(:disabled):active{scale:.97}
+/* While it is smaller, the area to press stays as large as it was, so a press on the very edge still counts. */
+.btn[data-motion]:active::before{content:"";position:absolute;inset:-4px -3%}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after,.btn[data-motion],.btn[data-motion]>*{transition:none}.btn[data-motion]:not(:disabled){scale:none!important}}

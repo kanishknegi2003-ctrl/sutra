@@ -28,7 +28,7 @@
     const step = () => {
       if (!box.isConnected) return end(false);
       const s = steps.next();
-      if (s.done) return setTimeout(() => { if (box.writing === me) end(true); }, 400);
+      if (s.done) return setTimeout(() => { if (box.writing === me) end(true); }, 500); // The last word has faded to its own colour by then.
       s.value.append(caret);
       clock = setTimeout(step, speed * (.6 + Math.random() * .8));
     };

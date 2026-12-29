@@ -1,6 +1,6 @@
 {
   "name": "usesutra",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "author": "Kanishk Negi",
   "repository": { "type": "git", "url": "git+https://github.com/kanishknegi2003-ctrl/sutra.git", "directory": "package" },

@@ -305,7 +305,7 @@ Names are `text-`, `surface-` or `border-`, then what it is, then how strong: `t
 
 - Chosen or on is always brand yellow with brand ink. Never blue or white.
 - Use `data-tone` for tones: neutral, brand, info, success, warning, error. `shared.css` then gives the words, the full or soft background and its border.
-- Colours outside these are only for one thing each: the parts of the context bar (blue-500, violet-400), and the dark see-through layer on pictures.
+- Colours outside these are only for one thing each: the parts of the context bar (blue-500, violet-400), the wave over a picture the AI is painting (pink-400, violet-400), and the dark see-through layer on pictures.
 
 ## Typography
 
@@ -315,7 +315,7 @@ Names are `text-`, `surface-` or `border-`, then what it is, then how strong: `t
 |---|---|---|
 | Display D1, D2 | Laila 600 | 48, 40 / 100%, letter spacing -.01em |
 | Heading H1, H2 | Laila 500 | 28, 23 / 130%, letter spacing .01em |
-| Body B2, B2 bold | Space Grotesk 400, 500 | 16 / 130% |
+| Body B1, B1 bold | Space Grotesk 400, 500 | 16 / 130% |
 | Label L1, L1 bold | Space Grotesk 400, 500 | 13 / 130% |
 | Label L1 mono | Menlo | 13 / 130% |
 

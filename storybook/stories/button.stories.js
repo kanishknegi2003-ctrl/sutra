@@ -28,3 +28,4 @@ export const Hover = { name: 'Hover', ...page.example('ways', 3) };
 export const Focused = { name: 'Focused', ...page.example('ways', 4) };
 export const LeftIcon = { name: 'Left icon', ...page.example('ways', 5) };
 export const RightIcon = { name: 'Right icon', ...page.example('ways', 6) };
+export const SlideArrow = { name: 'Slide arrow', ...page.example('ways', 7) };

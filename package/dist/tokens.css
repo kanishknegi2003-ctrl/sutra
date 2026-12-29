@@ -1,4 +1,4 @@
-/* Sutra 1.1.0, every token. Without the components. */
+/* Sutra 1.2.0, every token. Without the components. */
 
 /* ===== Primitive: the raw values ===== */
 :root {
@@ -2064,8 +2064,11 @@
   --su-tasks-text-color-done: var(--su-color-text-muted);
   --su-tasks-mark-size: var(--su-size-icon-16);
   --su-tasks-mark-color-running: var(--su-color-surface-brand-primary);
-  --su-tasks-mark-color-done: var(--su-color-text-success-primary);
+  --su-tasks-mark-color-done: var(--su-color-text-muted);
   --su-tasks-mark-color-waiting: var(--su-color-border-bold);
+  --su-tasks-mark-tick-color: var(--su-color-text-on-surface-dark);
+  --su-tasks-ring-rail-fill: var(--su-color-surface-extra-bold);
+  --su-tasks-ring-done-fill: var(--su-color-surface-success-primary);
   --su-tasks-focus-ring-color: var(--su-color-border-focus-primary);
   --su-tasks-focus-ring-width: var(--su-border-size-2);
 
@@ -2131,6 +2134,11 @@
   --su-image-generation-second-line-color: var(--su-color-text-body-2);
   --su-image-generation-button-inset: var(--su-space-8);
   --su-image-generation-button-color: var(--su-color-text-on-surface);
+  --su-image-generation-wave-fill-first: var(--su-color-surface-brand-primary);
+  --su-image-generation-wave-fill-second: var(--su-color-surface-error-light);
+  --su-image-generation-wave-fill-third: var(--su-color-pink-400);
+  --su-image-generation-wave-fill-fourth: var(--su-color-violet-400);
+  --su-image-generation-wave-fill-fifth: var(--su-color-surface-info-light);
 
   /* Message */
   --su-message-gap: var(--su-space-12);
@@ -2139,6 +2147,7 @@
   --su-message-note-font-size: var(--su-font-component-c14-size);
   --su-message-note-line-height: var(--su-font-component-c14-line-height);
   --su-message-text-color: var(--su-color-text-default);
+  --su-message-new-word-color: var(--su-color-text-brand-primary);
   --su-message-cursor-fill: var(--su-color-surface-brand-primary);
   --su-message-button-color-default: var(--su-color-text-body-2);
   --su-message-button-color-hover: var(--su-color-text-default);

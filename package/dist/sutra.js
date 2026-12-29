@@ -1,4 +1,4 @@
-/* Sutra 1.1.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
+/* Sutra 1.2.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
 (() => {
 if (typeof document === 'undefined' || window.SutraReady) return; // On a server there is no page yet, and twice is once too often.
 window.SutraReady = true;
@@ -101,7 +101,7 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
     const step = () => {
       if (!box.isConnected) return end(false);
       const s = steps.next();
-      if (s.done) return setTimeout(() => { if (box.writing === me) end(true); }, 400);
+      if (s.done) return setTimeout(() => { if (box.writing === me) end(true); }, 500); // The last word has faded to its own colour by then.
       s.value.append(caret);
       clock = setTimeout(step, speed * (.6 + Math.random() * .8));
     };
@@ -1825,6 +1825,44 @@ document.addEventListener('click', async e => {
   window.SutraFlips = flips; // For fields added later.
 })();
 
+/* ===== tasks.js ===== */
+/* Tasks behaviour. Change data-state on a row, and data-now for how far the running one is, from 0 to 100. This file does the rest: the ring and the count at the top, and the badge with the percentage, which glides to the row that is running.
+   Tasks on the page start by themselves. Call SutraTasks(element) for one you add later. */
+(() => {
+  const all = new WeakMap();
+  function start(el) {
+    const $ = s => el.querySelector(s), list = $('ul'), now = $('.su-tasks-now'), ring = $('.su-tasks-ring'), count = $('.su-tasks-top small [data-roll]');
+    if (!list) return () => {};
+    let at;
+    function place() {
+      const row = [...list.children].find(r => r.dataset.state === 'running' && r.dataset.now);
+      if (!now) return;
+      if (row) {
+        now.style.setProperty('--y', `${row.offsetTop}px`);
+        const n = now.querySelector('[data-roll]');
+        n.dataset.roll = row.dataset.now;
+        n.style.setProperty('--n', row.dataset.now.length);
+        // It only glides from one row to the next. When it comes back into view it is already in its place.
+        if (!at) { now.style.transition = 'none'; now.offsetWidth; now.style.transition = ''; }
+      }
+      at = row;
+    }
+    function show() {
+      const rows = [...list.children], done = rows.filter(r => ['done', 'skipped'].includes(r.dataset.state)).length, part = rows.find(r => r.dataset.state === 'running')?.dataset.now || 0;
+      ring?.style.setProperty('--p', rows.length ? (done + part / 100) / rows.length : 0);
+      if (count) count.dataset.roll = done;
+      place();
+      window.SutraParts.rolls(el);
+    }
+    new MutationObserver(show).observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-state', 'data-now'] });
+    new ResizeObserver(place).observe(list);
+    show();
+    return show;
+  }
+  window.SutraTasks = el => { if (all.has(el)) all.get(el)(); else all.set(el, start(el)); };
+  document.querySelectorAll('.su-tasks').forEach(window.SutraTasks);
+})();
+
 /* ===== terminal.js ===== */
 /* Terminal behaviour. SutraTerminal.add(el, 'Found 3 onions', 'good') puts a line at the end. SutraTerminal.run(el, [[words, kind], …], { speed }) types a list of them, and commands letter by letter.
    The view follows the newest line, unless someone scrolled up. */
@@ -2304,6 +2342,7 @@ document.addEventListener('click', async e => {
   add('.su-stepper', el => { if (!('shown' in el.dataset)) window.SutraStepper?.(el); });
   add('.su-count[data-value]', el => { if (!('shown' in el.dataset)) window.SutraCount?.(el); });
   add('.su-pages', el => { if (!el.children.length) window.SutraPages?.(el); });
+  add('.su-tasks', el => window.SutraTasks?.(el));
   add('.su-term-lines', el => { el.scrollTop = el.scrollHeight; });
   add('.su-thumb img', img => { if (!img.complete && !img.closest('[data-hold]')) img.closest('.su-thumb').dataset.state = 'loading'; });
 

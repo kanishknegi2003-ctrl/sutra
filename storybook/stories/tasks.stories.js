@@ -6,13 +6,14 @@ import '../../components/text-field.js';
 import '../../components/shared.js';
 import '../../components/overlay.js';
 import '../../components/ai.js';
+import '../../components/tasks.js';
 import '../../components/tasks-docs.js';
 
 const page = stories('tasks');
 export default {
   title: 'AI activity/Tasks',
   ...page.meta,
-  parameters: { docs: { description: { component: 'A to-do list that does itself.' } }, actions: { handles: ["fold:change"] } },
+  parameters: { docs: { description: { component: 'A to-do list that does itself.' } } },
 };
 export const Playground = page.playground;
 export const JustStarted = { name: 'Just started', ...page.example('all', 0) };

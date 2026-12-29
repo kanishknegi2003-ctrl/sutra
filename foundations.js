@@ -172,7 +172,7 @@
   const TYPE = [
     ['Display D1', 'Laila', 600, 48, 1, '-.01em'], ['Display D2', 'Laila', 600, 40, 1, '-.01em'],
     ['Heading H1', 'Laila', 500, 28, 1.3, '.01em'], ['Heading H2', 'Laila', 500, 23, 1.3, '.01em'],
-    ['Body B2', 'Space Grotesk', 400, 16, 1.3], ['Body B2 bold', 'Space Grotesk', 500, 16, 1.3],
+    ['Body B1', 'Space Grotesk', 400, 16, 1.3], ['Body B1 bold', 'Space Grotesk', 500, 16, 1.3],
     ['Label L1', 'Space Grotesk', 400, 13, 1.3], ['Label L1 bold', 'Space Grotesk', 500, 13, 1.3], ['Label L1 mono', 'Menlo', 400, 13, 1.3]
   ];
   const SPACE = [

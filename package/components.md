@@ -15,7 +15,9 @@ The real HTML of all 81 components, their options, events and functions. The rul
 
 Starts an action. Use one primary button per screen, and a quieter type for everything else. Also called: cta press tap submit.
 
-Button. Corners follow the radius rule: 8px up to 40px tall, 12px above.
+Button. Corners follow the radius rule: 8px up to 40px tall, 12px above. <button class="btn" data-type="primary" data-size="md">Pay ₹200</button>
+data-type: primary, secondary, outline, ghost, error, success   data-size: sm, md, lg
+data-motion="slide-arrow": under the mouse the first icon slides away, the words take its place and an arrow slides in after them. Write three parts, in this order: an icon, the words in a span with the class "lab", and the arrow_forward icon. The button keeps its width. For buttons that lead somewhere, one on a screen.
 
 Options:
 
@@ -23,6 +25,7 @@ Options:
 - Size: sm: `data-size="sm"`; lg: `data-size="lg"`
 - Left icon: on: with the `<svg>` icon
 - Right icon: on: with the `<svg>` icon
+- Slide arrow: on: `data-motion="slide-arrow"` `class="lab"`
 
 ```html
 <button type="button" class="btn" data-type="primary" data-size="md">
@@ -370,7 +373,7 @@ Options:
 - State: error: `aria-invalid="true"`; disabled: `data-disabled`
 - Many: on: `data-many`
 - 24 hour: on: `data-clock="24"`
-- Dates: on: `data-hours="2026-12-30 Dinner 19:00-21:30, 2026-12-31 Dinner 19:00-21:30"`
+- Dates: on: `data-hours="2026-12-31 Dinner 19:00-21:30, 2027-01-01 Dinner 19:00-21:30"`
 - Minutes: on: `data-length="25"`
 - Extra cost: on: `data-extra="19:30-21:00 ₹100"`
 - Minutes between slots: 15: `data-every="15"`; 60: `data-every="60"`
@@ -2594,8 +2597,8 @@ Tokens: `--su-plan-…`
 
 A to-do list that does itself. Also called: todo to-do checklist.
 
-Tasks.  What has to be done, ticked off as the AI goes. The list folds away.  Change data-state on a row.
-data-state: waiting, running, done or skipped.
+Tasks.  What has to be done, ticked off as the AI goes. The list folds away. Change data-state on a row: waiting, running, done or skipped. Put data-now on the running one, from 0 to 100, for its percentage.
+Tasks behaviour. Change data-state on a row, and data-now for how far the running one is, from 0 to 100. This file does the rest: the ring and the count at the top, and the badge with the percentage, which glides to the row that is running. Tasks on the page start by themselves. Call SutraTasks(element) for one you add later.
 
 Options:
 
@@ -2603,14 +2606,14 @@ Options:
 
 ```html
 <section class="su-ai su-tasks" data-plain aria-label="Tasks">
-  <button type="button" class="su-tasks-top" data-fold aria-expanded="true"><span>Getting dinner ready</span><small data-roll="2 of 5">2 of 5</small><svg class="su-icon su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button>
+  <button type="button" class="su-tasks-top" data-fold aria-expanded="true"><span class="su-tasks-ring" style="--p:0.44" aria-hidden="true"><svg class="su-tasks-tick" viewBox="0 0 20 20"><path pathLength="1" d="m6 10.5 2.8 2.8L14 7.5"/></svg></span><span>Getting dinner ready</span><small><span data-roll="2">2</span> of 5</small><svg class="su-icon su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button>
   <div class="su-fold"><div><ul>
-    <li data-state="done"><span class="su-ai-mark" aria-hidden="true"><span class="su-spin"><i></i></span><svg data-yes><use href="#icon-check"/></svg><svg data-no><use href="#icon-close"/></svg></span><span><span>Count the guests</span></span></li>
-    <li data-state="done"><span class="su-ai-mark" aria-hidden="true"><span class="su-spin"><i></i></span><svg data-yes><use href="#icon-check"/></svg><svg data-no><use href="#icon-close"/></svg></span><span><span>Count them again, Dev moved</span></span></li>
-    <li data-state="running"><span class="su-ai-mark" aria-hidden="true"><span class="su-spin"><i></i></span><svg data-yes><use href="#icon-check"/></svg><svg data-no><use href="#icon-close"/></svg></span><span><span>Order six biryanis</span></span></li>
-    <li data-state="waiting"><span class="su-ai-mark" aria-hidden="true"><span class="su-spin"><i></i></span><svg data-yes><use href="#icon-check"/></svg><svg data-no><use href="#icon-close"/></svg></span><span><span>Ask for seven spoons</span></span></li>
-    <li data-state="waiting"><span class="su-ai-mark" aria-hidden="true"><span class="su-spin"><i></i></span><svg data-yes><use href="#icon-check"/></svg><svg data-no><use href="#icon-close"/></svg></span><span><span>Light one candle</span></span></li>
-  </ul></div></div>
+    <li data-state="done"><span class="su-tasks-mark" aria-hidden="true"><svg><use href="#icon-arrow_forward"/></svg><svg class="su-tasks-tick" viewBox="0 0 20 20"><path pathLength="1" d="m6 10.5 2.8 2.8L14 7.5"/></svg></span><span><span>Count the guests</span></span></li>
+    <li data-state="done"><span class="su-tasks-mark" aria-hidden="true"><svg><use href="#icon-arrow_forward"/></svg><svg class="su-tasks-tick" viewBox="0 0 20 20"><path pathLength="1" d="m6 10.5 2.8 2.8L14 7.5"/></svg></span><span><span>Count them again, Dev moved</span></span></li>
+    <li data-state="running" data-now="20"><span class="su-tasks-mark" aria-hidden="true"><svg><use href="#icon-arrow_forward"/></svg><svg class="su-tasks-tick" viewBox="0 0 20 20"><path pathLength="1" d="m6 10.5 2.8 2.8L14 7.5"/></svg></span><span><span>Order six biryanis</span></span></li>
+    <li data-state="waiting"><span class="su-tasks-mark" aria-hidden="true"><svg><use href="#icon-arrow_forward"/></svg><svg class="su-tasks-tick" viewBox="0 0 20 20"><path pathLength="1" d="m6 10.5 2.8 2.8L14 7.5"/></svg></span><span><span>Ask for seven spoons</span></span></li>
+    <li data-state="waiting"><span class="su-tasks-mark" aria-hidden="true"><svg><use href="#icon-arrow_forward"/></svg><svg class="su-tasks-tick" viewBox="0 0 20 20"><path pathLength="1" d="m6 10.5 2.8 2.8L14 7.5"/></svg></span><span><span>Light one candle</span></span></li>
+  </ul><span class="su-tasks-now su-badge" data-tone="neutral" data-size="small" aria-hidden="true"><span data-roll="20">20</span>%</span></div></div>
 </section>
 ```
 
