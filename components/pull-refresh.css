@@ -20,5 +20,5 @@
 .su-pull[data-state=done] .su-pull-ring{color:var(--su-pull-refresh-ring-done)}.su-pull[data-state=done] .su-pull-ring circle+circle{stroke-dashoffset:0}.su-pull[data-state=done] .su-pull-way{opacity:0}.su-pull[data-state=done] .su-pull-tick{opacity:1;transform:none}
 @keyframes su-pull-turn{to{transform:rotate(1turn)}}
 .su-pull-words{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.su-pull>.btn{position:absolute;z-index:2;top:var(--su-space-8);left:50%;transform:translate(-50%,-64px);transition:transform var(--su-expand)}.su-pull>.btn:focus-visible{transform:translate(-50%,0)}
+.su-pull>.btn{position:absolute;z-index:2;top:var(--su-space-8);left:50%;transform:translate(-50%,-64px);transition:transform var(--su-expand),--btn-low .2s,--btn-mid .2s,--btn-top .2s,color .2s,scale var(--btn-travel)}.su-pull>.btn:focus-visible{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.su-pull{transition:none}.su-pull[data-state=busy] .su-pull-ring>svg:first-child{animation-duration:3s}}

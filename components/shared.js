@@ -43,6 +43,16 @@
     const box = e.target.closest?.('[data-close]')?.closest('[data-closable]');
     if (box && box.dispatchEvent(new CustomEvent('su:close', { bubbles: true, cancelable: true }))) leave(box);
   });
+  // A button stays pressed just long enough to be seen, also after a quick tap or the Enter key. A longer press is up to :active.
+  const press = e => {
+    const b = e.target.closest?.('.btn:not(:disabled)');
+    if (!b) return;
+    b.dataset.pressed = '';
+    clearTimeout(pressed.get(b));
+    pressed.set(b, setTimeout(() => delete b.dataset.pressed, 170));
+  }, pressed = new WeakMap();
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) press(e); });
+  document.addEventListener('click', e => { if (e.pointerType !== 'mouse') press(e); }); // A finger may still start to scroll, so it waits for the tap.
   // Rolls every [data-roll] inside root to the value it now has.
   function rolls(root) {
     root.querySelectorAll('[data-roll]').forEach(el => {

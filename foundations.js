@@ -212,6 +212,7 @@
       ['Roll', 'Numbers, like a quantity or a total', '.28s cubic-bezier(.3,.9,.3,1)', 'roll'],
       ['Slide', 'Tabs, anything that travels', '.4s cubic-bezier(.3,.9,.3,1)'],
       ['Spring', 'The switch: a little too far, then it settles', '.52s cubic-bezier(.5,1.55,.5,1)', 'spring'],
+      ['Bounce', 'A button that bounces when you press it', '.5s cubic-bezier(.34,2.2,.5,1)', 'bounce'],
       ['Enter', 'Dialogs and sheets coming in', '.45s cubic-bezier(.2,.9,.25,1)'],
       ['Exit', 'Dialogs and sheets going away', '.28s cubic-bezier(.4,0,.7,.3)'],
       ['Wave', 'The theme change', '1.1s cubic-bezier(.45,.05,.35,1)']

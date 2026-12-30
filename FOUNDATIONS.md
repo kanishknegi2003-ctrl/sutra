@@ -293,7 +293,7 @@ Names are `text-`, `surface-` or `border-`, then what it is, then how strong: `t
 | disabled-bold | neutral-900 | Not used yet |
 | disabled-extrabold | level-card | Not used yet |
 
-**Buttons** fade from top to bottom through three steps. Under the mouse each one moves a step on.
+**Buttons** fade from top to bottom through three steps. Under the mouse each one moves a step on. While it is pressed each one is darker than at rest and 97% of its size, or 104% with `data-press="bounce"`.
 
 | Button | Steps | With |
 |---|---|---|
@@ -347,6 +347,7 @@ Nothing jumps. Everything that changes travels there: colour, size, position, op
 | Roll | `--su-roll`, .28s with `--su-ease` | Numbers, like a quantity or a total |
 | Slide | `--su-slide`, .4s with `--su-ease` | Tabs, anything that travels |
 | Spring | `--su-spring`, .52s, goes a little too far | The switch. Its front side takes .32s with the same curve |
+| Bounce | `--su-bounce`, .5s, goes well too far and comes back | A button with `data-press="bounce"`, while it is pressed |
 | Enter | `--su-enter`, .45s | Dialogs and sheets coming in |
 | Exit | `--su-exit`, .28s | Dialogs and sheets going away |
 | Wave | `--su-wave`, 1.1s | The theme change |

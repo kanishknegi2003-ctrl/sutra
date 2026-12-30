@@ -1,4 +1,4 @@
-/* Sutra 1.3.0, every token. Without the components. */
+/* Sutra 1.4.0, every token. Without the components. */
 
 /* ===== Primitive: the raw values ===== */
 :root {
@@ -388,11 +388,14 @@
   --su-button-secondary-color: var(--su-color-black);
   --su-button-outline-fill-default: var(--su-color-surface-subtle);
   --su-button-outline-fill-hover: var(--su-color-surface-light);
+  --su-button-outline-fill-pressed: var(--su-color-surface-muted);
   --su-button-outline-color: var(--su-color-black);
   --su-button-outline-border: var(--su-color-border-default);
   --su-button-outline-border-width: var(--su-border-size-2);
   --su-button-ghost-fill-hover: var(--su-color-surface-light);
+  --su-button-ghost-fill-pressed: var(--su-color-surface-muted);
   --su-button-ghost-color-hover: var(--su-color-black);
+  --su-button-ghost-color-pressed: var(--su-color-black);
   --su-button-error-fill-from: var(--su-color-surface-error-light);
   --su-button-error-fill-via: var(--su-color-red-500);
   --su-button-error-fill-to: var(--su-color-surface-error-primary);
@@ -417,6 +420,18 @@
   --su-button-success-fill-hover-from: var(--su-color-surface-success-bold);
   --su-button-success-fill-hover-via: var(--su-color-green-800);
   --su-button-success-fill-hover-to: var(--su-color-green-900);
+  --su-button-primary-fill-pressed-from: var(--su-color-surface-extra-bold);
+  --su-button-primary-fill-pressed-via: var(--su-color-surface-default);
+  --su-button-primary-fill-pressed-to: var(--su-color-surface-dark);
+  --su-button-secondary-fill-pressed-from: var(--su-color-surface-muted);
+  --su-button-secondary-fill-pressed-via: var(--su-color-surface-medium);
+  --su-button-secondary-fill-pressed-to: var(--su-color-surface-semi-bold);
+  --su-button-error-fill-pressed-from: var(--su-color-surface-error-primary);
+  --su-button-error-fill-pressed-via: var(--su-color-surface-error-bold);
+  --su-button-error-fill-pressed-to: var(--su-color-surface-error-bold);
+  --su-button-success-fill-pressed-from: var(--su-color-green-800);
+  --su-button-success-fill-pressed-via: var(--su-color-green-900);
+  --su-button-success-fill-pressed-to: var(--su-color-green-900);
   --su-button-focus-border-default: var(--su-color-border-info-light);
   --su-button-focus-border-error: var(--su-color-border-focus-primary);
   --su-button-focus-border-success: var(--su-color-border-focus-primary);
@@ -2593,7 +2608,7 @@
   --su-gutter:24px;--su-margin-small:20px;--su-margin-desktop:48px;--su-content:1040px;
   /* Movement */
   --su-quick:.2s ease;--su-ease:cubic-bezier(.3,.9,.3,1);--su-slide:.4s var(--su-ease);--su-wave:1.1s cubic-bezier(.45,.05,.35,1);--su-shake:.55s ease-in-out;
-  --su-fade:.25s ease;--su-expand:.3s var(--su-ease);--su-roll:.28s var(--su-ease);--su-spring:.52s cubic-bezier(.5,1.55,.5,1);--su-enter:.45s cubic-bezier(.2,.9,.25,1);--su-exit:.28s cubic-bezier(.4,0,.7,.3);
+  --su-fade:.25s ease;--su-expand:.3s var(--su-ease);--su-roll:.28s var(--su-ease);--su-spring:.52s cubic-bezier(.5,1.55,.5,1);--su-bounce:.5s cubic-bezier(.34,2.2,.5,1);--su-enter:.45s cubic-bezier(.2,.9,.25,1);--su-exit:.28s cubic-bezier(.4,0,.7,.3);
   /* These go round and round, so add infinite. */
   --su-pulse:1.8s ease-out;--su-blink:1.1s ease-in-out;--su-spin:.8s linear;--su-shimmer:1.8s linear;--su-loading:1.4s cubic-bezier(.5,.1,.4,1);--su-typing:1.2s ease-in-out;
 }

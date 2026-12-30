@@ -45,6 +45,11 @@
         "from": { "$type": "color", "$value": "{color.neutral.600}" },
         "via": { "$type": "color", "$value": "{color.surface.bold}" },
         "to": { "$type": "color", "$value": "{color.surface.extra-bold}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.surface.extra-bold}" },
+        "via": { "$type": "color", "$value": "{color.surface.default}" },
+        "to": { "$type": "color", "$value": "{color.surface.dark}" }
       }
     },
     "secondary": {
@@ -58,12 +63,18 @@
         "from": { "$type": "color", "$value": "{color.neutral.200}" },
         "via": { "$type": "color", "$value": "{color.surface.muted}" },
         "to": { "$type": "color", "$value": "{color.surface.medium}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.surface.muted}" },
+        "via": { "$type": "color", "$value": "{color.surface.medium}" },
+        "to": { "$type": "color", "$value": "{color.surface.semi-bold}" }
       }
     },
     "outline": {
       "fill": {
         "default": { "$type": "color", "$value": "{color.surface.subtle}" },
-        "hover": { "$type": "color", "$value": "{color.surface.light}" }
+        "hover": { "$type": "color", "$value": "{color.surface.light}" },
+        "pressed": { "$type": "color", "$value": "{color.surface.muted}" }
       },
       "color": { "$type": "color", "$value": "{color.black}" },
       "border": { "$type": "color", "$value": "{color.border.default}" },
@@ -71,10 +82,12 @@
     },
     "ghost": {
       "fill": {
-        "hover": { "$type": "color", "$value": "{color.surface.light}" }
+        "hover": { "$type": "color", "$value": "{color.surface.light}" },
+        "pressed": { "$type": "color", "$value": "{color.surface.muted}" }
       },
       "color": {
-        "hover": { "$type": "color", "$value": "{color.black}" }
+        "hover": { "$type": "color", "$value": "{color.black}" },
+        "pressed": { "$type": "color", "$value": "{color.black}" }
       }
     },
     "error": {
@@ -88,6 +101,11 @@
         "from": { "$type": "color", "$value": "{color.red.500}" },
         "via": { "$type": "color", "$value": "{color.surface.error-primary}" },
         "to": { "$type": "color", "$value": "{color.surface.error-bold}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.surface.error-primary}" },
+        "via": { "$type": "color", "$value": "{color.surface.error-bold}" },
+        "to": { "$type": "color", "$value": "{color.surface.error-bold}" }
       }
     },
     "success": {
@@ -100,6 +118,11 @@
       "fill-hover": {
         "from": { "$type": "color", "$value": "{color.surface.success-bold}" },
         "via": { "$type": "color", "$value": "{color.green.800}" },
+        "to": { "$type": "color", "$value": "{color.green.900}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.green.800}" },
+        "via": { "$type": "color", "$value": "{color.green.900}" },
         "to": { "$type": "color", "$value": "{color.green.900}" }
       }
     },

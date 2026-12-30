@@ -18,11 +18,13 @@ Starts an action. Use one primary button per screen, and a quieter type for ever
 Button. Corners follow the radius rule: 8px up to 40px tall, 12px above. <button class="btn" data-type="primary" data-size="md">Pay ₹200</button>
 data-type: primary, secondary, outline, ghost, error, success   data-size: sm, md, lg
 data-motion="slide-arrow": under the mouse the first icon slides away, the words take its place and an arrow slides in after them. Write three parts, in this order: an icon, the words in a span with the class "lab", and the arrow_forward icon. The button keeps its width. For buttons that lead somewhere, one on a screen.
+data-press="bounce": while it is pressed the button grows a little, goes too far and settles, and bounces back when you let go. Without it the button gets a little smaller. It also works together with slide-arrow. Pressed: the button turns darker, whatever its type. shared.js keeps it pressed for a moment after a very quick tap or the Enter key, with data-pressed, so it can be seen.
 
 Options:
 
 - Type: secondary: `data-type="secondary"`; outline: `data-type="outline"`; ghost: `data-type="ghost"`; error: `data-type="error"`; success: `data-type="success"`; disabled: `disabled`
 - Size: sm: `data-size="sm"`; lg: `data-size="lg"`
+- Press: bouncy: `data-press="bounce"`
 - Left icon: on: with the `<svg>` icon
 - Right icon: on: with the `<svg>` icon
 - Slide arrow: on: `data-motion="slide-arrow"` `class="lab"`

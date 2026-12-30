@@ -132,7 +132,7 @@
 /* Sizing */
 .controls{display:flex;align-items:center;gap:24px;--t:.4s var(--ease)}
 /* The real button, held at the height you pick. */
-.controls .btn{height:var(--h);padding:0 calc(var(--h)*.3);font-size:var(--font);border-radius:var(--r);transition:height var(--t),width var(--t),padding var(--t),border-radius var(--t),font-size var(--t),--btn-low .2s,--btn-mid .2s,--btn-top .2s}
+.controls .btn{height:var(--h);padding:0 calc(var(--h)*.3);font-size:var(--font);border-radius:var(--r);transition:height var(--t),width var(--t),padding var(--t),border-radius var(--t),font-size var(--t),--btn-low .2s,--btn-mid .2s,--btn-top .2s,scale var(--btn-travel)}
 .controls .icon{display:grid;place-items:center;width:var(--h);height:var(--h);border-radius:var(--r);background:#212932;color:#fff;box-shadow:inset 0 0 0 1px #91A3B5;transition:height var(--t),width var(--t),border-radius var(--t)}
 .controls svg{width:var(--icon);height:var(--icon);transition:width var(--t),height var(--t)}
 .touch{position:relative;display:grid}
@@ -155,6 +155,7 @@
 .move[data-kind=fade] .track i{left:50%;transition:opacity var(--t)}.move[data-kind=fade]:is(:hover,:focus-visible) .track i{opacity:0}
 .move[data-kind=expand] .track i{border-radius:10px;transition:width var(--t)}.move[data-kind=expand]:is(:hover,:focus-visible) .track i{width:calc(100% + 20px)}
 .move[data-kind=spring] .track span{inset:0 64px 0 32px}.move[data-kind=spring]:is(:hover,:focus-visible) .track i{left:100%}
+.move[data-kind=bounce] .track i{left:calc(50% + 4px);transition:scale var(--t)}.move[data-kind=bounce]:is(:hover,:focus-visible) .track i{scale:1.25}
 .move[data-kind=roll] .track{overflow:hidden}.move .track b{position:absolute;inset:0 -28px 0 0;display:grid;place-items:center;font:500 16px/1 'Space Grotesk',sans-serif;color:var(--accent);transition:transform var(--t),opacity var(--t)}
 .move .track b+b,.move[data-kind=roll]:is(:hover,:focus-visible) .track b{transform:translateY(-100%);opacity:0}
 .move .track b+b{transform:translateY(100%)}.move[data-kind=roll]:is(:hover,:focus-visible) .track b+b{transform:none;opacity:1}

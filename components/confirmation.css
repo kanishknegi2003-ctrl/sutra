@@ -7,7 +7,7 @@
 .su-confirm-icon svg{width:var(--su-confirmation-icon-size);height:var(--su-confirmation-icon-size);grid-area:1/1;transition:opacity .2s,transform .3s var(--su-ease)}
 .su-confirm[data-state=allowed] .su-confirm-icon{background:var(--su-confirmation-icon-box-fill-allowed);color:var(--su-confirmation-icon-color-allowed)}.su-confirm[data-state=refused] .su-confirm-icon{background:var(--su-confirmation-icon-box-fill-refused);color:var(--su-confirmation-icon-color-refused)}
 .su-confirm:not([data-state=asking]) .su-confirm-icon [data-ask],.su-confirm:not([data-state=allowed]) .su-confirm-icon [data-yes],.su-confirm:not([data-state=refused]) .su-confirm-icon [data-no]{opacity:0;transform:scale(.5)}
-.su-confirm .su-ai-top .btn{transition:opacity .25s}.su-confirm[data-state=asking] .su-ai-top .btn{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.su-confirm .su-ai-top .btn{transition:opacity .25s,--btn-low .2s,--btn-mid .2s,--btn-top .2s,color .2s,scale var(--btn-travel)}.su-confirm[data-state=asking] .su-ai-top .btn{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 /* While it asks, the hidden Undo takes no room. */
 .su-confirm[data-state=asking] .su-ai-top .btn{position:absolute}
 .su-confirm-more{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transition:grid-template-rows .4s var(--su-ease),opacity .25s}/* Everything below starts where the words start. */

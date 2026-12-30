@@ -9,14 +9,14 @@
 <link rel="icon" href="../assets/favicon.png">
 <script>try{if(localStorage.getItem('sutra-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=36af6972">
-<link rel="stylesheet" href="../styles.css?v=072c3985">
-<link rel="stylesheet" href="../foundations.css?v=dec38e0c">
+<link rel="stylesheet" href="../styles.css?v=b3c99c7b">
+<link rel="stylesheet" href="../foundations.css?v=1e1c429d">
 <link rel="stylesheet" href="primitive.css?v=f0ffe63a">
 <link rel="stylesheet" href="semantic.css?v=3b03b4f0">
-<link rel="stylesheet" href="component.css?v=6b556465">
-<link rel="stylesheet" href="../components/tokens.css?v=a59ae9fb">
+<link rel="stylesheet" href="component.css?v=1d722f63">
+<link rel="stylesheet" href="../components/tokens.css?v=4510b414">
 <link rel="stylesheet" href="../components/field.css?v=f45f190b">
-<link rel="stylesheet" href="../components/button.css?v=1350b5d1">
+<link rel="stylesheet" href="../components/button.css?v=608e007d">
 <link rel="stylesheet" href="../components/overlay.css?v=d6d0970f">
 <link rel="stylesheet" href="../components/shared.css?v=28c81d83">
 <link rel="stylesheet" href="../components/segmented.css?v=a800b731">
@@ -25,9 +25,9 @@
 <link rel="stylesheet" href="../components/counter.css?v=1a2c656d">
 <link rel="stylesheet" href="page.css?v=e560cae9">
 <script src="../script.js?v=17d10ca1" defer blocking="render"></script>
-<script src="../foundations.js?v=5b94f2c6" defer></script>
+<script src="../foundations.js?v=47883927" defer></script>
 <script src="../components/search-field.js?v=69c59276" defer></script>
-<script src="../components/shared.js?v=967f652f" defer></script>
+<script src="../components/shared.js?v=f520a736" defer></script>
 <script src="../components/overlay.js?v=df7e6d58" defer></script>
 <script src="../components/accordion.js?v=244b6ce9" defer></script>
 <script src="page.js?v=98c00b4e" defer></script>
@@ -116,11 +116,14 @@
   --su-button-secondary-color: var(--su-color-black);
   --su-button-outline-fill-default: var(--su-color-surface-subtle);
   --su-button-outline-fill-hover: var(--su-color-surface-light);
+  --su-button-outline-fill-pressed: var(--su-color-surface-muted);
   --su-button-outline-color: var(--su-color-black);
   --su-button-outline-border: var(--su-color-border-default);
   --su-button-outline-border-width: var(--su-border-size-2);
   --su-button-ghost-fill-hover: var(--su-color-surface-light);
+  --su-button-ghost-fill-pressed: var(--su-color-surface-muted);
   --su-button-ghost-color-hover: var(--su-color-black);
+  --su-button-ghost-color-pressed: var(--su-color-black);
   --su-button-error-fill-from: var(--su-color-surface-error-light);
   --su-button-error-fill-via: var(--su-color-red-500);
   --su-button-error-fill-to: var(--su-color-surface-error-primary);
@@ -145,6 +148,18 @@
   --su-button-success-fill-hover-from: var(--su-color-surface-success-bold);
   --su-button-success-fill-hover-via: var(--su-color-green-800);
   --su-button-success-fill-hover-to: var(--su-color-green-900);
+  --su-button-primary-fill-pressed-from: var(--su-color-surface-extra-bold);
+  --su-button-primary-fill-pressed-via: var(--su-color-surface-default);
+  --su-button-primary-fill-pressed-to: var(--su-color-surface-dark);
+  --su-button-secondary-fill-pressed-from: var(--su-color-surface-muted);
+  --su-button-secondary-fill-pressed-via: var(--su-color-surface-medium);
+  --su-button-secondary-fill-pressed-to: var(--su-color-surface-semi-bold);
+  --su-button-error-fill-pressed-from: var(--su-color-surface-error-primary);
+  --su-button-error-fill-pressed-via: var(--su-color-surface-error-bold);
+  --su-button-error-fill-pressed-to: var(--su-color-surface-error-bold);
+  --su-button-success-fill-pressed-from: var(--su-color-green-800);
+  --su-button-success-fill-pressed-via: var(--su-color-green-900);
+  --su-button-success-fill-pressed-to: var(--su-color-green-900);
   --su-button-focus-border-default: var(--su-color-border-info-light);
   --su-button-focus-border-error: var(--su-color-border-focus-primary);
   --su-button-focus-border-success: var(--su-color-border-focus-primary);
@@ -2357,6 +2372,11 @@
         "from": { "$type": "color", "$value": "{color.neutral.600}" },
         "via": { "$type": "color", "$value": "{color.surface.bold}" },
         "to": { "$type": "color", "$value": "{color.surface.extra-bold}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.surface.extra-bold}" },
+        "via": { "$type": "color", "$value": "{color.surface.default}" },
+        "to": { "$type": "color", "$value": "{color.surface.dark}" }
       }
     },
     "secondary": {
@@ -2370,12 +2390,18 @@
         "from": { "$type": "color", "$value": "{color.neutral.200}" },
         "via": { "$type": "color", "$value": "{color.surface.muted}" },
         "to": { "$type": "color", "$value": "{color.surface.medium}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.surface.muted}" },
+        "via": { "$type": "color", "$value": "{color.surface.medium}" },
+        "to": { "$type": "color", "$value": "{color.surface.semi-bold}" }
       }
     },
     "outline": {
       "fill": {
         "default": { "$type": "color", "$value": "{color.surface.subtle}" },
-        "hover": { "$type": "color", "$value": "{color.surface.light}" }
+        "hover": { "$type": "color", "$value": "{color.surface.light}" },
+        "pressed": { "$type": "color", "$value": "{color.surface.muted}" }
       },
       "color": { "$type": "color", "$value": "{color.black}" },
       "border": { "$type": "color", "$value": "{color.border.default}" },
@@ -2383,10 +2409,12 @@
     },
     "ghost": {
       "fill": {
-        "hover": { "$type": "color", "$value": "{color.surface.light}" }
+        "hover": { "$type": "color", "$value": "{color.surface.light}" },
+        "pressed": { "$type": "color", "$value": "{color.surface.muted}" }
       },
       "color": {
-        "hover": { "$type": "color", "$value": "{color.black}" }
+        "hover": { "$type": "color", "$value": "{color.black}" },
+        "pressed": { "$type": "color", "$value": "{color.black}" }
       }
     },
     "error": {
@@ -2400,6 +2428,11 @@
         "from": { "$type": "color", "$value": "{color.red.500}" },
         "via": { "$type": "color", "$value": "{color.surface.error-primary}" },
         "to": { "$type": "color", "$value": "{color.surface.error-bold}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.surface.error-primary}" },
+        "via": { "$type": "color", "$value": "{color.surface.error-bold}" },
+        "to": { "$type": "color", "$value": "{color.surface.error-bold}" }
       }
     },
     "success": {
@@ -2412,6 +2445,11 @@
       "fill-hover": {
         "from": { "$type": "color", "$value": "{color.surface.success-bold}" },
         "via": { "$type": "color", "$value": "{color.green.800}" },
+        "to": { "$type": "color", "$value": "{color.green.900}" }
+      },
+      "fill-pressed": {
+        "from": { "$type": "color", "$value": "{color.green.800}" },
+        "via": { "$type": "color", "$value": "{color.green.900}" },
         "to": { "$type": "color", "$value": "{color.green.900}" }
       }
     },
@@ -6306,9 +6344,9 @@
       <h2>Actions</h2>
       <div class="su-acc">
         <div class="su-acc-part" data-name="Button cta press tap submit Actions">
-          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-button"><span>Button <span class="su-count" data-tone="neutral">62</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
+          <h3><button type="button" class="su-acc-top" data-fold aria-expanded="false" aria-controls="list-button"><span>Button <span class="su-count" data-tone="neutral">77</span></span><svg class="su-turn" aria-hidden="true"><use href="#icon-expand_more"/></svg></button></h3>
           <div class="su-fold" id="list-button"><div class="su-acc-say">
-            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="button"><span class="lab">Copy all 62</span></button></div>
+            <div class="token-one"><button type="button" class="btn" data-type="secondary" data-size="sm" data-one="button"><span class="lab">Copy all 77</span></button></div>
             <div class="token-head" aria-hidden="true"><span>Token</span><span>Type</span><span>Value</span></div>
             <button type="button" class="token" data-token="var(--su-button-height-sm)"><span><code>button.height.sm</code></span><span>dimension</span><span><span>{size.control-sm}<small>29px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-height-md)"><span><code>button.height.md</code></span><span>dimension</span><span><span>{size.control-md}<small>37px</small></span></span></button>
@@ -6340,11 +6378,14 @@
             <button type="button" class="token" data-token="var(--su-button-secondary-color)"><span><code>button.secondary.color</code></span><span>color</span><span><i style="--c:#000000"></i><span>{color.black}<small>#000000</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-outline-fill-default)"><span><code>button.outline.fill.default</code></span><span>color</span><span><i style="--c:#f6f7f9"></i><span>{color.surface.subtle}<small>#f6f7f9</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-outline-fill-hover)"><span><code>button.outline.fill.hover</code></span><span>color</span><span><i style="--c:#eceff3"></i><span>{color.surface.light}<small>#eceff3</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-outline-fill-pressed)"><span><code>button.outline.fill.pressed</code></span><span>color</span><span><i style="--c:#ced6de"></i><span>{color.surface.muted}<small>#ced6de</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-outline-color)"><span><code>button.outline.color</code></span><span>color</span><span><i style="--c:#000000"></i><span>{color.black}<small>#000000</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-outline-border)"><span><code>button.outline.border</code></span><span>color</span><span><i style="--c:#52667a"></i><span>{color.border.default}<small>#52667a</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-outline-border-width)"><span><code>button.outline.border-width</code></span><span>dimension</span><span><span>{border-size.2}<small>2px</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-ghost-fill-hover)"><span><code>button.ghost.fill.hover</code></span><span>color</span><span><i style="--c:#eceff3"></i><span>{color.surface.light}<small>#eceff3</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-ghost-fill-pressed)"><span><code>button.ghost.fill.pressed</code></span><span>color</span><span><i style="--c:#ced6de"></i><span>{color.surface.muted}<small>#ced6de</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-ghost-color-hover)"><span><code>button.ghost.color.hover</code></span><span>color</span><span><i style="--c:#000000"></i><span>{color.black}<small>#000000</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-ghost-color-pressed)"><span><code>button.ghost.color.pressed</code></span><span>color</span><span><i style="--c:#000000"></i><span>{color.black}<small>#000000</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-error-fill-from)"><span><code>button.error.fill.from</code></span><span>color</span><span><i style="--c:#ea5f53"></i><span>{color.surface.error-light}<small>#ea5f53</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-error-fill-via)"><span><code>button.error.fill.via</code></span><span>color</span><span><i style="--c:#d93526"></i><span>{color.red.500}<small>#d93526</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-error-fill-to)"><span><code>button.error.fill.to</code></span><span>color</span><span><i style="--c:#c32b1d"></i><span>{color.surface.error-primary}<small>#c32b1d</small></span></span></button>
@@ -6369,6 +6410,18 @@
             <button type="button" class="token" data-token="var(--su-button-success-fill-hover-from)"><span><code>button.success.fill-hover.from</code></span><span>color</span><span><i style="--c:#2caf32"></i><span>{color.surface.success-bold}<small>#2caf32</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-success-fill-hover-via)"><span><code>button.success.fill-hover.via</code></span><span>color</span><span><i style="--c:#25932a"></i><span>{color.green.800}<small>#25932a</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-success-fill-hover-to)"><span><code>button.success.fill-hover.to</code></span><span>color</span><span><i style="--c:#0d7713"></i><span>{color.green.900}<small>#0d7713</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-primary-fill-pressed-from)"><span><code>button.primary.fill-pressed.from</code></span><span>color</span><span><i style="--c:#313d49"></i><span>{color.surface.extra-bold}<small>#313d49</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-primary-fill-pressed-via)"><span><code>button.primary.fill-pressed.via</code></span><span>color</span><span><i style="--c:#1d242b"></i><span>{color.surface.default}<small>#1d242b</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-primary-fill-pressed-to)"><span><code>button.primary.fill-pressed.to</code></span><span>color</span><span><i style="--c:#12161a"></i><span>{color.surface.dark}<small>#12161a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-secondary-fill-pressed-from)"><span><code>button.secondary.fill-pressed.from</code></span><span>color</span><span><i style="--c:#ced6de"></i><span>{color.surface.muted}<small>#ced6de</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-secondary-fill-pressed-via)"><span><code>button.secondary.fill-pressed.via</code></span><span>color</span><span><i style="--c:#b3bfcc"></i><span>{color.surface.medium}<small>#b3bfcc</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-secondary-fill-pressed-to)"><span><code>button.secondary.fill-pressed.to</code></span><span>color</span><span><i style="--c:#91a3b5"></i><span>{color.surface.semi-bold}<small>#91a3b5</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-error-fill-pressed-from)"><span><code>button.error.fill-pressed.from</code></span><span>color</span><span><i style="--c:#c32b1d"></i><span>{color.surface.error-primary}<small>#c32b1d</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-error-fill-pressed-via)"><span><code>button.error.fill-pressed.via</code></span><span>color</span><span><i style="--c:#a12217"></i><span>{color.surface.error-bold}<small>#a12217</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-error-fill-pressed-to)"><span><code>button.error.fill-pressed.to</code></span><span>color</span><span><i style="--c:#a12217"></i><span>{color.surface.error-bold}<small>#a12217</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-success-fill-pressed-from)"><span><code>button.success.fill-pressed.from</code></span><span>color</span><span><i style="--c:#25932a"></i><span>{color.green.800}<small>#25932a</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-success-fill-pressed-via)"><span><code>button.success.fill-pressed.via</code></span><span>color</span><span><i style="--c:#0d7713"></i><span>{color.green.900}<small>#0d7713</small></span></span></button>
+            <button type="button" class="token" data-token="var(--su-button-success-fill-pressed-to)"><span><code>button.success.fill-pressed.to</code></span><span>color</span><span><i style="--c:#0d7713"></i><span>{color.green.900}<small>#0d7713</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-focus-border-default)"><span><code>button.focus.border.default</code></span><span>color</span><span><i style="--c:#75a0f0"></i><span>{color.border.info-light}<small>#75a0f0</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-focus-border-error)"><span><code>button.focus.border.error</code></span><span>color</span><span><i style="--c:#4876ea"></i><span>{color.border.focus-primary}<small>#4876ea</small></span></span></button>
             <button type="button" class="token" data-token="var(--su-button-focus-border-success)"><span><code>button.focus.border.success</code></span><span>color</span><span><i style="--c:#4876ea"></i><span>{color.border.focus-primary}<small>#4876ea</small></span></span></button>
@@ -9061,7 +9114,7 @@
 
   <footer>
     <div class="foot-in">
-      <div class="foot-brand"><span>Sutra</span><p>Tokens, components and guidelines in one place.</p><a class="maker" href="https://x.com/KanishkNegi16" target="_blank" rel="noopener">Made by Kanishk. Say hi on X <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a></div>
+      <div class="foot-brand"><span>Sutra</span><a class="ver" href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener" aria-label="Version 1.4.0, see what changed">v1.4.0</a><p>Tokens, components and guidelines in one place.</p><a class="maker" href="https://x.com/KanishkNegi16" target="_blank" rel="noopener">Made by Kanishk. Say hi on X <svg class="ext" width="16" height="16" aria-hidden="true"><use href="#external"/></svg></a></div>
       <div class="foot-cols">
         <div><span class="label">DOCUMENTATION</span><a href="../index.html">Overview</a><a href="../getting-started.html">Getting started</a><a href="../foundations.html">Foundations</a><a href="../components.html">Components</a><a href="../tokens.html">Tokens</a></div>
         <div><span class="label">RESOURCES</span><a href="https://www.figma.com/design/51KhovSC8nCTIxJ9eM9JDR/Design-Systems" target="_blank" rel="noopener">Figma library</a><a href="https://github.com/kanishknegi2003-ctrl/sutra" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/kanishknegi2003-ctrl/sutra/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://hugeicons.com/icons/stroke-rounded" target="_blank" rel="noopener">Icons by Hugeicons</a></div>

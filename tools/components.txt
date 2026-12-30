@@ -31,10 +31,10 @@ primary.fill: from=surface-bold via=surface-extra-bold to=surface-default
 primary: color=text-on-surface border=border-semi-bold border-width=b1
 secondary.fill: from=surface-light via=!neutral.200 to=surface-muted
 secondary: color=!black
-outline.fill: default=surface-subtle hover=surface-light
+outline.fill: default=surface-subtle hover=surface-light pressed=surface-muted
 outline: color=!black border=border-default border-width=b2
-ghost.fill: hover=surface-light
-ghost.color: hover=!black
+ghost.fill: hover=surface-light pressed=surface-muted
+ghost.color: hover=!black pressed=!black
 error.fill: from=surface-error-light via=!red.500 to=surface-error-primary
 error: color=text-on-surface
 success.fill: from=surface-success-primary via=surface-success-bold to=!green.800
@@ -45,6 +45,10 @@ primary.fill-hover: from=!neutral.600 via=surface-bold to=surface-extra-bold
 secondary.fill-hover: from=!neutral.200 via=surface-muted to=surface-medium
 error.fill-hover: from=!red.500 via=surface-error-primary to=surface-error-bold
 success.fill-hover: from=surface-success-bold via=!green.800 to=!green.900
+primary.fill-pressed: from=surface-extra-bold via=surface-default to=surface-dark
+secondary.fill-pressed: from=surface-muted via=surface-medium to=surface-semi-bold
+error.fill-pressed: from=surface-error-primary via=surface-error-bold to=surface-error-bold
+success.fill-pressed: from=!green.800 via=!green.900 to=!green.900
 focus.border: default=border-info-light error=border-focus-primary success=border-focus-primary
 
 # chip

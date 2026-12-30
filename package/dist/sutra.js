@@ -1,4 +1,4 @@
-/* Sutra 1.3.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
+/* Sutra 1.4.0, MIT licence. Icons by Hugeicons (MIT): https://hugeicons.com/icons/stroke-rounded. Font: Istok Web (SIL Open Font License), see fonts/LICENSES.txt. */
 (() => {
 if (typeof document === 'undefined' || window.SutraReady) return; // On a server there is no page yet, and twice is once too often.
 window.SutraReady = true;
@@ -51,6 +51,16 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
     const box = e.target.closest?.('[data-close]')?.closest('[data-closable]');
     if (box && box.dispatchEvent(new CustomEvent('su:close', { bubbles: true, cancelable: true }))) leave(box);
   });
+  // A button stays pressed just long enough to be seen, also after a quick tap or the Enter key. A longer press is up to :active.
+  const press = e => {
+    const b = e.target.closest?.('.btn:not(:disabled)');
+    if (!b) return;
+    b.dataset.pressed = '';
+    clearTimeout(pressed.get(b));
+    pressed.set(b, setTimeout(() => delete b.dataset.pressed, 170));
+  }, pressed = new WeakMap();
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) press(e); });
+  document.addEventListener('click', e => { if (e.pointerType !== 'mouse') press(e); }); // A finger may still start to scroll, so it waits for the tap.
   // Rolls every [data-roll] inside root to the value it now has.
   function rolls(root) {
     root.querySelectorAll('[data-roll]').forEach(el => {

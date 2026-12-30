@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+Buttons that answer when you press them.
+
+- **Button:** a pressed state. Every type turns darker and gets a little smaller while it is pressed. You don't have to change anything. New tokens, such as `button.primary.fill.pressed.from`.
+- **Button:** `data-press="bounce"` makes it grow a little and bounce instead. It works together with the slide arrow.
+- A new movement for the bounce: `--su-bounce`.
+- On the website: the version is at the bottom of every page.
+
 ## 1.3.0
 
 Seven new components, for apps of every kind: travel, music, money, shopping and chat. There are 88 now.
